@@ -180,7 +180,7 @@ footer { padding: var(--s-7) var(--page-x) var(--s-8); color: var(--ink-2); font
 <main class="list" id="list"></main>
 
 <footer>
-  Shortlisted by Karan on 13 Dec 2026: 01, 02, 03, 08, 11, 21, 22, 26, 27, 28, 29, 30 and 40; 21 and 40 are going into the portfolio site. 42 onward are niche additions. Demos use her SS27 menswear concept garments: concept work, an unpaid brief for a D2C menswear brand, not produced, Dec 2026. Every demo pauses when off screen and stops under reduced motion. References marked from research were observed in the site study of 12 Dec 2026 (research/web-craft.md); the rest are well-known open-source techniques.
+  Shortlisted by Karan on 13 Dec 2026: 01, 02, 03, 08, 11, 21, 22, 26, 27, 28, 29, 30 and 40; 21 and 40 are going into the portfolio site. 47 (Text wraps the garment) is the niche addition kept, and it is going into the portfolio too. Demos use her SS27 menswear concept garments: concept work, an unpaid brief for a D2C menswear brand, not produced, Dec 2026. Every demo pauses when off screen and stops under reduced motion. References marked from research were observed in the site study of 12 Dec 2026 (research/web-craft.md); the rest are well-known open-source techniques.
 </footer>
 
 <script>
@@ -267,60 +267,12 @@ const EL = [
     how: "A slider over a timeline built from her real roles and internships; the card updates from the role whose dates contain the handle.",
     cost: "Tiny. It is an input range, so keyboard and screen readers work by default.",
     seen: "Timeline scrubbers on editorial sites." },
-  { n: 42, id: "rd", name: "Reaction-diffusion print growth", lvl: "Extreme", tags: ["generative", "webgl", "material"], demo: "rd",
-    what: "An organic print grows by itself inside the outline of her garment, like coral or a resist dye spreading through cloth. Draw to seed new growth.",
-    fit: "The SS27 Premium line cover, or an About-page moment on print development.",
-    how: "The Gray-Scott reaction-diffusion model run on the GPU (two chemicals feeding and killing each other on a ping-pong texture), seeded and masked by the garment's alpha, coloured with her palette.",
-    cost: "Heavy while growing, then it settles and stops. Static frame fallback.",
-    seen: "Karl Sims' reaction-diffusion tutorial is the classic reference; Nervous System's generative textiles use related systems." },
-  { n: 43, id: "flowthread", name: "Flow-field thread painting", lvl: "Intense", tags: ["generative", "material"], demo: "flowthread",
-    what: "Thousands of short threads, each coloured from the garment beneath, lay themselves along a flowing current until the garment is re-drawn in thread.",
-    fit: "A project cover or the About page; feels hand-made.",
-    how: "Particles move through a curl-noise flow field on a canvas, leaving short stroked trails coloured by sampling the garment image at their position, only inside its silhouette.",
-    cost: "Moderate while drawing, then static. Restart button.",
-    seen: "Tyler Hobbs' essay on flow fields is the standard reference for the technique." },
-  { n: 44, id: "lens", name: "Liquid glass lens", lvl: "Extreme", tags: ["webgl", "image", "interaction"], demo: "lens",
-    what: "A drop of glass follows the pointer over her garment, bending the image beneath with real refraction and a rainbow edge of chromatic dispersion.",
-    fit: "Garment detail views; a natural partner to the glass tab bar on the versions site.",
-    how: "A fragment shader treats a rounded lens shape as a height field, offsets the lookup by its normal (refraction) and samples red, green and blue at slightly different offsets (dispersion), with a specular rim.",
-    cost: "Moderate, GPU only while hovering. Plain image fallback.",
-    seen: "Apple's Liquid Glass design language (2025) set the look; web shader recreations followed." },
-  { n: 45, id: "pixelsort", name: "Pixel sort", lvl: "Intense", tags: ["image", "generative"], demo: "pixelsort",
-    what: "The garment's pixels melt into sorted streaks of colour along each column, controlled by a threshold you set with the pointer.",
-    fit: "The graphic tees project, where it fits the streetwear energy.",
-    how: "On a canvas, find runs of pixels brighter than a threshold in each column and sort each run by brightness; the pointer's height sets the threshold.",
-    cost: "Light at small sizes; recomputed only when the threshold changes.",
-    seen: "Kim Asendorf's ASDFPixelSort made the glitch-art technique famous." },
-  { n: 46, id: "jelly", name: "Jelly garment", lvl: "Intense", tags: ["physics", "webgl", "image"], demo: "jelly",
-    what: "Poke the garment and it wobbles like jelly, its surface rippling out from your touch and settling.",
-    fit: "A playful hover on garment cards or the Home hero.",
-    how: "The image drawn on a fine WebGL mesh whose vertices are springs; a poke displaces nearby vertices and the springs ring out with damping.",
-    cost: "Moderate while wobbling, idle otherwise.",
-    seen: "Spring-mesh deformation is a staple of creative coding; rarely used on fashion images." },
   { n: 47, id: "wrap", name: "Text wraps the garment", lvl: "Bold", tags: ["type", "story"], demo: "wrap",
     what: "A paragraph flows around the exact outline of her garment, and reflows live as you drag the garment through the text.",
     fit: "Editorial pages: the About page, or a project's story set like a magazine feature.",
     how: "CSS Shapes: the garment floats with shape-outside taken from its own image alpha (shape-image-threshold), so the browser wraps the text to the silhouette; dragging changes its offset.",
     cost: "Tiny, pure CSS layout. Works without JavaScript except the drag.",
     seen: "CSS Shapes, championed by Jen Simmons; editorial print layouts have done this for a century." },
-  { n: 48, id: "cyanotype", name: "Cyanotype exposure", lvl: "Intense", tags: ["material", "image", "interaction"], demo: "cyanotype",
-    what: "A sun print: hold the pointer like sunlight over the paper and the garment slowly exposes in Prussian blue, darker where you linger.",
-    fit: "A reveal on the Work index or About; slow, crafted and memorable.",
-    how: "An exposure buffer on a canvas accumulates light under the pointer each frame; the garment's silhouette blocks it, and the result is toned in cyanotype blue on paper.",
-    cost: "Light. A Develop button exposes it fully for touch and keyboard users.",
-    seen: "Anna Atkins' 1843 cyanotypes of plants, the first photographically illustrated book." },
-  { n: 49, id: "repeat", name: "Repeat engine", lvl: "Intense", tags: ["generative", "material"], demo: "repeat",
-    what: "Turn any of her motifs into a textile repeat and switch between the repeats a print designer uses: block, half drop, brick, mirror, and turned.",
-    fit: "The graphic tees project or About: shows real print-development knowledge.",
-    how: "A motif cropped from her garment tiled on a canvas pattern with the chosen offset or mirroring; scale and spacing sliders.",
-    cost: "Tiny. Every control is a labelled button or slider.",
-    seen: "The standard repeat types of textile design; rarely interactive on the web." },
-  { n: 50, id: "morph", name: "Silhouette morph", lvl: "Extreme", tags: ["webgl", "generative", "3d"], demo: "morph",
-    what: "One garment's silhouette melts into another's, shirt into trouser into jacket, as a liquid shape, then fills with the new garment.",
-    fit: "Transitions between categories on the Work index.",
-    how: "Signed distance fields computed from each garment's alpha, blended in a shader with a smooth minimum, then the image fades in inside the morphed edge.",
-    cost: "Moderate while morphing. Fallback is a cross-fade.",
-    seen: "Inigo Quilez's distance-function articles are the reference for SDF blending." },
 
 ];
 
@@ -429,7 +381,6 @@ addEventListener("load", () => setTimeout(() => document.querySelectorAll(".stag
 <script type="module" src="./creative/gl.js"></script>
 <script type="module" src="./creative/garment.js"></script>
 <script type="module" src="./creative/craft.js"></script>
-<script type="module" src="./creative/niche-gl.js"></script>
 <script type="module" src="./creative/niche-2d.js"></script>
 </body>
 </html>
