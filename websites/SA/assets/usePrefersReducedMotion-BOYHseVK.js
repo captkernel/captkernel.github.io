@@ -1,0 +1,1 @@
+import{a as e,i as t}from"./index-rFFeAhz7.js";var n=e(t(),1);function r(){let e=`(prefers-reduced-motion: reduce)`,[t,r]=(0,n.useState)(()=>window.matchMedia(e).matches);return(0,n.useEffect)(()=>{let t=window.matchMedia(e),n=()=>r(t.matches);return t.addEventListener(`change`,n),()=>t.removeEventListener(`change`,n)},[]),t}export{r as t};
