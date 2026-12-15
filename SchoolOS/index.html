@@ -21,14 +21,14 @@
   --accent:#0d6e5c; --accent-soft:#e3f1ed; --on-ink:#ffffff; --on-ink-2:#b9bec6; --accent-on-ink:#6fd8bd;
   --display:"Inter Tight","Segoe UI",system-ui,sans-serif;
   --text:"Inter","Segoe UI",system-ui,sans-serif;
-  --row:34px; --shadow:rgb(16 18 20 / .16);
+  --row:34px; --warn:#b86e0a; --door:#efe9df; --door-line:#cfc5b4; --shadow:rgb(16 18 20 / .16);
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0d0f11; --bg-2:#14171a; --ink:#eceef0; --muted:#a3a8b0; --faint:#8b9098; --line:#23272c; --line-2:#30353b;
-  --accent:#5fd0b4; --accent-soft:#12261f; --on-ink:#0d0f11; --on-ink-2:#3f454c; --accent-on-ink:#0b5e4e; --shadow:rgb(0 0 0 / .55); color-scheme:dark } }
+  --accent:#5fd0b4; --accent-soft:#12261f; --on-ink:#0d0f11; --on-ink-2:#3f454c; --accent-on-ink:#0b5e4e; --warn:#e0a548; --door:#27241f; --door-line:#4c4639; --shadow:rgb(0 0 0 / .55); color-scheme:dark } }
 :root[data-theme="dark"]{
   --bg:#0d0f11; --bg-2:#14171a; --ink:#eceef0; --muted:#a3a8b0; --faint:#8b9098; --line:#23272c; --line-2:#30353b;
-  --accent:#5fd0b4; --accent-soft:#12261f; --on-ink:#0d0f11; --on-ink-2:#3f454c; --accent-on-ink:#0b5e4e; --shadow:rgb(0 0 0 / .55); color-scheme:dark }
+  --accent:#5fd0b4; --accent-soft:#12261f; --on-ink:#0d0f11; --on-ink-2:#3f454c; --accent-on-ink:#0b5e4e; --warn:#e0a548; --door:#27241f; --door-line:#4c4639; --shadow:rgb(0 0 0 / .55); color-scheme:dark }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -156,6 +156,83 @@ a{color:inherit}
 .infra dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:4px}
 .infra dd{font-size:15.5px;color:var(--muted)}
 .infra dd b{color:var(--ink);font-family:var(--display);font-weight:600;display:block;font-size:17px;margin-bottom:2px}
+
+/* app cards with drawings */
+.for{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.chip-link{text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.cl-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip-link .ext{flex:none;opacity:.75}
+.l1 .chip-link:hover{background:var(--on-ink);color:var(--ink);border-color:var(--on-ink)}
+.l1 .chip-link:hover em{color:var(--muted)}
+.apps-v{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.av{border:1px solid var(--line-2);border-radius:6px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--bg)}
+.av-art{background:var(--bg-2);border-bottom:1px solid var(--line-2);height:250px;display:flex;align-items:center;justify-content:center;gap:22px;padding:18px;overflow:hidden}
+.av-txt{padding:18px 20px 20px;display:grid;gap:8px;align-content:start}
+.av-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.av h3{font-size:22px;font-weight:600;letter-spacing:-.015em}
+.av p{font-size:15px;color:var(--muted)}
+.av-chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}
+.av-chips li{font-size:12.5px;border:1px solid var(--line-2);border-radius:3px;padding:2px 8px}
+.av-link{justify-self:start;display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:600;font-size:14px;text-decoration:none;color:var(--bg);background:var(--ink);padding:8px 14px;border-radius:999px}
+.av-link:hover{background:var(--accent)}
+.art-note{font-size:13px;color:var(--faint)}
+.phone{width:150px;height:218px;border:2px solid var(--ink);border-radius:22px;background:var(--bg);padding:10px 10px 8px;display:flex;flex-direction:column;gap:7px;flex:none;box-shadow:0 10px 24px -14px var(--shadow)}
+.ph-bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-weight:600;font-size:12.5px}
+.ph-bar i{width:16px;height:16px;border-radius:50%;background:var(--line-2)}
+.mini-door{position:relative;flex:1;border:1.5px solid var(--door-line);border-radius:56px 56px 3px 3px;background:var(--door);display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:2px;margin:0 8px}
+.md-av{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:10px;font-weight:600}
+.md-nm{font-size:10.5px;font-weight:600}
+.md-bub{margin-top:6px;font-size:9.5px;background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:3px 6px}
+.md-knob{position:absolute;right:7px;top:62px;width:6px;height:6px;border-radius:50%;background:var(--door-line)}
+.ph-row{display:flex;justify-content:space-between;align-items:center}
+.pill-k{font-size:10.5px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px}
+.pill-s{font-size:10.5px;color:var(--accent);font-weight:600}
+.side-notes{display:grid;gap:12px;font-size:12.5px;color:var(--muted);max-width:150px}
+.side-notes span{border-left:2px solid var(--accent);padding-left:9px;display:grid}
+.side-notes b{color:var(--ink);font-size:13px}
+.day{border:1px solid var(--line-2);border-radius:8px;padding:5px 8px;display:grid;line-height:1.25}
+.day.today{background:var(--accent-soft);border-color:var(--accent)}
+.day small{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.day b{font-size:11.5px}
+.day span{font-size:10px;color:var(--muted)}
+.ph-nav{margin-top:auto;display:flex;justify-content:center;gap:6px}
+.ph-nav i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
+.ph-nav i.on{background:var(--ink)}
+.verify{display:grid;gap:7px;font-size:12px;max-width:150px}
+.vf-k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.vf{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.vf::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+.vf-v{margin-top:2px;justify-self:start;font-weight:600;font-size:12px;color:var(--bg);background:var(--accent);border-radius:999px;padding:2px 10px}
+.win{width:min(100%,320px);border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);padding:0 12px 10px;display:grid;gap:5px;box-shadow:0 10px 24px -14px var(--shadow)}
+.win-bar{display:flex;align-items:center;gap:5px;margin:0 -12px 4px;padding:7px 12px;border-bottom:1px solid var(--line-2);font-size:11.5px;font-weight:600}
+.win-bar i{width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.win-bar span{margin-left:6px}
+.grid-h,.grid-r{display:grid;grid-template-columns:58px repeat(4,1fr);gap:6px;align-items:center;font-size:10.5px;color:var(--muted)}
+.grid-h span{text-align:center;font-weight:600}.grid-h span:first-child{text-align:left}
+.c{display:block;height:13px;border-radius:3px}
+.c.v{background:var(--accent)}
+.c.w{border:1.5px solid var(--line-2)}
+.c.f{background:var(--warn)}
+.grid-k{display:flex;gap:12px;margin-top:4px;font-size:10.5px;color:var(--muted)}
+.grid-k span{display:inline-flex;align-items:center;gap:5px}
+.grid-k .c{width:12px;height:10px}
+.media{width:min(100%,330px);display:grid;gap:9px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.tile{position:relative;aspect-ratio:3/4;border-radius:4px;background:var(--line-2)}
+.tile.t1,.tile.t4{background:var(--accent-soft)}
+.tile.t2,.tile.t5{background:var(--line)}
+.fbox{position:absolute;width:30%;aspect-ratio:1;border:1.5px solid var(--accent);border-radius:2px}
+.moments{display:grid;gap:4px}
+.mo-k{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:46px;border-bottom:1.5px solid var(--ink)}
+.bars i{flex:1;background:var(--line-2);border-radius:2px 2px 0 0}
+.bars i.hi{background:var(--accent)}
+.consent{display:flex;gap:5px;flex-wrap:wrap}
+.consent span{font-size:11px;border:1px solid var(--line-2);border-radius:3px;padding:1px 7px}
+.consent .ok{border-color:var(--accent);color:var(--accent)}
+.consent .no{text-decoration:line-through;color:var(--faint)}
+@media (max-width:1100px){.apps-v{grid-template-columns:1fr}}
+@media (max-width:520px){.side-notes,.verify{display:none}}
 
 /* behind the scenes */
 .dg-wrap{margin:0;display:grid;gap:10px}
@@ -301,7 +378,7 @@ a{color:inherit}
     </div>
     <div class="stack" aria-label="The three layers">
       <div class="layer l1"><div class="name"><span class="tag">Layer 1 · People</span><b>Apps</b></div>
-        <div class="items"><span class="chip">The Staff Room<em>For teachers</em></span><span class="chip">The School Diary<em>For parents</em></span><span class="chip">Internal portal<em>For the principal and office</em></span><span class="chip">Media library<em>For the school's memories</em></span></div></div>
+        <div class="items"><a class="chip chip-link" href="staff-room.html" target="_blank" rel="noopener"><span class="cl-top">The Staff Room<svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><em>For teachers</em></a><a class="chip chip-link" href="school-diary.html" target="_blank" rel="noopener"><span class="cl-top">The School Diary<svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><em>For parents</em></a><a class="chip chip-link" href="internal-portal.html" target="_blank" rel="noopener"><span class="cl-top">Internal portal<svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><em>For the principal and office</em></a><a class="chip chip-link" href="media-library.html" target="_blank" rel="noopener"><span class="cl-top">Media library<svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><em>For the school's memories</em></a></div></div>
       <div class="layer l2"><div class="name"><span class="tag">Layer 2 · How the school runs</span><b>Operating model</b></div>
         <div class="items"><span class="chip">Attendance and leave</span><span class="chip">Marks and exams</span><span class="chip">Fees and receipts</span><span class="chip">Admissions</span><span class="chip">Staff governance</span></div></div>
       <div class="layer l3"><div class="name"><span class="tag">Layer 3 · What it stands on</span><b>Infrastructure</b></div>
@@ -348,92 +425,60 @@ a{color:inherit}
 
       <section class="sec" id="technology" data-name="The technology">
         <div class="sec-head"><span class="tag">Layer 1 · The technology</span><h2>Four apps, one for each group of people in the school.</h2></div>
-        <div class="tabs">
-          <div class="tablist" role="tablist" aria-label="The four apps">
-            <button role="tab" id="t-staff" aria-controls="p-staff" aria-selected="true"><span>The Staff Room</span><small>Teachers</small></button>
-            <button role="tab" id="t-diary" aria-controls="p-diary" aria-selected="false" tabindex="-1"><span>The School Diary</span><small>Parents</small></button>
-            <button role="tab" id="t-portal" aria-controls="p-portal" aria-selected="false" tabindex="-1"><span>Internal portal</span><small>Principal and office</small></button>
-            <button role="tab" id="t-media" aria-controls="p-media" aria-selected="false" tabindex="-1"><span>Media library</span><small>The school's memories</small></button>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="p-staff" aria-labelledby="t-staff">
-            <div class="tp-head"><p class="tp-lead">A staff app built like a social network, so the admin work gets done because people want to be there.</p><span class="st"><i></i>Live</span></div>
-            <div class="tp-grid">
-              <div class="tp-col"><h3>Doors, not profiles</h3><ul>
-                <li><b>A Door for everyone.</b> Each staff member's page is a Door. It is always open, and they decorate it.</li>
-                <li><b>Knock.</b> A friendly poke. Only the Door's owner sees who knocked.</li>
-                <li><b>The wall.</b> Notes on a Door that everyone can read. There are no private chats.</li>
-                <li><b>Stars and levels.</b> Earned for real work. They unlock things to decorate a Door with.</li></ul></div>
-              <div class="tp-col"><h3>The work inside it</h3><ul>
-                <li><b>Attendance and leave.</b> The daily register, leave requests and cover for absent teachers.</li>
-                <li><b>Marks.</b> Teachers enter marks, then check them against the master sheets.</li>
-                <li><b>Exam papers from a photo.</b> A photo of a handwritten paper becomes a formal paper. Both teachers approve it, and it reaches the office ready to print.</li>
-                <li><b>Fee checks.</b> Class teachers confirm each quarter's fees for their class.</li></ul></div>
-              <div class="tp-col"><h3>The social side</h3><ul>
-                <li><b>Home feed.</b> School news, events and today's timetable.</li>
-                <li><b>Class walls and yearbooks.</b> Photo albums for every class, with faces tagged.</li>
-                <li><b>Birthdays and polls.</b> Cards for birthdays and work anniversaries, and quick staff polls.</li></ul></div>
+        <div class="apps-v">
+          <article class="av">
+            <div class="av-art" aria-hidden="true">
+              <div class="phone"><div class="ph-bar"><span>Doors</span><i></i></div>
+                <div class="mini-door"><span class="md-av">AM</span><span class="md-nm">Ms Mehra</span><span class="md-bub">Papers ready!</span><span class="md-knob"></span></div>
+                <div class="ph-row"><span class="pill-k">Knock</span><span class="pill-s">&#9733; 42</span></div></div>
+              <div class="side-notes"><span><b>Door</b>instead of a profile</span><span><b>Knock</b>a friendly poke</span><span><b>Stars</b>for real work</span></div>
             </div>
-            <div class="tp-end"><p class="tp-foot">Teachers sign in with Google on any phone. Stars come from uploading class photos, confirming fees, entering marks, checking papers and completing records.</p><a class="tp-open" href="staff-room.html" target="_blank" rel="noopener">Open the full page on The Staff Room <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="p-diary" aria-labelledby="t-diary" hidden>
-            <div class="tp-head"><p class="tp-lead">The parents' app. It shows each family what matters today, and only real parents get in.</p><span class="st"><i></i>Live</span></div>
-            <div class="tp-grid">
-              <div class="tp-col"><h3>What parents see</h3><ul>
-                <li><b>Today first.</b> Today, tomorrow and the next school day at a glance, with the next exam.</li>
-                <li><b>School calendar.</b> Working days, holidays and class-specific Saturdays.</li>
-                <li><b>Exams and syllabus.</b> The date sheet and syllabus for their child's class.</li>
-                <li><b>Profile.</b> Their child's school record.</li></ul></div>
-              <div class="tp-col"><h3>How a parent gets in</h3><ul>
-                <li><b>Google sign-in.</b> The parent gives their child's name, class and their relation.</li>
-                <li><b>Checked at school.</b> The office computer compares the request with guardian records, fee payers, WhatsApp names and siblings, and suggests a verdict.</li>
-                <li><b>Office confirms.</b> One tap links the family. The class list never leaves the school.</li></ul></div>
-              <div class="tp-col"><h3>Built, switching on next</h3><ul>
-                <li><b>Notices with read ticks.</b> The office sees who has read each notice.</li>
-                <li><b>Phone alerts.</b> Push notifications for new notices.</li>
-                <li><b>Results.</b> Each child's marks, released class by class.</li></ul></div>
+            <div class="av-txt"><div class="av-top"><span class="for">For teachers</span><span class="st"><i></i>Live</span></div>
+              <h3>The Staff Room</h3><p>A staff app that feels like social media.</p>
+              <ul class="av-chips"><li>Attendance</li><li>Marks</li><li>Exam papers</li><li>Fee checks</li></ul>
+              <a class="av-link" href="staff-room.html" target="_blank" rel="noopener">Full page <svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </article>
+          <article class="av">
+            <div class="av-art" aria-hidden="true">
+              <div class="phone"><div class="ph-bar"><span>Today</span><i></i></div>
+                <div class="day today"><small>Today</small><b>Maths paper</b><span>9:30 to 12:30</span></div>
+                <div class="day"><small>Tomorrow</small><b>Study break</b><span>No school</span></div>
+                <div class="day"><small>Next exam</small><b>Science</b><span>Friday</span></div>
+                <div class="ph-nav"><i class="on"></i><i></i><i></i></div></div>
+              <div class="verify"><span class="vf-k">Parent check</span><span class="vf">Guardian record</span><span class="vf">Fee payer</span><span class="vf">WhatsApp name</span><span class="vf-v">Verified</span></div>
             </div>
-            <div class="tp-end"><p class="tp-foot">Sent to every class group on 7 December 2026. 48 families were verified within two days.</p><a class="tp-open" href="school-diary.html" target="_blank" rel="noopener">Open the full page on The School Diary <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="p-portal" aria-labelledby="t-portal" hidden>
-            <div class="tp-head"><p class="tp-lead">The principal's and office's console, running on the school's own computer.</p><span class="st"><i></i>Live</span></div>
-            <div class="tp-grid">
-              <div class="tp-col"><h3>Students and families</h3><ul>
-                <li><b>Nine years of records.</b> Every student, enrolment, guardian and sibling link in one place.</li>
-                <li><b>Admissions.</b> Online applications arrive in an inbox with their status and history.</li>
-                <li><b>Phone checks.</b> Each family's numbers on record, compared with every number seen for them.</li>
-                <li><b>Parent sign-ups.</b> The evidence behind each parent app request, ready to approve.</li></ul></div>
-              <div class="tp-col"><h3>Fees</h3><ul>
-                <li><b>Verification by quarter.</b> Each child's fee checked against the ledger, the WhatsApp receipt and the class teacher.</li>
-                <li><b>Locks.</b> Verified fees are locked so later changes can't undo them.</li>
-                <li><b>Flags.</b> Old receipts, very large payments and payments from unknown senders are raised for review.</li></ul></div>
-              <div class="tp-col"><h3>Staff and compliance</h3><ul>
-                <li><b>Staff.</b> Profiles, salaries, staff attendance, the timetable and cover planning.</li>
-                <li><b>Compliance.</b> Government returns, the compliance calendar and a register of official circulars.</li></ul></div>
+            <div class="av-txt"><div class="av-top"><span class="for">For parents</span><span class="st"><i></i>Live</span></div>
+              <h3>The School Diary</h3><p>What matters today, for verified parents only.</p>
+              <ul class="av-chips"><li>Today</li><li>Calendar</li><li>Exams</li><li>Notices</li></ul>
+              <a class="av-link" href="school-diary.html" target="_blank" rel="noopener">Full page <svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </article>
+          <article class="av">
+            <div class="av-art" aria-hidden="true">
+              <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Fee verification</span></div>
+                <div class="grid-h"><span></span><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
+                <div class="grid-r"><span>Child A</span><i class="c v"></i><i class="c v"></i><i class="c v"></i><i class="c v"></i></div><div class="grid-r"><span>Child B</span><i class="c v"></i><i class="c v"></i><i class="c v"></i><i class="c w"></i></div><div class="grid-r"><span>Child C</span><i class="c v"></i><i class="c v"></i><i class="c f"></i><i class="c w"></i></div><div class="grid-r"><span>Child D</span><i class="c v"></i><i class="c v"></i><i class="c v"></i><i class="c v"></i></div><div class="grid-r"><span>Child E</span><i class="c v"></i><i class="c v"></i><i class="c v"></i><i class="c w"></i></div><div class="grid-r"><span>Child F</span><i class="c v"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i></div>
+                <div class="grid-k"><span><i class="c v"></i>Verified</span><span><i class="c w"></i>Waiting</span><span><i class="c f"></i>Flagged</span></div></div>
             </div>
-            <div class="tp-end"><p class="tp-foot">It runs on the school's own network, so the full record never leaves the building.</p><a class="tp-open" href="internal-portal.html" target="_blank" rel="noopener">Open the full page on Internal portal <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="p-media" aria-labelledby="t-media" hidden>
-            <div class="tp-head"><p class="tp-lead">Every photo and video the school has, searchable by who, what, where and when, and safe to use.</p><span class="st b"><i></i>Building</span></div>
-            <div class="tp-grid">
-              <div class="tp-col"><h3>Already working</h3><ul>
-                <li><b>Face tagging.</b> 5,723 photos tagged, with every photographed child and 19 staff members named.</li>
-                <li><b>Galleries.</b> Each child's photos on their record, and "In this photo" tags in the staff app.</li></ul></div>
-              <div class="tp-col"><h3>Being built</h3><ul>
-                <li><b>One library since 2010.</b> Originals kept safe, with previews for quick browsing.</li>
-                <li><b>Moments in videos.</b> Each clip broken into moments: what's happening, where and when it was shot, and its energy level.</li>
-                <li><b>Consent per use.</b> Parents can opt out of each use: the app, social media, print or press.</li></ul></div>
-              <div class="tp-col"><h3>What it's for</h3><ul>
-                <li><b>The right clip, fast.</b> Find a high-energy moment from Parents' Day in seconds.</li>
-                <li><b>Fair coverage.</b> See how often each child appears, so no child is left out.</li>
-                <li><b>A usage log.</b> A record of where every photo has been used.</li></ul></div>
+            <div class="av-txt"><div class="av-top"><span class="for">For the office</span><span class="st"><i></i>Live</span></div>
+              <h3>Internal portal</h3><p>The whole school record, on the school's own computer.</p>
+              <ul class="av-chips"><li>Students</li><li>Admissions</li><li>Fees</li><li>Compliance</li></ul>
+              <a class="av-link" href="internal-portal.html" target="_blank" rel="noopener">Full page <svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </article>
+          <article class="av">
+            <div class="av-art" aria-hidden="true">
+              <div class="media">
+                <div class="tiles"><div class="tile t0"><i class="fbox" style="left:14%;top:20%"></i><i class="fbox" style="left:44%;top:28%"></i></div><div class="tile t1"><i class="fbox" style="left:40%;top:26%"></i></div><div class="tile t2"><i class="fbox" style="left:22%;top:30%"></i><i class="fbox" style="left:52%;top:38%"></i></div><div class="tile t3"><i class="fbox" style="left:48%;top:18%"></i></div><div class="tile t4"><i class="fbox" style="left:16%;top:24%"></i><i class="fbox" style="left:46%;top:32%"></i></div><div class="tile t5"><i class="fbox" style="left:36%;top:30%"></i></div></div>
+                <div class="moments"><span class="mo-k">Moments in a video</span><div class="bars"><i style="height:30%" class=""></i><i style="height:45%" class=""></i><i style="height:38%" class=""></i><i style="height:60%" class=""></i><i style="height:82%" class="hi"></i><i style="height:95%" class="hi"></i><i style="height:88%" class="hi"></i><i style="height:54%" class=""></i><i style="height:40%" class=""></i><i style="height:66%" class=""></i><i style="height:90%" class="hi"></i><i style="height:72%" class="hi"></i><i style="height:35%" class=""></i><i style="height:28%" class=""></i></div></div>
+                <div class="consent"><span class="ok">App</span><span class="ok">Reels</span><span class="ok">Print</span><span class="no">Press</span></div>
+              </div>
             </div>
-            <div class="tp-end"><p class="tp-foot">Tags are confirmed by the office and teachers before anything is used.</p><a class="tp-open" href="media-library.html" target="_blank" rel="noopener">Open the full page on Media library <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          </div>
+            <div class="av-txt"><div class="av-top"><span class="for">For memories</span><span class="st b"><i></i>Building</span></div>
+              <h3>Media library</h3><p>Every photo and video, tagged and safe to use.</p>
+              <ul class="av-chips"><li>Faces</li><li>Moments</li><li>Energy</li><li>Consent</li></ul>
+              <a class="av-link" href="media-library.html" target="_blank" rel="noopener">Full page <svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </article>
         </div>
+        <p class="art-note">The drawings illustrate the real screens. Names in them are made up.</p>
       </section>
 
       <section class="sec" id="infrastructure" data-name="The infrastructure">
