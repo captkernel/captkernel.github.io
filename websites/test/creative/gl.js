@@ -402,7 +402,7 @@ register("shaderpt", (stage) => {
 
 /* ------------------------------------------------------------------ 3. particles */
 register("particles", (stage) => {
-  const canvas = makeCanvas(stage, "Particles in her garment colours forming the name Anonymous Designer");
+  const canvas = makeCanvas(stage, "Particles in her garment colours forming the name Loren Ipsum");
   hint(stage, "Move through the name; press to scatter it");
   const MAX = 3400;
   const X = new Float32Array(MAX), Y = new Float32Array(MAX), VX = new Float32Array(MAX), VY = new Float32Array(MAX);
@@ -441,7 +441,7 @@ register("particles", (stage) => {
     const off = document.createElement("canvas"); off.width = Math.ceil(w); off.height = Math.ceil(h);
     const o = off.getContext("2d", { willReadFrequently: true });
     const two = w < 560;
-    const lines = two ? ["ANONYMOUS", "DESIGNER"] : ["ANONYMOUS DESIGNER"];
+    const lines = two ? ["LOREN", "IPSUM"] : ["LOREN IPSUM"];
     o.font = `800 100px ${family}`;
     const mw = Math.max(...lines.map((l) => o.measureText(l).width));
     const fs = Math.min((100 * w * (two ? 0.84 : 0.9)) / mw, h * (two ? 0.34 : 0.46));
@@ -528,7 +528,7 @@ register("particles", (stage) => {
 
   let rt = 0;
   (async () => {
-    try { await document.fonts.load(`800 80px ${family}`, "ANONYMOUS DESIGNER"); } catch {}
+    try { await document.fonts.load(`800 80px ${family}`, "LOREN IPSUM"); } catch {}
     try { sources = await loadSources(); } catch { sources = [{ data: new Uint8ClampedArray(4), w: 1, h: 1, avg: [31, 42, 107] }]; }
     build();
     new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(canvas.getBoundingClientRect().width - w) > 1 || Math.abs(canvas.getBoundingClientRect().height - h) > 1) build(); }, 150); }).observe(stage);

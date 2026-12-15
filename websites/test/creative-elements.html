@@ -329,8 +329,8 @@ function sizeCanvas(c) { const r = c.getBoundingClientRect(), d = Math.min(devic
 const DEMOS = {
   wave(s) {
     s.classList.add("stage--text");
-    const h = document.createElement("div"); h.className = "wave"; h.setAttribute("aria-label", "Anonymous");
-    [..."ANONYMOUS"].forEach((ch) => { const sp = document.createElement("span"); sp.textContent = ch; sp.setAttribute("aria-hidden", "true"); h.appendChild(sp); });
+    const h = document.createElement("div"); h.className = "wave"; h.setAttribute("aria-label", "Loren");
+    [..."LOREN"].forEach((ch) => { const sp = document.createElement("span"); sp.textContent = ch; sp.setAttribute("aria-hidden", "true"); h.appendChild(sp); });
     s.appendChild(h); hint(s, "Move across the letters");
     const spans = [...h.children];
     s.addEventListener("pointermove", (ev) => { if (REDUCED) return; spans.forEach((sp) => { const r = sp.getBoundingClientRect(); const d = Math.abs(ev.clientX - (r.left + r.width / 2)); const k = Math.max(0, 1 - d / 260); sp.style.fontVariationSettings = `"wdth" ${50 + k * 100}, "wght" ${200 + k * 700}`; }); });
