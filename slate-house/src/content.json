@@ -213,6 +213,17 @@
       ],
       "draft_note": "Draft words. Priyanka can rewrite this in her own voice."
     },
+    "family": {
+      "title": "A family kitchen",
+      "photo": "family.jpg",
+      "caption": "The family kitchen, on a birthday night",
+      "alt": "The family gathered at the wooden kitchen counter on a birthday night, with a cake, candles and a glowing Happy Birthday sign under a sloping wood ceiling.",
+      "body": [
+        "This is the kitchen every handi leaves from. It's a family kitchen first: birthdays get celebrated at this counter, and the same counter is where the rice is layered and the lid is sealed.",
+        "So when you order, you're getting a dish from a home, cooked the way the family eats it."
+      ],
+      "draft_note": "Draft words. Change them to say whatever you like about the family."
+    },
     "own": {
       "title": "Cooked by Priyanka",
       "lede": "Her own cooking, photographed at home. These are two of her other dishes; the biryani gets its own photos after the first orders.",

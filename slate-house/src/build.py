@@ -1078,6 +1078,28 @@ def own_section():
   </section>'''
 
 
+def family_section():
+    f = BIRYANI.get("family")
+    if not f or not has_photo(f.get("photo")):
+        return ""
+    body = "".join(f"<p>{e(x)}</p>" for x in f["body"])
+    return f'''  <section class="b-family" id="family">
+    <div class="b-family-in">
+      <div class="b-family-txt">
+        <div class="mono eyebrow">Where it's cooked</div>
+        <h2 class="title b-rv">{e(f["title"])}</h2>
+        <div class="prose">{body}</div>
+        <p class="note">{e(f["draft_note"])}</p>
+      </div>
+      <figure class="b-snap">
+        <div class="b-snap-frame"><img src="{{R}}assets/img/biryani/{e(f["photo"])}" width="1000" height="1363" loading="lazy" decoding="async" alt="{e(f["alt"])}"></div>
+        <figcaption class="b-snap-cap">{e(f["caption"])}</figcaption>
+        <span class="b-tape" aria-hidden="true"></span><span class="b-tape b-tape-2" aria-hidden="true"></span>
+      </figure>
+    </div>
+  </section>'''
+
+
 def build_biryani():
     B = BIRYANI
     def item(it):
@@ -1101,7 +1123,7 @@ def build_biryani():
     ribbon = ticker([B["name"], "Cooked to order", "Sealed on dum", "Opened at your table", "Order three hours ahead"])
     ribbon2 = ticker([it["name"] for it in B["biryanis"] + B["sides"]], "b-ribbon-alt")
     lead = B["lead_hours"]
-    subnav = [("menu", "Menu"), ("kitchen", "Meet Priyanka"), ("cooked", "Her cooking"), ("how", "How it's cooked"), ("handi", "The handi"), ("ordering", "Ordering"), ("order", "Your order"), ("questions", "Questions")]
+    subnav = [("menu", "Menu"), ("kitchen", "Meet Priyanka"), ("family", "The kitchen"), ("cooked", "Her cooking"), ("how", "How it's cooked"), ("handi", "The handi"), ("ordering", "Ordering"), ("order", "Your order"), ("questions", "Questions")]
     body = f'''<main id="main" class="b-page">
   <div class="b-progress" aria-hidden="true"></div>
   <section class="b-hero on-stage" aria-labelledby="b-title">
@@ -1146,6 +1168,8 @@ def build_biryani():
       </div>
     </div>
   </section>
+
+{family_section()}
 
 {own_section()}
 

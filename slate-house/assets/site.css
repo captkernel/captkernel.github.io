@@ -554,3 +554,23 @@ textarea{resize:vertical;min-height:13rem}
   .b-stamp{animation:b-stamp-in 1ms linear both;animation-timeline:view();animation-range:entry 10% cover 50%}
   @keyframes b-stamp-in{from{transform:rotate(-200deg) scale(.4);opacity:0}to{transform:rotate(-12deg);opacity:1}}
 }
+
+/* biryani: the family kitchen photo, pinned up like a snapshot */
+.b-family{padding:clamp(56px,9vw,120px) 0;overflow-x:clip}
+.b-family-in{max-width:var(--wide);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.b-family-txt .prose p:first-child{font-size:1.22em;line-height:1.45}
+.b-snap{position:relative;margin:0 auto;width:min(100%,30rem);padding:14px 14px 0;background:#fbf8f1;box-shadow:0 2px 0 rgba(0,0,0,.05),0 26px 60px -24px rgba(20,26,32,.55);transform:rotate(2.5deg)}
+.b-snap-frame{overflow:hidden;aspect-ratio:1000/1363;background:#3a2a1c}
+.b-snap-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.b-snap-cap{padding:14px 6px 18px;text-align:center;font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#4a4036}
+.b-tape{position:absolute;top:-14px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(201,188,149,.78);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.b-tape-2{top:auto;bottom:-12px;left:auto;right:-26px;margin:0;width:90px;transform:rotate(38deg)}
+.b-snap::after{content:"";position:absolute;inset:14px 14px auto;aspect-ratio:1000/1363;pointer-events:none;background:radial-gradient(120% 80% at 70% 30%,rgba(255,196,110,.18),transparent 60%);mix-blend-mode:soft-light}
+@media (max-width:860px){.b-family-in{grid-template-columns:minmax(0,1fr)}.b-snap{width:min(88%,26rem)}.b-tape-2{right:-10px}}
+@supports (animation-timeline:view()){
+  .b-snap{animation:b-snap-in 1ms linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+  @keyframes b-snap-in{from{transform:translateY(60px) rotate(9deg);opacity:.3}to{transform:rotate(2.5deg);opacity:1}}
+  .b-snap-frame img{animation:b-portrait-in 1ms linear both;animation-timeline:view();animation-range:cover}
+  .b-tape{animation:b-tape-in 1ms linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
+  @keyframes b-tape-in{from{opacity:0;scale:1.6}to{opacity:1;scale:1}}
+}
