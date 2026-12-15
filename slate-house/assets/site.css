@@ -309,3 +309,110 @@ textarea{resize:vertical;min-height:13rem}
   .is-live .track{height:auto}
   .is-live .stage{position:relative}
 }
+
+/* ---------- biryani by priyanka ----------
+   A dark stage like the home page, a clay handi whose lid lifts as you scroll, a brass ribbon,
+   menu cards on limestone bars and a cutaway handi that fills layer by layer. */
+.b-page{--clay:#9a4120;--brass:#c9973c;--saffron:#e2a72e}
+.b-hero{margin-inline:calc(-1 * var(--gutter));padding:clamp(28px,6vw,72px) var(--gutter) clamp(24px,4vw,48px);color:var(--stage-ink);
+  background:radial-gradient(ellipse 60% 70% at 72% 55%,#3a2216,var(--stage-bg) 70%) var(--stage-bg);overflow:hidden}
+.b-hero-in{max-width:var(--wide);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);align-items:center;min-height:min(78svh,48rem)}
+.b-hero-txt{display:grid;gap:clamp(12px,2vh,20px)}
+.b-hero h1{margin:0;font:900 clamp(3.4rem,9vw,7.6rem)/.84 var(--display);text-transform:uppercase}
+.b-hero p{margin:0;max-width:40ch;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.45}
+.b-hero .specs dd{font-size:1rem}
+.b-hero-pic{margin:0;display:grid;justify-items:center;gap:6px}
+.b-handi{width:100%;max-width:30rem;height:auto;overflow:visible}
+.b-engrave{font:800 26px var(--display);letter-spacing:.06em;text-transform:uppercase;fill:#6b4612}
+.b-lid,.b-seal{transform-box:fill-box;transform-origin:50% 100%}
+.b-lid{transform:translate(4px,-30px) rotate(5deg)}
+.b-wisp{fill:none;stroke:var(--stage-ink);stroke-width:5;stroke-linecap:round;opacity:.55}
+@media (max-width:860px){
+  .b-hero-in{grid-template-columns:minmax(0,1fr);min-height:0}
+  .b-hero-pic{order:-1;max-width:21rem;margin-inline:auto;width:78%}
+}
+
+.b-progress{position:fixed;z-index:30;top:0;left:0;right:0;height:4px;background:var(--saffron);transform-origin:0 50%;transform:scaleX(0)}
+
+.b-ribbon{margin-inline:calc(-1 * var(--gutter));overflow:hidden;background:linear-gradient(#e3b968,var(--brass) 55%,#a87a2c);color:#3b2608;border-block:3px solid #6b4612}
+.b-ribbon div{white-space:nowrap;padding:16px 0;font:900 clamp(1.6rem,4vw,2.8rem)/1 var(--display);text-transform:uppercase;letter-spacing:.03em;width:max-content}
+
+.b-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;padding-left:10px}
+@media (max-width:980px){.b-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.b-grid{grid-template-columns:minmax(0,1fr)}}
+.b-item{position:relative;display:grid;gap:12px;align-content:start;padding:22px 22px 34px;background:var(--bay);transition:transform .25s ease}
+.b-item::after{content:"";position:absolute;left:-10px;right:0;bottom:0;height:9px;background:var(--lime)}
+.b-item h3{margin:0;font:800 clamp(1.7rem,2.4vw,2.1rem)/.95 var(--display);text-transform:uppercase}
+.b-item p{margin:0;color:var(--muted);font-size:1.02rem;line-height:1.45}
+.b-item.b-pop{transform:translateY(-4px)}
+.b-sizes{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.b-sizes li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 16px;padding-top:10px;border-top:1px solid var(--rule)}
+.b-size{color:var(--muted)}
+.b-price{font:800 1.6rem/1 var(--display);font-variant-numeric:tabular-nums}
+.b-qty{display:flex;align-items:center;border:1px solid var(--ink)}
+.b-qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font:500 1.3rem/1 var(--mono);cursor:pointer}
+.b-qty button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.b-qty button:disabled{opacity:.3;cursor:default}
+.b-qty output{min-width:2ch;text-align:center;font:500 1rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.b-qty.has{background:var(--tin);border-color:var(--tin);color:var(--tin-ink)}
+.b-qty.has button{color:var(--tin-ink)}
+
+.b-seq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.b-fig{position:sticky;top:clamp(16px,8vh,80px);margin:0;padding:clamp(14px,3vw,28px);background:var(--bay);border-bottom:9px solid var(--lime);color:var(--ink)}
+.b-fig figcaption{margin-top:10px;color:var(--tin)}
+.b-cut{display:block;width:100%;height:auto}
+.b-cut .b-l,.b-cut .b-cover,.b-cut .b-open,.b-cut .b-fire{opacity:0;transform:translateY(-24px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.b-cut .b-cover{transform:translateY(-60px)}
+.b-cut .b-open{transform:translateY(16px)}
+.b-cut .b-l2{transition-delay:.1s}.b-cut .b-l3{transition-delay:.2s}.b-cut .b-l4{transition-delay:.3s}
+.b-fig[data-step="0"] .b-fire{opacity:.35;transform:none}
+.b-fig:not([data-step="0"]) .b-l{opacity:1;transform:none}
+.b-fig[data-step="2"] .b-cover,.b-fig[data-step="2"] .b-fire{opacity:1;transform:none}
+.b-fig[data-step="3"] .b-open{opacity:1;transform:none}
+.b-steps{list-style:none;margin:0;padding:0}
+.b-step{padding:clamp(40px,22vh,180px) 0;opacity:.4;transition:opacity .4s ease}
+.b-step:first-child{padding-top:8px}
+.b-step.on{opacity:1}
+.b-step h3{margin:.25em 0 .3em;font:800 clamp(2rem,4vw,3rem)/.9 var(--display);text-transform:uppercase}
+.b-step p{margin:0;max-width:40ch}
+@media (max-width:860px){
+  .b-seq{grid-template-columns:minmax(0,1fr)}
+  .b-fig{top:0;z-index:2;padding:10px 14px}
+  .b-cut{max-height:30svh;margin-inline:auto;width:auto}
+  .b-step{padding:clamp(32px,14vh,120px) 0}
+}
+
+.b-lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.b-lines li{display:flex;justify-content:space-between;gap:16px;padding-bottom:8px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+#b-msg{min-height:15rem}
+.btn.is-off{opacity:.45}
+
+.b-bar{position:fixed;z-index:25;left:var(--gutter);right:var(--gutter);bottom:max(14px,env(safe-area-inset-bottom));max-width:32rem;margin-inline:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:14px 18px;background:var(--tin);color:var(--tin-ink);text-decoration:none;font:500 .82rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:transform .3s ease,opacity .3s ease}
+.b-bar b{font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.b-at-order .b-bar{transform:translateY(140%);opacity:0;pointer-events:none}
+
+/* scroll-driven motion where the browser runs it natively; everything is visible without it */
+@media (prefers-reduced-motion:no-preference){
+  .b-wisp{animation:b-wisp 3.6s ease-in-out infinite}
+  .b-w2{animation-delay:-1.2s}.b-w3{animation-delay:-2.4s}
+  @keyframes b-wisp{0%,100%{transform:translateY(0);opacity:.25}50%{transform:translateY(-14px);opacity:.7}}
+  @supports (animation-timeline:scroll()){
+    .b-progress{animation:b-grow 1ms linear both;animation-timeline:scroll(root)}
+    .b-lid{animation:b-lift 1ms linear both;animation-timeline:scroll(root);animation-range:0 60vh}
+    .b-seal{animation:b-crack 1ms linear both;animation-timeline:scroll(root);animation-range:5vh 40vh}
+    .b-steam{animation:b-rise 1ms linear both;animation-timeline:scroll(root);animation-range:10vh 60vh}
+    .b-hero-txt{animation:b-drift 1ms linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+    .b-ribbon div{animation:b-slide 1ms linear both;animation-timeline:view();animation-range:cover}
+    .b-rv{animation:b-in 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    @keyframes b-grow{to{transform:scaleX(1)}}
+    @keyframes b-lift{from{transform:none}to{transform:translate(18px,-110px) rotate(14deg)}}
+    @keyframes b-crack{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.08)}}
+    @keyframes b-rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+    @keyframes b-drift{to{transform:translateY(-12vh);opacity:.2}}
+    @keyframes b-slide{from{transform:translateX(0)}to{transform:translateX(-35%)}}
+    @keyframes b-in{from{opacity:0;transform:translateY(48px) scale(.97)}to{opacity:1;transform:none}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.b-cut *,.b-step,.b-item,.b-bar{transition:none!important}}
+@media print{.b-bar,.b-progress{display:none}}

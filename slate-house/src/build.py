@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 C = json.loads((ROOT / "src" / "content.json").read_text(encoding="utf-8"))
 SITE, ROOMS, FLOORS, HOUSE, VISIT, SEASONS = C["site"], C["rooms"], C["floors"], C["house"], C["visit"], C["seasons"]
+BIRYANI = C["biryani"]
 CONTACT = SITE["contact"]
 ROOM = {r["slug"]: r for r in ROOMS}
 FLOOR = {f["k"]: f for f in FLOORS}
@@ -41,7 +42,7 @@ def plural(n, word):
 
 # ---------------------------------------------------------------- shared parts
 
-NAV = [("rooms/", "Rooms"), ("house/", "The house"), ("visit/", "Visit")]
+NAV = [("rooms/", "Rooms"), ("house/", "The house"), ("biryani/", BIRYANI["tab"]), ("visit/", "Visit")]
 
 
 def header(R, current, on_stage=False):
@@ -74,6 +75,7 @@ def footer(R):
         <li><a href="{R}rooms/">All rooms and rates</a></li>
         <li><a href="{R}house/">The house</a></li>
         <li><a href="{R}house/#brick-room">Breakfast</a></li>
+        <li><a href="{R}biryani/">{e(BIRYANI["name"])}</a></li>
         <li><a href="{R}visit/">Getting here</a></li>
         <li><a href="{R}visit/#booking">Booking and cancelling</a></li>
         <li><a href="{R}visit/#faq">Questions</a></li>
@@ -845,6 +847,170 @@ def build_enquire():
     return page("enquire/index.html", "Enquire", "Choose your dates and a room, see an estimate, and send your enquiry by WhatsApp or email.", body, current="enquire/")
 
 
+# ---------------------------------------------------------------- biryani
+
+def handi_svg():
+    """Front view of the engraved clay handi. The lid, seal and steam are animated by scroll in site.css."""
+    return f'''<svg class="b-handi" viewBox="0 0 420 440" role="img" aria-label="A clay handi engraved with the words {e(BIRYANI["name"])}, its lid sealed with dough.">
+  <defs>
+    <linearGradient id="b-clay" x1="0" x2="1"><stop offset="0" stop-color="#b5552a"/><stop offset=".55" stop-color="#9a4120"/><stop offset="1" stop-color="#5e2410"/></linearGradient>
+    <linearGradient id="b-brass" x1="0" x2="1"><stop offset="0" stop-color="#f0cf7c"/><stop offset=".6" stop-color="#c9973c"/><stop offset="1" stop-color="#8a6322"/></linearGradient>
+    <path id="b-belly" d="M96 292 Q210 338 324 292"/>
+  </defs>
+  <ellipse cx="210" cy="414" rx="160" ry="16" fill="#000" opacity=".35"/>
+  <g class="b-steam" aria-hidden="true">
+    <path class="b-wisp" d="M170 170 C150 130 190 110 170 70 C160 50 175 35 170 20"/>
+    <path class="b-wisp b-w2" d="M210 165 C230 125 190 100 212 62 C224 40 206 28 212 8"/>
+    <path class="b-wisp b-w3" d="M250 172 C270 136 236 116 254 80 C264 60 250 46 256 30"/>
+  </g>
+  <ellipse cx="210" cy="200" rx="128" ry="22" fill="#f7f1e3"/>
+  <g fill="#e2b13c"><circle cx="160" cy="197" r="4"/><circle cx="236" cy="203" r="3"/><circle cx="270" cy="196" r="4"/><circle cx="190" cy="206" r="3"/></g>
+  <g fill="#7a3a1a"><circle cx="205" cy="195" r="5"/><circle cx="250" cy="208" r="4"/><circle cx="140" cy="204" r="4"/></g>
+  <path d="M72 206 C58 320 120 404 210 404 C300 404 362 320 348 206 Z" fill="url(#b-clay)"/>
+  <path d="M290 214 C330 300 300 380 230 402 C300 400 360 320 348 206 Z" fill="#000" opacity=".22"/>
+  <path d="M90 300 Q210 352 330 300 L326 272 Q210 322 94 272 Z" fill="url(#b-brass)"/>
+  <text class="b-engrave"><textPath href="#b-belly" startOffset="50%" text-anchor="middle">{e(BIRYANI["name"])}</textPath></text>
+  <ellipse cx="210" cy="206" rx="140" ry="26" fill="url(#b-brass)"/>
+  <ellipse cx="210" cy="203" rx="126" ry="19" fill="#5e2410"/>
+  <g class="b-seal"><ellipse cx="210" cy="198" rx="124" ry="19" fill="none" stroke="#ead6a8" stroke-width="13" stroke-linecap="round" stroke-dasharray="58 6 40 7 66 5"/></g>
+  <g class="b-lid">
+    <path d="M86 198 Q210 90 334 198 Q210 214 86 198 Z" fill="url(#b-clay)"/>
+    <path d="M250 120 Q310 150 334 198 Q300 204 268 206 Q282 160 250 120 Z" fill="#000" opacity=".2"/>
+    <path d="M120 176 Q170 128 230 118" fill="none" stroke="#f3b183" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="210" cy="116" rx="26" ry="10" fill="url(#b-brass)"/>
+    <rect x="198" y="96" width="24" height="22" rx="8" fill="url(#b-brass)"/>
+  </g>
+  <g class="b-spice" aria-hidden="true">
+    <path d="M40 388 q22 -40 62 -30 q-24 36 -62 30 Z" fill="#3f7a3a"/><path d="M42 387 L100 359" stroke="#2c5a28" stroke-width="2"/>
+    <g transform="translate(368 380)" fill="#7a3a1a"><path d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z"/><circle r="4" fill="#c9973c"/></g>
+  </g>
+</svg>'''
+
+
+def layers_svg():
+    """Cutaway of the handi for the cooking sequence. data-step on the figure decides which layers show."""
+    return '''<svg class="b-cut" viewBox="0 0 400 380" aria-hidden="true">
+  <defs><clipPath id="b-inside"><path d="M70 150 C62 270 120 340 200 340 C280 340 338 270 330 150 Z"/></clipPath></defs>
+  <g class="b-fire"><path d="M130 372 q10 -30 22 -8 q8 -26 20 -4 q10 -22 20 2 q12 -24 22 -2 q10 -22 20 4 q12 -18 22 8 Z" fill="#e6772e"/><path d="M160 372 q8 -16 16 -2 q8 -14 16 0 q8 -14 16 2 q8 -12 16 0 Z" fill="#f3c34a"/></g>
+  <path d="M56 146 C46 284 112 354 200 354 C288 354 354 284 344 146 Z" fill="#9a4120"/>
+  <g clip-path="url(#b-inside)">
+    <rect x="40" y="150" width="320" height="200" fill="#3a1a0c"/>
+    <rect class="b-l b-l1" x="40" y="292" width="320" height="60" fill="#8b3a17"/>
+    <g class="b-l b-l1"><circle cx="120" cy="300" r="14" fill="#6e2c10"/><circle cx="190" cy="306" r="16" fill="#6e2c10"/><circle cx="262" cy="298" r="13" fill="#6e2c10"/></g>
+    <rect class="b-l b-l2" x="40" y="236" width="320" height="58" fill="#f5eedc"/>
+    <rect class="b-l b-l3" x="40" y="224" width="320" height="14" fill="#9b5a22"/>
+    <rect class="b-l b-l4" x="40" y="176" width="320" height="50" fill="#f7f1e3"/>
+    <g class="b-l b-l4"><path d="M60 196 h60 M150 188 h50 M230 200 h70 M100 212 h40" stroke="#e2a72e" stroke-width="7" stroke-linecap="round"/><circle cx="210" cy="206" r="5" fill="#3f7a3a"/><circle cx="130" cy="186" r="4" fill="#3f7a3a"/><circle cx="290" cy="188" r="5" fill="#3f7a3a"/></g>
+  </g>
+  <path d="M56 146 C46 284 112 354 200 354 C288 354 354 284 344 146" fill="none" stroke="#5e2410" stroke-width="6"/>
+  <rect x="44" y="138" width="312" height="14" rx="7" fill="#c9973c"/>
+  <g class="b-cover">
+    <rect x="50" y="126" width="300" height="16" rx="8" fill="#ead6a8"/>
+    <path d="M60 132 Q200 40 340 132 Z" fill="#9a4120"/>
+    <g fill="#2b2b2b"><circle cx="160" cy="98" r="9"/><circle cx="200" cy="90" r="10"/><circle cx="240" cy="98" r="9"/></g>
+    <g fill="#e6772e" opacity=".8"><circle cx="160" cy="96" r="4"/><circle cx="200" cy="88" r="4"/><circle cx="240" cy="96" r="4"/></g>
+  </g>
+  <g class="b-open"><path d="M150 120 C130 90 170 70 150 40 M200 116 C220 86 180 66 202 30 M250 120 C270 92 236 72 254 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".5"/></g>
+</svg>'''
+
+
+def build_biryani():
+    B = BIRYANI
+    def item(it):
+        rows = "".join(f'''<li><span class="b-size mono">{e(label)}</span><b class="b-price">{inr(price)}</b>
+          <span class="b-qty" data-key="{e(it["id"])}|{e(label)}" data-name="{e(it["name"])}" data-size="{e(label)}" data-price="{price}">
+            <button type="button" class="b-minus" aria-label="One less {e(it["name"])}, {e(label.lower())}">&minus;</button>
+            <output aria-live="polite">0</output>
+            <button type="button" class="b-plus" aria-label="One more {e(it["name"])}, {e(label.lower())}">+</button>
+          </span></li>''' for label, price in it["sizes"])
+        return f'''<article class="b-item b-rv"><h3>{e(it["name"])}</h3><p>{e(it["desc"])}</p><ul class="b-sizes">{rows}</ul></article>'''
+    biryanis = "".join(item(i) for i in B["biryanis"])
+    sides = "".join(item(i) for i in B["sides"])
+    steps = "".join(f'''<li class="b-step" data-step="{n}"><div class="mono eyebrow">{e(when)}</div><h3>{e(name)}</h3><p>{e(text)}</p></li>''' for n, (name, when, text) in enumerate(B["steps"]))
+    faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in B["faq"])
+    ribbon = " · ".join([e(B["name"])] * 6)
+    lead = B["lead_hours"]
+    body = f'''<main id="main" class="b-page">
+  <div class="b-progress" aria-hidden="true"></div>
+  <section class="b-hero on-stage" aria-labelledby="b-title">
+    <div class="b-hero-in">
+      <div class="b-hero-txt">
+        <div class="mono hint">From the Slate House kitchen · order {lead} hours ahead</div>
+        <h1 id="b-title">{e(B["name"])}</h1>
+        <p>{e(B["intro"])}</p>
+        <div class="acts"><a class="btn btn-solid" href="#menu">Choose your biryani</a><a class="btn" href="#how">How it's cooked</a></div>
+        <dl class="specs">
+          <div><dt class="mono">Order ahead</dt><dd>{lead} hours</dd></div>
+          <div><dt class="mono">Cooked</dt><dd>On dum, sealed</dd></div>
+          <div><dt class="mono">Served in</dt><dd>An engraved handi</dd></div>
+        </dl>
+      </div>
+      <figure class="b-hero-pic">{handi_svg()}<figcaption class="mono hint">Scroll to lift the lid</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="b-ribbon" aria-hidden="true"><div>{ribbon}</div></div>
+
+  <section class="sec" id="menu">
+    <div class="mono eyebrow">The menu</div>
+    <h2 class="title b-rv">Three biryanis, two sizes</h2>
+    <p class="lede">Each one is cooked for your order and sealed in its own handi. Add what you want here and the order writes itself below.</p>
+    <div class="b-grid">{biryanis}</div>
+    <h3 class="sub" style="margin-top:2.2em">On the side</h3>
+    <div class="b-grid b-grid-3">{sides}</div>
+    <p class="note" style="margin-top:1.6em">{e(B["price_note"])}</p>
+  </section>
+
+  <section class="sec b-how" id="how">
+    <div class="mono eyebrow">How it's cooked</div>
+    <h2 class="title b-rv">Three hours, one handi</h2>
+    <div class="b-seq">
+      <figure class="b-fig" id="b-fig" data-step="0">{layers_svg()}<figcaption class="mono" id="b-figcap">{e(B["steps"][0][0])}</figcaption></figure>
+      <ol class="b-steps">{steps}</ol>
+    </div>
+  </section>
+
+  <section class="sec" id="order">
+    <div class="mono eyebrow">Order</div>
+    <h2 class="title">Your order</h2>
+    <form class="enq" id="b-form" novalidate>
+      <div class="fields">
+        <label class="mono full" for="b-when">When you want to eat<input id="b-when" name="when" type="datetime-local" step="900" required></label>
+        <p class="note full" id="b-earliest"></p>
+        <label class="mono full" for="b-name">Your name<input id="b-name" name="name" type="text" autocomplete="name"></label>
+        <label class="mono" for="b-how-get">Pickup or delivery<select id="b-how-get" name="how"><option value="pickup">Pickup</option><option value="delivery">Delivery</option></select></label>
+        <label class="mono" for="b-spice">Spice<select id="b-spice" name="spice"><option>Medium</option><option>Mild</option><option>Hot</option></select></label>
+        <label class="mono full" for="b-addr" id="b-addr-wrap" hidden>Delivery address<input id="b-addr" name="address" type="text" autocomplete="street-address"></label>
+        <label class="mono full" for="b-note">Anything else<input id="b-note" name="note" type="text" placeholder="Allergies, extra raita, a birthday"></label>
+        <p class="problem" id="b-problem" role="alert" hidden></p>
+      </div>
+      <div class="out">
+        <ul class="b-lines" id="b-lines"></ul>
+        <p class="total" id="b-total"></p>
+        <label class="mono" for="b-msg">Your message<textarea id="b-msg" readonly></textarea></label>
+        <div class="send">
+          <a class="btn btn-solid" id="b-wa" href="https://wa.me/{e(B["whatsapp"])}" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="btn" type="submit">Copy</button>
+        </div>
+        <p class="mono send-status" id="b-copied" aria-live="polite"></p>
+        <p class="note">Sending opens WhatsApp with your order filled in. Nothing is cooked until Priyanka confirms.</p>
+      </div>
+    </form>
+    <noscript><p class="note">The order builder needs JavaScript. Message Priyanka on WhatsApp with what you'd like and when.</p></noscript>
+  </section>
+
+  <section class="sec" id="questions">
+    <div class="mono eyebrow">Questions</div>
+    <h2 class="title">Before you order</h2>
+    <div class="faq">{faq}</div>
+  </section>
+
+  <a class="b-bar" id="b-bar" href="#order" hidden><span id="b-bar-txt"></span><b>Review order</b></a>
+  <script type="application/json" id="b-data">{json.dumps({"lead": lead, "whatsapp": B["whatsapp"], "name": B["name"], "steps": [s[0] for s in B["steps"]]}, ensure_ascii=False)}</script>
+</main>'''
+    return page("biryani/index.html", B["name"], B["intro"], body, current="biryani/", scripts=("site.js", "biryani.js"))
+
+
 def build_manifest():
     m = {"name": SITE["name"], "short_name": SITE["name"], "start_url": "./", "display": "browser",
          "background_color": "#10151a", "theme_color": "#10151a",
@@ -859,7 +1025,7 @@ def build_sitemap(paths):
 
 
 if __name__ == "__main__":
-    built = [build_home(), build_rooms_index()] + [build_room(i, r) for i, r in enumerate(ROOMS)] + [build_house(), build_visit(), build_enquire()]
+    built = [build_home(), build_rooms_index()] + [build_room(i, r) for i, r in enumerate(ROOMS)] + [build_house(), build_biryani(), build_visit(), build_enquire()]
     build_manifest()
     build_sitemap(built)
     print("built", len(built), "pages:", ", ".join(built))

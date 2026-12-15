@@ -188,5 +188,39 @@
       ["Can I book the whole house?", "Yes. All twelve rooms sleep 32 guests. Write to us with your dates for a whole-house rate."],
       ["Is the Wi-Fi good enough to work on?", "It handles video calls in the rooms and on the terrace. There is a desk in every room."]
     ]
+  },
+
+  "biryani": {
+    "name": "Biryani by Priyanka",
+    "tab": "Biryani",
+    "lead_hours": 3,
+    "whatsapp": "910000000000",
+    "intro": "Dum biryani cooked to order in Priyanka's kitchen, sealed with dough in a clay handi with her name engraved on it. Order at least three hours before you want to eat.",
+    "price_note": "Prices are placeholders until Priyanka sets them. Drawings stand in for food photos.",
+    "biryanis": [
+      { "id": "chicken", "name": "Chicken dum biryani", "desc": "Bone-in chicken marinated in yogurt and whole spices, layered with long-grain rice, fried onions, mint and saffron milk.",
+        "sizes": [["Serves 2", 649], ["Serves 4", 1199]] },
+      { "id": "mutton", "name": "Mutton dum biryani", "desc": "Slow-cooked mutton on the bone under the rice, so the meat finishes tender in the sealed handi.",
+        "sizes": [["Serves 2", 849], ["Serves 4", 1599]] },
+      { "id": "paneer", "name": "Paneer and vegetable dum biryani", "desc": "Paneer, potato, carrot and beans in a spiced yogurt base, layered and sealed the same way.",
+        "sizes": [["Serves 2", 549], ["Serves 4", 999]] }
+    ],
+    "sides": [
+      { "id": "raita", "name": "Burani raita", "desc": "Thick yogurt with garlic and roasted cumin.", "sizes": [["One bowl", 99]] },
+      { "id": "salan", "name": "Mirchi ka salan", "desc": "Green chillies in a peanut, sesame and tamarind gravy.", "sizes": [["One bowl", 149]] },
+      { "id": "phirni", "name": "Phirni", "desc": "Ground rice set with milk, cardamom and pistachio.", "sizes": [["One bowl", 129]] }
+    ],
+    "steps": [
+      ["You order", "Three hours before", "Pick your biryani and a time. Priyanka confirms on WhatsApp and starts cooking for you."],
+      ["Layered", "In the handi", "Marinated meat goes in first, then par-cooked rice, fried onions, mint and saffron milk, layer on layer."],
+      ["Sealed on dum", "Low heat, no peeking", "The lid is sealed to the handi with dough, and the biryani finishes slowly in its own steam."],
+      ["Opened at your table", "The seal is yours to break", "It reaches you still sealed. Crack the dough, lift the lid and serve from the handi."]
+    ],
+    "faq": [
+      ["How far ahead do I need to order?", "At least three hours before you want to eat, so it can be cooked for your order."],
+      ["How many does one handi feed?", "Each biryani comes in two sizes, for two or for four. For a larger group, order several handis."],
+      ["How do I pay?", "Placeholder: Priyanka confirms the order and the payment details on WhatsApp."],
+      ["Do you deliver?", "Placeholder: choose pickup or delivery when you order, and Priyanka confirms on WhatsApp."]
+    ]
   }
 }
