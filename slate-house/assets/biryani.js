@@ -148,7 +148,7 @@
 
   /* ---------- motion: reveals, active sub-nav, hero fallback ---------- */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('b-js');
     var groups = ['.b-grid', '.b-osteps', '.b-page .faq', '.b-hero-specs', '.b-seq'];
     document.querySelectorAll('.b-item, .b-osteps li, .b-page .faq details, .b-page .eyebrow, .b-page .lede').forEach(function (el) { el.setAttribute('data-in', ''); });
@@ -182,7 +182,7 @@
 
   // browsers without scroll-driven animations still get the lid, seal, steam and progress bar
   var scrollTL = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
-  if (!scrollTL && !reduce) {
+  if (!scrollTL) {
     var lid = document.querySelector('.b-lid'), seal = document.querySelector('.b-seal'), steam = document.querySelector('.b-steam'), txt = document.querySelector('.b-hero-txt'), prog = document.querySelector('.b-progress');
     var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, ticking = false;
     var paint = function () {

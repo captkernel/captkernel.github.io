@@ -429,6 +429,9 @@ textarea{resize:vertical;min-height:13rem}
   .b-wisp{animation:b-wisp 3.6s ease-in-out infinite}
   .b-w2{animation-delay:-1.2s}.b-w3{animation-delay:-2.4s}
   @keyframes b-wisp{0%,100%{transform:translateY(0);opacity:.25}50%{transform:translateY(-14px);opacity:.7}}
+}
+/* the lid, seal, steam and progress bar follow the reader's own scroll, so they run with Reduce Motion on too */
+@media all{
   @supports (animation-timeline:scroll()){
     .b-progress{animation:b-grow 1ms linear both;animation-timeline:scroll(root)}
     .b-lid{animation:b-lift 1ms linear both;animation-timeline:scroll(root);animation-range:0 60vh}
@@ -503,9 +506,15 @@ textarea{resize:vertical;min-height:13rem}
   .b-hero-pic .hint{animation:b-nudge 2.4s ease-in-out infinite}
   @keyframes b-nudge{50%{transform:translateY(6px);opacity:.6}}
 }
+/* with Reduce Motion on, the tickers still move (slowly, and they pause on touch) and sections fade in without sliding */
 @media (prefers-reduced-motion:reduce){
-  .b-js .b-rv,.b-js [data-in]{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
-  .b-run{white-space:normal;flex-wrap:wrap;justify-content:center}
-  .b-run[aria-hidden]{display:none}
-  .b-track{width:auto}
+  .b-track{animation:b-marquee calc(var(--dur) * 2) linear infinite}
+  .b-ribbon-alt .b-track{animation-direction:reverse}
+  .b-ribbon:hover .b-track,.b-ribbon:focus-within .b-track,.b-ribbon:active .b-track{animation-play-state:paused}
+  @keyframes b-marquee{to{transform:translateX(-50%)}}
+  .b-js .b-rv,.b-js [data-in],.b-js .b-art[data-in],.b-js .b-photo[data-in]{transform:none!important;clip-path:none!important;transition:opacity .9s ease!important;transition-delay:var(--d,0ms)!important}
 }
+/* the sub-nav scrolls inside itself so the page never gets wider than a phone screen */
+.b-page{overflow-x:clip}
+.b-sub{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.b-sub::-webkit-scrollbar{display:none}
