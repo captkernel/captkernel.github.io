@@ -31,6 +31,7 @@
   --accent:#5fd0b4; --accent-soft:#12261f; --on-ink:#0d0f11; --on-ink-2:#3f454c; --accent-on-ink:#0b5e4e; --shadow:rgb(0 0 0 / .55); color-scheme:dark }
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 ::selection{background:var(--accent);color:var(--bg)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
@@ -100,34 +101,52 @@ a{color:inherit}
 .sections{min-width:0}
 /* stacked panels (from the Contents page's Roles section): each section pins to the top and the
    next one slides over it with a soft shadow. Tall panels scroll to their end first (top set in JS). */
-.sec{position:sticky;top:var(--pin,0px);min-height:100svh;background:var(--bg);border-top:2px solid var(--ink);
+.sec{position:sticky;top:var(--pin,0px);background:var(--bg);border-top:2px solid var(--ink);
   padding:64px 40px 72px;display:grid;gap:28px;align-content:start;box-shadow:0 -18px 36px -14px var(--shadow)}
 .sec:nth-child(odd of .sec){background:var(--bg-2)}
 .sec:first-of-type{box-shadow:none}
-@media (prefers-reduced-motion:reduce){.sec{position:relative;top:auto!important;min-height:0;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.sec{position:relative;top:auto!important;box-shadow:none}}
 .sec-head{display:grid;gap:10px}
 .sec h2{font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.015em;max-width:26ch;text-wrap:balance}
 .body{font-size:17px;color:var(--muted);max-width:64ch}
-.goal-line{font-family:var(--display);font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-.018em;font-weight:500;max-width:24ch;text-wrap:balance}
+.goal-line{max-width:30ch!important;font-family:var(--display);font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-.018em;font-weight:500;max-width:24ch;text-wrap:balance}
 .goal-line span{color:var(--accent)}
 
+.sec.split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:48px;align-items:start}
+.split-body{display:grid;gap:16px;padding-top:30px}
+.split-body .body{font-size:16.5px;margin:0!important}
+@media (max-width:1020px){.sec.split{grid-template-columns:1fr}.split-body{padding-top:0}}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
 .cols div{padding:20px 24px 0 0;display:grid;gap:8px;align-content:start}
 .cols div + div{padding-left:24px;border-left:1px solid var(--line)}
 .cols h3{font-size:18px;font-weight:600}
 .cols p{font-size:15.5px;color:var(--muted)}
 
-.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
-.app{background:var(--bg);padding:26px;display:grid;gap:10px;align-content:start}
-.app .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.for{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.st{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+.tabs{display:grid;gap:0;border:1px solid var(--line-2);border-radius:4px;background:var(--bg)}
+.tablist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line-2)}
+.tablist button{font:inherit;text-align:left;background:transparent;color:var(--muted);border:0;border-right:1px solid var(--line-2);padding:16px 18px 14px;cursor:pointer;display:grid;gap:2px;position:relative}
+.tablist button:last-child{border-right:0}
+.tablist button span{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.tablist button small{font-size:13px;color:var(--faint)}
+.tablist button:hover{color:var(--ink);background:var(--bg-2)}
+.tablist button[aria-selected="true"]{color:var(--ink);background:var(--bg)}
+.tablist button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent)}
+.tabpanel{padding:28px 28px 24px;display:grid;gap:24px}
+.tabpanel:not([hidden]){animation:tab-in 320ms cubic-bezier(.16,1,.3,1)}
+@keyframes tab-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tabpanel:not([hidden]){animation:none}}
+.tp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.tp-lead{font-family:var(--display);font-size:21px;line-height:1.3;font-weight:500;letter-spacing:-.01em;max-width:40ch}
+.tp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);padding-top:20px}
+.tp-col{display:grid;gap:12px;align-content:start;min-width:0}
+.tp-col h3{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-family:var(--text)}
+.tp-col ul{list-style:none;padding:0;display:grid;gap:12px}
+.tp-col li{font-size:14.5px;line-height:1.5;color:var(--muted)}
+.tp-col li b{color:var(--ink);font-weight:600}
+.tp-foot{font-size:14px;color:var(--faint);border-top:1px solid var(--line);padding-top:14px}
+.st{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--accent);white-space:nowrap;padding-top:4px}
 .st i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
 .st.b{color:var(--muted)}.st.b i{background:transparent;border:1.5px solid var(--muted)}
-.app h3{font-size:23px;font-weight:600;letter-spacing:-.02em}
-.app p{font-size:15.5px;color:var(--muted)}
-.app ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.app li{font-size:13px;border:1px solid var(--line-2);border-radius:3px;padding:3px 9px}
 
 .infra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .infra div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
@@ -183,12 +202,22 @@ a{color:inherit}
   .roll{height:22px;overflow:hidden;flex:1;min-width:0}
   .roll ol{list-style:none;padding:0;margin:0;transition:transform 520ms cubic-bezier(.16,1,.3,1)}
   .roll li{height:22px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sec{padding:48px 20px 56px;min-height:calc(100svh - 48px);margin-inline:calc(-1 * max(24px,env(safe-area-inset-left,0px)))}
+  .sec{padding:48px 20px 56px;margin-inline:calc(-1 * max(24px,env(safe-area-inset-left,0px)))}
   .tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}
   .close-in{grid-template-columns:1fr;padding-block:60px}
   .close .tag,.close-main{grid-column:1 / -1}
 }
 @media (prefers-reduced-motion:reduce){.roll ol{transition:none}}
+@media (max-width:1020px){ .tp-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:640px){
+  .tablist{grid-template-columns:1fr 1fr}
+  .tablist button{border-bottom:1px solid var(--line-2)}
+  .tablist button:nth-child(2n){border-right:0}
+  .tabpanel{padding:20px 16px}
+  .tp-head{flex-direction:column;gap:10px}
+  .tp-lead{font-size:18px}
+  .tp-grid{grid-template-columns:1fr;gap:22px}
+}
 @media (max-width:640px){
   .band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .runner{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
@@ -214,19 +243,19 @@ a{color:inherit}
   <div class="frame hero">
     <h1>An operating model for small and medium&#8209;sized schools, <span>with the infrastructure and technology to match.</span></h1>
     <div class="note">
-      <p>I run <b>Kids Planet School in Kullu</b>, the school my grandmother founded. Since July 2026 I've been rebuilding how it runs: how staff work and are recognised, how parents stay informed, how money and records are kept, and the systems underneath it all.</p>
+      <p>I run <b>Kids Planet School in Kullu</b>, the school my grandmother founded. Since July 2026 I've been rebuilding how it runs: how staff work and are recognised, how parents stay informed, how money and records are kept, and the systems that sit underneath.</p>
       <p>The school runs on it today. Next, I want other schools to run on it too.</p>
       <div class="who"><b>Karan Parmar</b>Chairman and Principal, Kids Planet School<br>Formerly AI Decision Science Manager, Accenture</div>
     </div>
     <div class="stack" aria-label="The three layers">
       <div class="layer l1"><div class="name"><span class="tag">Layer 1 · People</span><b>Apps</b></div>
-        <div class="items"><span class="chip">The Staff Room<em>For teachers</em></span><span class="chip">The School Diary<em>For parents</em></span><span class="chip">Office portal<em>For the principal and office</em></span><span class="chip">Media library<em>For the school's memories</em></span></div></div>
+        <div class="items"><span class="chip">The Staff Room<em>For teachers</em></span><span class="chip">The School Diary<em>For parents</em></span><span class="chip">Internal portal<em>For the principal and office</em></span><span class="chip">Media library<em>For the school's memories</em></span></div></div>
       <div class="layer l2"><div class="name"><span class="tag">Layer 2 · How the school runs</span><b>Operating model</b></div>
         <div class="items"><span class="chip">Attendance and leave</span><span class="chip">Marks and exams</span><span class="chip">Fees and receipts</span><span class="chip">Admissions</span><span class="chip">Staff governance</span></div></div>
       <div class="layer l3"><div class="name"><span class="tag">Layer 3 · What it stands on</span><b>Infrastructure</b></div>
         <div class="items"><span class="chip">One school record<em>Every child, every year</em></span><span class="chip">WhatsApp intake<em>Messages into records</em></span><span class="chip">AI checks<em>A person approves</em></span><span class="chip">Media catalogue<em>Who, what, where</em></span></div></div>
     </div>
-    <p class="cap">How the pieces fit. Each layer rests on the one below it.</p>
+    <p class="cap">Each layer rests on the one below it.</p>
   </div>
 </header>
 
@@ -248,14 +277,14 @@ a{color:inherit}
         <p class="goal-line">A school that runs and governs itself, <span>so its people can give their time to every child's education.</span></p>
       </section>
 
-      <section class="sec" id="why" data-name="Why I'm doing this">
+      <section class="sec split" id="why" data-name="Why I'm doing this">
         <div class="sec-head"><span class="tag">Why I'm doing this</span><h2>Small schools run on WhatsApp, paper registers and one person's memory.</h2></div>
-        <p class="body">When I took over, every fee arrived as a screenshot in a class group, records were spread across nine years of spreadsheets, and the only person who could see everything was the principal. The software sold to schools like ours is built for large chains, with hundreds of features and weeks of setup. Small schools buy it, and within a term they're back on WhatsApp.</p>
-        <p class="body">So I started building what our school actually needed, inside the school, used every day by our own teachers and parents.</p>
+        <div class="split-body"><p class="body">When I took over, every fee arrived as a screenshot in a class group, records were spread across nine years of spreadsheets, and the only person who could see everything was the principal. The software sold to schools like ours is built for large chains, with hundreds of features and weeks of setup. Small schools buy it, and within a term they're back on WhatsApp.</p>
+        <p class="body">So I started building what our school actually needed, inside the school, used every day by our own teachers and parents.</p></div>
       </section>
 
       <section class="sec" id="model" data-name="The operating model">
-        <div class="sec-head"><span class="tag">Layer 2 · The operating model</span><h2>A clear way for a school to run, that starts small and grows with it.</h2></div>
+        <div class="sec-head"><span class="tag">Layer 2 · The operating model</span><h2>A clear way to run a school, one that starts small and grows with it.</h2></div>
         <div class="cols">
           <div><h3>Runs on one record</h3><p>Every fee, mark, attendance entry and admission lands in one place, so everyone works from the same facts.</p></div>
           <div><h3>Governed and rewarded</h3><p>Staff duties are clear, checks are verified, and good work is seen and rewarded instead of going unnoticed.</p></div>
@@ -264,25 +293,97 @@ a{color:inherit}
       </section>
 
       <section class="sec" id="technology" data-name="The technology">
-        <div class="sec-head"><span class="tag">Layer 1 · The technology</span><h2>Four simple apps, one for each group of people in a school.</h2></div>
-        <div class="apps">
-          <article class="app"><div class="top"><span class="for">For teachers</span><span class="st"><i></i>Live</span></div>
-            <h3>The Staff Room</h3><p>A staff app that feels like social media. Each teacher has a Door instead of a profile, colleagues can Knock, and real work earns stars.</p>
-            <ul><li>Attendance and leave</li><li>Marks entry</li><li>Exam paper from a photo</li><li>Fee checks</li></ul></article>
-          <article class="app"><div class="top"><span class="for">For parents</span><span class="st"><i></i>Live</span></div>
-            <h3>The School Diary</h3><p>Today's timetable, the calendar, exams and notices on the phone. Every parent is checked against school records before they see anything.</p>
-            <ul><li>Calendar</li><li>Exam schedule</li><li>Notices with alerts</li></ul></article>
-          <article class="app"><div class="top"><span class="for">For the office</span><span class="st"><i></i>Live</span></div>
-            <h3>Office portal</h3><p>Admissions, records, marks, salaries and compliance in one console, with online admissions on the school website.</p>
-            <ul><li>Admissions</li><li>Fee verification</li><li>Records</li><li>Salaries</li></ul></article>
-          <article class="app"><div class="top"><span class="for">For the school's memories</span><span class="st b"><i></i>Building</span></div>
-            <h3>Media library</h3><p>Every photo and video since 2010, tagged by who's in it, what's happening, where and when, and where it may be used.</p>
-            <ul><li>Face tags</li><li>Moments in videos</li><li>Consent per use</li></ul></article>
+        <div class="sec-head"><span class="tag">Layer 1 · The technology</span><h2>Four apps, one for each group of people in the school.</h2></div>
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="The four apps">
+            <button role="tab" id="t-staff" aria-controls="p-staff" aria-selected="true"><span>The Staff Room</span><small>Teachers</small></button>
+            <button role="tab" id="t-diary" aria-controls="p-diary" aria-selected="false" tabindex="-1"><span>The School Diary</span><small>Parents</small></button>
+            <button role="tab" id="t-portal" aria-controls="p-portal" aria-selected="false" tabindex="-1"><span>Internal portal</span><small>Principal and office</small></button>
+            <button role="tab" id="t-media" aria-controls="p-media" aria-selected="false" tabindex="-1"><span>Media library</span><small>The school's memories</small></button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="p-staff" aria-labelledby="t-staff">
+            <div class="tp-head"><p class="tp-lead">A staff app built like a social network, so the admin work gets done because people want to be there.</p><span class="st"><i></i>Live</span></div>
+            <div class="tp-grid">
+              <div class="tp-col"><h3>Doors, not profiles</h3><ul>
+                <li><b>A Door for everyone.</b> Each staff member's page is a Door. It is always open, and they decorate it.</li>
+                <li><b>Knock.</b> A friendly poke. Only the Door's owner sees who knocked.</li>
+                <li><b>The wall.</b> Notes on a Door that everyone can read. There are no private chats.</li>
+                <li><b>Stars and levels.</b> Earned for real work. They unlock things to decorate a Door with.</li></ul></div>
+              <div class="tp-col"><h3>The work inside it</h3><ul>
+                <li><b>Attendance and leave.</b> The daily register, leave requests and cover for absent teachers.</li>
+                <li><b>Marks.</b> Teachers enter marks, then check them against the master sheets.</li>
+                <li><b>Exam papers from a photo.</b> A photo of a handwritten paper becomes a formal paper. Both teachers approve it, and it reaches the office ready to print.</li>
+                <li><b>Fee checks.</b> Class teachers confirm each quarter's fees for their class.</li></ul></div>
+              <div class="tp-col"><h3>The social side</h3><ul>
+                <li><b>Home feed.</b> School news, events and today's timetable.</li>
+                <li><b>Class walls and yearbooks.</b> Photo albums for every class, with faces tagged.</li>
+                <li><b>Birthdays and polls.</b> Cards for birthdays and work anniversaries, and quick staff polls.</li></ul></div>
+            </div>
+            <p class="tp-foot">Teachers sign in with Google on any phone. Stars come from uploading class photos, confirming fees, entering marks, checking papers and completing records.</p>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="p-diary" aria-labelledby="t-diary" hidden>
+            <div class="tp-head"><p class="tp-lead">The parents' app. It shows each family what matters today, and only real parents get in.</p><span class="st"><i></i>Live</span></div>
+            <div class="tp-grid">
+              <div class="tp-col"><h3>What parents see</h3><ul>
+                <li><b>Today first.</b> Today, tomorrow and the next school day at a glance, with the next exam.</li>
+                <li><b>School calendar.</b> Working days, holidays and class-specific Saturdays.</li>
+                <li><b>Exams and syllabus.</b> The date sheet and syllabus for their child's class.</li>
+                <li><b>Profile.</b> Their child's school record.</li></ul></div>
+              <div class="tp-col"><h3>How a parent gets in</h3><ul>
+                <li><b>Google sign-in.</b> The parent gives their child's name, class and their relation.</li>
+                <li><b>Checked at school.</b> The office computer compares the request with guardian records, fee payers, WhatsApp names and siblings, and suggests a verdict.</li>
+                <li><b>Office confirms.</b> One tap links the family. The class list never leaves the school.</li></ul></div>
+              <div class="tp-col"><h3>Built, switching on next</h3><ul>
+                <li><b>Notices with read ticks.</b> The office sees who has read each notice.</li>
+                <li><b>Phone alerts.</b> Push notifications for new notices.</li>
+                <li><b>Results.</b> Each child's marks, released class by class.</li></ul></div>
+            </div>
+            <p class="tp-foot">Sent to every class group on 7 December 2026. 48 families were verified within two days.</p>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="p-portal" aria-labelledby="t-portal" hidden>
+            <div class="tp-head"><p class="tp-lead">The principal's and office's console, running on the school's own computer.</p><span class="st"><i></i>Live</span></div>
+            <div class="tp-grid">
+              <div class="tp-col"><h3>Students and families</h3><ul>
+                <li><b>Nine years of records.</b> Every student, enrolment, guardian and sibling link in one place.</li>
+                <li><b>Admissions.</b> Online applications arrive in an inbox with their status and history.</li>
+                <li><b>Phone checks.</b> Each family's numbers on record, compared with every number seen for them.</li>
+                <li><b>Parent sign-ups.</b> The evidence behind each parent app request, ready to approve.</li></ul></div>
+              <div class="tp-col"><h3>Fees</h3><ul>
+                <li><b>Verification by quarter.</b> Each child's fee checked against the ledger, the WhatsApp receipt and the class teacher.</li>
+                <li><b>Locks.</b> Verified fees are locked so later changes can't undo them.</li>
+                <li><b>Flags.</b> Old receipts, very large payments and payments from unknown senders are raised for review.</li></ul></div>
+              <div class="tp-col"><h3>Staff and compliance</h3><ul>
+                <li><b>Staff.</b> Profiles, salaries, staff attendance, the timetable and cover planning.</li>
+                <li><b>Compliance.</b> Government returns, the compliance calendar and a register of official circulars.</li></ul></div>
+            </div>
+            <p class="tp-foot">It runs on the school's own network, so the full record never leaves the building.</p>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="p-media" aria-labelledby="t-media" hidden>
+            <div class="tp-head"><p class="tp-lead">Every photo and video the school has, searchable by who, what, where and when, and safe to use.</p><span class="st b"><i></i>Building</span></div>
+            <div class="tp-grid">
+              <div class="tp-col"><h3>Already working</h3><ul>
+                <li><b>Face tagging.</b> 5,723 photos tagged, with every photographed child and 19 staff members named.</li>
+                <li><b>Galleries.</b> Each child's photos on their record, and "In this photo" tags in the staff app.</li></ul></div>
+              <div class="tp-col"><h3>Being built</h3><ul>
+                <li><b>One library since 2010.</b> Originals kept safe, with previews for quick browsing.</li>
+                <li><b>Moments in videos.</b> Each clip broken into moments: what's happening, where and when it was shot, and its energy level.</li>
+                <li><b>Consent per use.</b> Parents can opt out of each use: the app, social media, print or press.</li></ul></div>
+              <div class="tp-col"><h3>What it's for</h3><ul>
+                <li><b>The right clip, fast.</b> Find a high-energy moment from Parents' Day in seconds.</li>
+                <li><b>Fair coverage.</b> See how often each child appears, so no child is left out.</li>
+                <li><b>A usage log.</b> A record of where every photo has been used.</li></ul></div>
+            </div>
+            <p class="tp-foot">Tags are confirmed by the office and teachers before anything is used.</p>
+          </div>
         </div>
       </section>
 
       <section class="sec" id="infrastructure" data-name="The infrastructure">
-        <div class="sec-head"><span class="tag">Layer 3 · The infrastructure</span><h2>The part nobody sees, and the part that makes the rest work.</h2></div>
+        <div class="sec-head"><span class="tag">Layer 3 · The infrastructure</span><h2>The part nobody sees, and the reason the rest works.</h2></div>
         <dl class="infra">
           <div><dt>Record</dt><dd><b>One school record</b>Nine years of students, families, fees, marks and staff, cleaned into one database.</dd></div>
           <div><dt>Privacy</dt><dd><b>Children's data stays at school</b>The full record lives on the school's own computer. Only what each app needs goes online.</dd></div>
@@ -369,6 +470,24 @@ a{color:inherit}
     secs.forEach((s) => { s.style.setProperty("--pin", Math.min(head, vh - s.offsetHeight) + "px"); });
   };
   pin(); addEventListener("resize", pin);
+
+  // Tabs
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (t, focus) => {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    if (focus) t.focus();
+    pin();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", (e) => {
+      const k = e.key; let j = null;
+      if (k === "ArrowRight") j = (i + 1) % tabs.length; else if (k === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      else if (k === "Home") j = 0; else if (k === "End") j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+    });
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin);
 })();
 </script>
