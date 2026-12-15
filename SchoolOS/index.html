@@ -165,8 +165,10 @@ a{color:inherit}
 .l1 .chip-link:hover{background:var(--on-ink);color:var(--ink);border-color:var(--on-ink)}
 .l1 .chip-link:hover em{color:var(--muted)}
 .apps-v{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.av{border:1px solid var(--line-2);border-radius:6px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--bg)}
-.av-art{background:var(--bg-2);border-bottom:1px solid var(--line-2);height:250px;display:flex;align-items:center;justify-content:center;gap:22px;padding:18px;overflow:hidden}
+.av{border:1px solid var(--line-2);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--bg);transition:border-color .2s,transform .25s cubic-bezier(.16,1,.3,1)}
+.av:hover{border-color:var(--accent);transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.av:hover{transform:none}}
+.av .k-stage{border:0;border-bottom:1px solid var(--line-2);border-radius:0;height:300px}
 .av-txt{padding:18px 20px 20px;display:grid;gap:8px;align-content:start}
 .av-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .av h3{font-size:22px;font-weight:600;letter-spacing:-.015em}
@@ -176,63 +178,167 @@ a{color:inherit}
 .av-link{justify-self:start;display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:600;font-size:14px;text-decoration:none;color:var(--bg);background:var(--ink);padding:8px 14px;border-radius:999px}
 .av-link:hover{background:var(--accent)}
 .art-note{font-size:13px;color:var(--faint)}
-.phone{width:150px;height:218px;border:2px solid var(--ink);border-radius:22px;background:var(--bg);padding:10px 10px 8px;display:flex;flex-direction:column;gap:7px;flex:none;box-shadow:0 10px 24px -14px var(--shadow)}
-.ph-bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-weight:600;font-size:12.5px}
-.ph-bar i{width:16px;height:16px;border-radius:50%;background:var(--line-2)}
-.mini-door{position:relative;flex:1;border:1.5px solid var(--door-line);border-radius:56px 56px 3px 3px;background:var(--door);display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:2px;margin:0 8px}
-.md-av{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:10px;font-weight:600}
-.md-nm{font-size:10.5px;font-weight:600}
-.md-bub{margin-top:6px;font-size:9.5px;background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:3px 6px}
-.md-knob{position:absolute;right:7px;top:62px;width:6px;height:6px;border-radius:50%;background:var(--door-line)}
-.ph-row{display:flex;justify-content:space-between;align-items:center}
-.pill-k{font-size:10.5px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px}
-.pill-s{font-size:10.5px;color:var(--accent);font-weight:600}
-.side-notes{display:grid;gap:12px;font-size:12.5px;color:var(--muted);max-width:150px}
-.side-notes span{border-left:2px solid var(--accent);padding-left:9px;display:grid}
-.side-notes b{color:var(--ink);font-size:13px}
-.day{border:1px solid var(--line-2);border-radius:8px;padding:5px 8px;display:grid;line-height:1.25}
-.day.today{background:var(--accent-soft);border-color:var(--accent)}
-.day small{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.day b{font-size:11.5px}
-.day span{font-size:10px;color:var(--muted)}
-.ph-nav{margin-top:auto;display:flex;justify-content:center;gap:6px}
-.ph-nav i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
-.ph-nav i.on{background:var(--ink)}
-.verify{display:grid;gap:7px;font-size:12px;max-width:150px}
-.vf-k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.vf{display:flex;align-items:center;gap:7px;color:var(--muted)}
-.vf::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
-.vf-v{margin-top:2px;justify-self:start;font-weight:600;font-size:12px;color:var(--bg);background:var(--accent);border-radius:999px;padding:2px 10px}
-.win{width:min(100%,320px);border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);padding:0 12px 10px;display:grid;gap:5px;box-shadow:0 10px 24px -14px var(--shadow)}
-.win-bar{display:flex;align-items:center;gap:5px;margin:0 -12px 4px;padding:7px 12px;border-bottom:1px solid var(--line-2);font-size:11.5px;font-weight:600}
-.win-bar i{width:7px;height:7px;border-radius:50%;background:var(--line-2)}
-.win-bar span{margin-left:6px}
-.grid-h,.grid-r{display:grid;grid-template-columns:58px repeat(4,1fr);gap:6px;align-items:center;font-size:10.5px;color:var(--muted)}
-.grid-h span{text-align:center;font-weight:600}.grid-h span:first-child{text-align:left}
-.c{display:block;height:13px;border-radius:3px}
-.c.v{background:var(--accent)}
-.c.w{border:1.5px solid var(--line-2)}
-.c.f{background:var(--warn)}
-.grid-k{display:flex;gap:12px;margin-top:4px;font-size:10.5px;color:var(--muted)}
-.grid-k span{display:inline-flex;align-items:center;gap:5px}
-.grid-k .c{width:12px;height:10px}
-.media{width:min(100%,330px);display:grid;gap:9px}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.tile{position:relative;aspect-ratio:3/4;border-radius:4px;background:var(--line-2)}
-.tile.t1,.tile.t4{background:var(--accent-soft)}
-.tile.t2,.tile.t5{background:var(--line)}
-.fbox{position:absolute;width:30%;aspect-ratio:1;border:1.5px solid var(--accent);border-radius:2px}
-.moments{display:grid;gap:4px}
-.mo-k{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.bars{display:flex;align-items:flex-end;gap:3px;height:46px;border-bottom:1.5px solid var(--ink)}
-.bars i{flex:1;background:var(--line-2);border-radius:2px 2px 0 0}
-.bars i.hi{background:var(--accent)}
-.consent{display:flex;gap:5px;flex-wrap:wrap}
-.consent span{font-size:11px;border:1px solid var(--line-2);border-radius:3px;padding:1px 7px}
-.consent .ok{border-color:var(--accent);color:var(--accent)}
-.consent .no{text-decoration:line-through;color:var(--faint)}
+.av .k-photo{width:min(70%,270px);margin-right:auto;margin-left:6%}
 @media (max-width:1100px){.apps-v{grid-template-columns:1fr}}
-@media (max-width:520px){.side-notes,.verify{display:none}}
+
+.k-stage{position:relative;background:radial-gradient(120% 90% at 85% 10%,var(--accent-soft),transparent 60%),var(--bg-2);
+  background-image:radial-gradient(var(--line-2) 1px,transparent 1.2px),radial-gradient(120% 90% at 85% 10%,var(--accent-soft),transparent 60%);
+  background-size:16px 16px,auto;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:22px;padding:22px;min-height:240px}
+.k-ic{flex:none}
+/* phone */
+.k-phone{width:158px;height:250px;border:2px solid var(--ink);border-radius:24px;background:var(--bg);padding:8px 9px 9px;display:flex;flex-direction:column;gap:6px;flex:none;box-shadow:0 18px 34px -18px var(--shadow)}
+.k-ph-top{display:flex;justify-content:space-between;align-items:center;font-size:8.5px;font-weight:600;color:var(--muted);padding:0 4px}
+.k-ph-top i{width:34px;height:8px;border-radius:6px;background:var(--ink)}
+.k-ph-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:13px}
+.k-av-s{width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.k-ph-body{flex:1;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}
+.k-phone.back{transform:rotate(-6deg) translate(26px,10px);opacity:.92;z-index:0}
+.k-phone.front{z-index:1}
+/* window */
+.k-win{width:min(100%,380px);border:1.5px solid var(--ink);border-radius:9px;background:var(--bg);overflow:hidden;flex:none;box-shadow:0 18px 34px -18px var(--shadow)}
+.k-win-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line-2);font-size:11px;font-weight:600}
+.k-win-bar i{width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.k-win-bar span{margin-left:6px}
+.k-win-body{display:flex;min-height:0}
+.k-side{width:78px;flex:none;border-right:1px solid var(--line-2);padding:8px 6px;display:grid;gap:3px;align-content:start;background:var(--bg-2)}
+.k-side span{font-size:9.5px;padding:3px 6px;border-radius:3px;color:var(--muted)}
+.k-side span.on{background:var(--ink);color:var(--bg);font-weight:600}
+.k-win-main{flex:1;min-width:0;padding:10px 12px;display:grid;gap:7px;align-content:start}
+/* door */
+.k-door{position:relative;flex:1;min-height:120px;border:1.5px solid var(--door-line);border-radius:60px 60px 3px 3px;background:var(--door);display:flex;flex-direction:column;align-items:center;padding-top:16px;gap:2px}
+.k-door.t1{background:color-mix(in srgb,var(--accent-soft) 70%,var(--door))}
+.k-door.t2{background:color-mix(in srgb,var(--line-2) 60%,var(--door))}
+.k-door.t3{background:color-mix(in srgb,var(--warn) 18%,var(--door))}
+.k-d-av{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:10px;font-weight:600}
+.k-d-nm{font-size:10.5px;font-weight:600}
+.k-d-bub{margin-top:6px;font-size:9.5px;background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:3px 7px;white-space:nowrap}
+.k-d-knob{position:absolute;right:8px;top:64%;width:6px;height:6px;border-radius:50%;background:var(--door-line)}
+.k-ribbon{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--bg);padding:2px 7px;border-radius:3px;white-space:nowrap}
+.k-badge{position:absolute;top:8px;right:-6px;font-size:9px;font-weight:700;background:var(--warn);color:var(--bg);padding:1px 6px;border-radius:999px}
+.k-street{display:flex;gap:12px;align-items:flex-end;width:100%;max-width:520px}
+.k-street .k-door{min-height:150px}
+/* small rows */
+.k-row{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px}
+.k-pill{font-size:10px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px}
+.k-pill.acc{border-color:var(--accent);color:var(--accent)}
+.k-pill.fill{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.k-pill.warn{background:var(--warn);border-color:var(--warn);color:var(--bg)}
+.k-strs{font-size:10.5px;color:var(--accent);font-weight:700}
+.k-ln{display:block;height:6px;border-radius:3px;background:var(--line-2)}
+.k-ln.h{height:8px;background:var(--ink);width:55%}
+/* days */
+.k-day{border:1px solid var(--line-2);border-radius:8px;padding:5px 8px;display:grid;line-height:1.25;background:var(--bg)}
+.k-day.on{background:var(--accent-soft);border-color:var(--accent)}
+.k-day small{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.k-day b{font-size:11px}
+.k-day span{font-size:9.5px;color:var(--muted)}
+/* month */
+.k-month{background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;width:200px;flex:none;box-shadow:0 18px 34px -18px var(--shadow)}
+.k-month b{font-family:var(--display);font-size:13px;display:block;margin-bottom:6px}
+.k-mg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:8.5px;text-align:center}
+.k-mg em{font-style:normal;color:var(--faint);font-weight:600}
+.k-mg i{font-style:normal;padding:2px 0;border-radius:3px;color:var(--muted)}
+.k-mg i.ex{background:var(--accent);color:var(--bg);font-weight:700}
+.k-mg i.off{background:var(--line);color:var(--faint)}
+.k-mg i.ev{outline:1.5px solid var(--warn);outline-offset:-1.5px;color:var(--ink);font-weight:700}
+.k-pad{grid-column:span 1}
+/* fee grid */
+.k-fg{display:grid;gap:5px}
+.k-fg-h,.k-fg-r{display:grid;grid-template-columns:52px repeat(4,1fr);gap:5px;align-items:center;font-size:9.5px;color:var(--muted)}
+.k-fg-h span{text-align:center;font-weight:600}.k-fg-h span:first-child{text-align:left}
+.k-c{display:block;height:12px;border-radius:3px}
+.k-c.v{background:var(--accent)}.k-c.w{border:1.5px solid var(--line-2)}.k-c.f{background:var(--warn)}
+.k-fg-k{display:flex;gap:10px;margin-top:3px;font-size:9.5px;color:var(--muted)}
+.k-fg-k span{display:inline-flex;align-items:center;gap:4px}.k-fg-k .k-c{width:11px;height:9px}
+/* photo */
+.k-photo{position:relative;width:min(100%,320px);aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 80%,var(--bg)) 0 55%,var(--line) 55%);border:1.5px solid var(--ink);flex:none;box-shadow:0 18px 34px -18px var(--shadow)}
+.k-hill{position:absolute;left:-10%;right:-10%;bottom:-30%;height:70%;border-radius:50%;background:var(--line-2)}
+.k-face{position:absolute;width:17%;aspect-ratio:1;border:2px solid var(--accent);border-radius:3px}
+.k-face::before{content:"";position:absolute;inset:18%;border-radius:50%;background:var(--door-line)}
+.k-face em{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);font-style:normal;font-size:9px;font-weight:700;white-space:nowrap;background:var(--accent);color:var(--bg);padding:1px 5px;border-radius:3px}
+/* bars */
+.k-bars{display:flex;align-items:flex-end;gap:3px;height:52px;border-bottom:1.5px solid var(--ink);width:100%}
+.k-bars i{flex:1;background:var(--line-2);border-radius:2px 2px 0 0}
+.k-bars i.hi{background:var(--accent)}
+/* toast */
+.k-toast{display:flex;gap:9px;align-items:flex-start;background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:9px 11px;box-shadow:0 14px 28px -16px var(--shadow);max-width:220px}
+.k-toast b{display:block;font-size:11.5px;line-height:1.3}
+.k-toast span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35}
+.k-toast .k-ic{color:var(--accent);margin-top:1px}
+.k-toast.warn .k-ic{color:var(--warn)}
+.k-float{position:absolute;z-index:2}
+/* doc */
+.k-doc{position:relative;width:110px;aspect-ratio:1/1.35;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;padding:12px 10px;display:grid;gap:6px;align-content:start;flex:none;box-shadow:0 14px 26px -16px var(--shadow)}
+.k-doc.sketch{transform:rotate(-4deg);background:color-mix(in srgb,var(--door) 70%,var(--bg))}
+.k-doc.sketch .k-ln{background:var(--faint);height:3px}
+.k-stamp{position:absolute;right:-10px;bottom:14px;transform:rotate(-10deg);font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:2px solid var(--accent);border-radius:4px;padding:2px 6px;background:var(--bg)}
+.k-arrow{color:var(--faint);flex:none}
+/* chips */
+.k-chips{display:flex;flex-wrap:wrap;gap:5px}
+.k-chips span{font-size:10.5px;border:1px solid var(--line-2);border-radius:3px;padding:1px 7px;background:var(--bg)}
+.k-chips .ok{border-color:var(--accent);color:var(--accent)}
+.k-chips .no{text-decoration:line-through;color:var(--faint)}
+/* list rows inside screens */
+.k-li{display:flex;align-items:center;gap:7px;font-size:10.5px;padding:4px 0;border-bottom:1px solid var(--line)}
+.k-li:last-child{border-bottom:0}
+.k-li .k-avs{width:16px;height:16px;border-radius:50%;background:var(--line-2);flex:none}
+.k-li .k-grow{flex:1;min-width:0;display:grid;gap:3px}
+.k-tg{display:flex;gap:3px}
+.k-tg i{width:18px;height:13px;border-radius:3px;border:1.5px solid var(--line-2);font-style:normal;font-size:8px;font-weight:700;display:grid;place-items:center;color:var(--faint)}
+.k-tg i.p{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.k-tg i.a{background:var(--warn);border-color:var(--warn);color:var(--bg)}
+/* post */
+.k-post{border:1px solid var(--line-2);border-radius:8px;padding:6px;display:grid;gap:5px;background:var(--bg)}
+.k-post .k-img{height:46px;border-radius:5px;background:linear-gradient(135deg,var(--accent-soft),var(--line-2))}
+/* level */
+.k-level{width:min(100%,300px);background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;display:grid;gap:8px;box-shadow:0 18px 34px -18px var(--shadow);flex:none}
+.k-level .k-lv-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted)}
+.k-level .k-lv-top b{font-family:var(--display);font-size:16px;color:var(--ink)}
+.k-prog{height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.k-prog i{display:block;height:100%;width:var(--p);background:var(--accent);border-radius:5px}
+.k-earn{display:flex;justify-content:space-between;font-size:10.5px;padding:3px 0;border-top:1px solid var(--line)}
+.k-earn b{color:var(--accent)}
+/* evidence meter */
+.k-ev{width:min(100%,320px);background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;display:grid;gap:6px;box-shadow:0 18px 34px -18px var(--shadow);flex:none}
+.k-ev-r{display:grid;grid-template-columns:110px 1fr 16px;gap:8px;align-items:center;font-size:10.5px;color:var(--muted)}
+.k-ev-r .k-prog{height:7px}
+.k-ev-r .k-ic{color:var(--accent)}
+.k-ev-r.half .k-prog i{background:var(--warn)}.k-ev-r.half .k-ic{color:var(--warn)}
+.k-verdict{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line-2);padding-top:7px;font-size:11px;font-weight:600}
+/* kanban */
+.k-kan{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.k-col{background:var(--bg-2);border-radius:6px;padding:6px;display:grid;gap:5px;align-content:start}
+.k-col small{font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between}
+.k-kc{background:var(--bg);border:1px solid var(--line-2);border-radius:5px;padding:5px;display:grid;gap:3px}
+.k-kc.acc{border-color:var(--accent)}
+/* profile */
+.k-prof{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}
+.k-prof .k-big{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700}
+.k-tl{display:flex;gap:3px;align-items:center}
+.k-tl i{flex:1;height:16px;border-radius:3px;background:var(--accent-soft);border:1px solid var(--accent);font-style:normal;font-size:8px;display:grid;place-items:center;color:var(--accent);font-weight:700}
+.k-tl i.now{background:var(--accent);color:var(--bg)}
+/* consent matrix */
+.k-cm{display:grid;grid-template-columns:62px repeat(5,1fr);gap:4px;font-size:9.5px;align-items:center;color:var(--muted)}
+.k-cm b{font-size:9px;text-align:center;color:var(--ink)}
+.k-cm i{height:16px;border-radius:3px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:10px}
+.k-cm i.y{background:var(--accent-soft);color:var(--accent)}
+.k-cm i.n{background:var(--line);color:var(--faint);text-decoration:line-through}
+/* coverage */
+.k-cov{width:min(100%,360px);background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;display:grid;gap:5px;box-shadow:0 18px 34px -18px var(--shadow);flex:none}
+.k-cov-r{display:grid;grid-template-columns:52px 1fr 22px;gap:8px;align-items:center;font-size:10px;color:var(--muted)}
+.k-cov-r .k-prog{height:8px;position:relative;overflow:visible}
+.k-cov-r.low .k-prog i{background:var(--warn)}
+.k-cov-avg{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--ink)}
+/* timeline strip */
+.k-strip{display:flex;gap:3px;width:100%}
+.k-strip i{flex:1;height:34px;border-radius:3px;background:var(--line-2)}
+.k-strip i.hi{outline:2px solid var(--accent);outline-offset:-2px;background:var(--accent-soft)}
+/* compliance */
+.k-cmp{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.k-cmp div{border:1px solid var(--line-2);border-radius:4px;padding:4px;display:grid;gap:3px;font-size:8.5px;font-weight:700;color:var(--faint)}
+.k-cmp div i{height:5px;border-radius:3px;background:var(--accent)}
+.k-cmp div i.w{background:var(--warn)}
+@media (max-width:640px){.k-stage{min-height:220px;gap:12px;padding:16px}.k-hide-sm{display:none!important}.k-phone.back{display:none}}
 
 /* behind the scenes */
 .dg-wrap{margin:0;display:grid;gap:10px}
@@ -427,51 +533,28 @@ a{color:inherit}
         <div class="sec-head"><span class="tag">Layer 1 · The technology</span><h2>Four apps, one for each group of people in the school.</h2></div>
         <div class="apps-v">
           <article class="av">
-            <div class="av-art" aria-hidden="true">
-              <div class="phone"><div class="ph-bar"><span>Doors</span><i></i></div>
-                <div class="mini-door"><span class="md-av">AM</span><span class="md-nm">Ms Mehra</span><span class="md-bub">Papers ready!</span><span class="md-knob"></span></div>
-                <div class="ph-row"><span class="pill-k">Knock</span><span class="pill-s">&#9733; 42</span></div></div>
-              <div class="side-notes"><span><b>Door</b>instead of a profile</span><span><b>Knock</b>a friendly poke</span><span><b>Stars</b>for real work</span></div>
-            </div>
-            <div class="av-txt"><div class="av-top"><span class="for">For teachers</span><span class="st"><i></i>Live</span></div>
+            <div class="k-stage k-card-art" aria-hidden="true"><div class="k-phone back"><div class="k-ph-top"><span>9:41</span><i></i></div><div class="k-ph-head"><b>Home</b><i class="k-av-s"></i></div><div class="k-ph-body"><div class="k-post"><div class="k-row"><span style="display:flex;gap:5px;align-items:center"><i class="k-av-s"></i><b style="font-size:10px">Class 3</b></span><span style="font-size:9px;color:var(--faint)">2h</span></div><div class="k-img"></div><i class="k-ln" style="width:85%"></i><i class="k-ln" style="width:55%"></i></div><div class="k-post"><div class="k-row"><b style="font-size:10px">Birthday today</b><span>&#127874;</span></div><i class="k-ln" style="width:70%"></i></div></div></div><div class="k-phone front"><div class="k-ph-top"><span>9:41</span><i></i></div><div class="k-ph-head"><b>Doors</b><i class="k-av-s"></i></div><div class="k-ph-body"><div class="k-door t0"><span class="k-d-av">AM</span><span class="k-d-nm">Ms Mehra</span><span class="k-d-bub">Papers ready!</span><i class="k-d-knob"></i></div><div class="k-row"><span class="k-pill">Knock</span><span class="k-strs">&#9733; 42</span></div></div></div><div class="k-float k-hide-sm" style="right:18px;top:26px"><div class="k-toast "><svg class="k-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 11.5V7a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7s-5.5-2-6.5-5l-1-3a1.5 1.5 0 0 1 2.8-1L8 14"/></svg><div><b>2 new knocks</b><span>on your Door</span></div></div></div></div>
+            <div class="av-txt"><div class="av-top"><span class="for">For teachers</span><span class="st "><i></i>Live</span></div>
               <h3>The Staff Room</h3><p>A staff app that feels like social media.</p>
-              <ul class="av-chips"><li>Attendance</li><li>Marks</li><li>Exam papers</li><li>Fee checks</li></ul>
+              <ul class="av-chips"><li>Doors</li><li>Attendance</li><li>Marks</li><li>Exam papers</li><li>Fee checks</li></ul>
               <a class="av-link" href="staff-room.html" target="_blank" rel="noopener">Full page <svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
           <article class="av">
-            <div class="av-art" aria-hidden="true">
-              <div class="phone"><div class="ph-bar"><span>Today</span><i></i></div>
-                <div class="day today"><small>Today</small><b>Maths paper</b><span>9:30 to 12:30</span></div>
-                <div class="day"><small>Tomorrow</small><b>Study break</b><span>No school</span></div>
-                <div class="day"><small>Next exam</small><b>Science</b><span>Friday</span></div>
-                <div class="ph-nav"><i class="on"></i><i></i><i></i></div></div>
-              <div class="verify"><span class="vf-k">Parent check</span><span class="vf">Guardian record</span><span class="vf">Fee payer</span><span class="vf">WhatsApp name</span><span class="vf-v">Verified</span></div>
-            </div>
-            <div class="av-txt"><div class="av-top"><span class="for">For parents</span><span class="st"><i></i>Live</span></div>
+            <div class="k-stage k-card-art" aria-hidden="true"><div class="k-phone front"><div class="k-ph-top"><span>9:41</span><i></i></div><div class="k-ph-head"><b>Today</b><i class="k-av-s"></i></div><div class="k-ph-body"><div class="k-day on"><small>Today</small><b>Maths paper</b><span>9:30 to 12:30</span></div><div class="k-day"><small>Tomorrow</small><b>Study break</b><span>No school</span></div><div class="k-day"><small>Next exam</small><b>Science</b><span>Friday</span></div></div></div><div class="k-hide-sm"><div class="k-month"><b>December</b><div class="k-mg"><em>M</em><em>T</em><em>W</em><em>T</em><em>F</em><em>S</em><em>S</em><span class="k-pad"></span><i class="">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="ex">7</i><i class="">8</i><i class="ex">9</i><i class="">10</i><i class="">11</i><i class="ex">12</i><i class="off">13</i><i class="ex">14</i><i class="">15</i><i class="ex">16</i><i class="">17</i><i class="">18</i><i class="ex">19</i><i class="off">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="ev">26</i><i class="off">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i></div></div></div><div class="k-float k-hide-sm" style="right:16px;bottom:18px"><div class="k-toast "><svg class="k-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Verified parent</b><span>Family linked</span></div></div></div></div>
+            <div class="av-txt"><div class="av-top"><span class="for">For parents</span><span class="st "><i></i>Live</span></div>
               <h3>The School Diary</h3><p>What matters today, for verified parents only.</p>
               <ul class="av-chips"><li>Today</li><li>Calendar</li><li>Exams</li><li>Notices</li></ul>
               <a class="av-link" href="school-diary.html" target="_blank" rel="noopener">Full page <svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
           <article class="av">
-            <div class="av-art" aria-hidden="true">
-              <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Fee verification</span></div>
-                <div class="grid-h"><span></span><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
-                <div class="grid-r"><span>Child A</span><i class="c v"></i><i class="c v"></i><i class="c v"></i><i class="c v"></i></div><div class="grid-r"><span>Child B</span><i class="c v"></i><i class="c v"></i><i class="c v"></i><i class="c w"></i></div><div class="grid-r"><span>Child C</span><i class="c v"></i><i class="c v"></i><i class="c f"></i><i class="c w"></i></div><div class="grid-r"><span>Child D</span><i class="c v"></i><i class="c v"></i><i class="c v"></i><i class="c v"></i></div><div class="grid-r"><span>Child E</span><i class="c v"></i><i class="c v"></i><i class="c v"></i><i class="c w"></i></div><div class="grid-r"><span>Child F</span><i class="c v"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i></div>
-                <div class="grid-k"><span><i class="c v"></i>Verified</span><span><i class="c w"></i>Waiting</span><span><i class="c f"></i>Flagged</span></div></div>
-            </div>
-            <div class="av-txt"><div class="av-top"><span class="for">For the office</span><span class="st"><i></i>Live</span></div>
+            <div class="k-stage k-card-art" aria-hidden="true"><div class="k-win "><div class="k-win-bar"><i></i><i></i><i></i><span>Fee verification</span></div><div class="k-win-body"><div class="k-side"><span class="">Students</span><span class="">Admissions</span><span class="on">Fees</span><span class="">Staff</span><span class="">Compliance</span></div><div class="k-win-main"><div class="k-fg"><div class="k-fg-h"><span></span><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div><div class="k-fg-r"><span>Child A</span><i class="k-c v"></i><i class="k-c v"></i><i class="k-c v"></i><i class="k-c v"></i></div><div class="k-fg-r"><span>Child B</span><i class="k-c v"></i><i class="k-c v"></i><i class="k-c v"></i><i class="k-c w"></i></div><div class="k-fg-r"><span>Child C</span><i class="k-c v"></i><i class="k-c v"></i><i class="k-c f"></i><i class="k-c w"></i></div><div class="k-fg-r"><span>Child D</span><i class="k-c v"></i><i class="k-c v"></i><i class="k-c v"></i><i class="k-c v"></i></div><div class="k-fg-r"><span>Child E</span><i class="k-c v"></i><i class="k-c v"></i><i class="k-c v"></i><i class="k-c w"></i></div><div class="k-fg-r"><span>Child F</span><i class="k-c v"></i><i class="k-c w"></i><i class="k-c w"></i><i class="k-c w"></i></div><div class="k-fg-k"><span><i class="k-c v"></i>Verified</span><span><i class="k-c w"></i>Waiting</span><span><i class="k-c f"></i>Flagged</span></div></div></div></div></div><div class="k-float k-hide-sm" style="right:14px;bottom:16px"><div class="k-toast warn"><svg class="k-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div><b>Flagged: old receipt</b><span>Dated a year ago</span></div></div></div></div>
+            <div class="av-txt"><div class="av-top"><span class="for">For the office</span><span class="st "><i></i>Live</span></div>
               <h3>Internal portal</h3><p>The whole school record, on the school's own computer.</p>
               <ul class="av-chips"><li>Students</li><li>Admissions</li><li>Fees</li><li>Compliance</li></ul>
               <a class="av-link" href="internal-portal.html" target="_blank" rel="noopener">Full page <svg class="ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
           <article class="av">
-            <div class="av-art" aria-hidden="true">
-              <div class="media">
-                <div class="tiles"><div class="tile t0"><i class="fbox" style="left:14%;top:20%"></i><i class="fbox" style="left:44%;top:28%"></i></div><div class="tile t1"><i class="fbox" style="left:40%;top:26%"></i></div><div class="tile t2"><i class="fbox" style="left:22%;top:30%"></i><i class="fbox" style="left:52%;top:38%"></i></div><div class="tile t3"><i class="fbox" style="left:48%;top:18%"></i></div><div class="tile t4"><i class="fbox" style="left:16%;top:24%"></i><i class="fbox" style="left:46%;top:32%"></i></div><div class="tile t5"><i class="fbox" style="left:36%;top:30%"></i></div></div>
-                <div class="moments"><span class="mo-k">Moments in a video</span><div class="bars"><i style="height:30%" class=""></i><i style="height:45%" class=""></i><i style="height:38%" class=""></i><i style="height:60%" class=""></i><i style="height:82%" class="hi"></i><i style="height:95%" class="hi"></i><i style="height:88%" class="hi"></i><i style="height:54%" class=""></i><i style="height:40%" class=""></i><i style="height:66%" class=""></i><i style="height:90%" class="hi"></i><i style="height:72%" class="hi"></i><i style="height:35%" class=""></i><i style="height:28%" class=""></i></div></div>
-                <div class="consent"><span class="ok">App</span><span class="ok">Reels</span><span class="ok">Print</span><span class="no">Press</span></div>
-              </div>
-            </div>
+            <div class="k-stage k-card-art" aria-hidden="true"><div class="k-photo "><div class="k-hill"></div><i class="k-face" style="left:16%;top:30%"><em>Child A</em></i><i class="k-face" style="left:44%;top:22%"><em>Child B</em></i><i class="k-face" style="left:70%;top:34%"><em>Child C</em></i></div><div class="k-float k-hide-sm" style="right:14px;bottom:14px"><div class="k-toast" style="max-width:240px;display:grid;gap:6px"><b>Moment · 00:42 to 00:58</b><span>Group dance, final chorus</span><div class="k-bars "><i style="height:40%" class=""></i><i style="height:55%" class=""></i><i style="height:70%" class=""></i><i style="height:88%" class="hi"></i><i style="height:95%" class="hi"></i><i style="height:90%" class="hi"></i><i style="height:74%" class="hi"></i><i style="height:60%" class=""></i></div></div></div></div>
             <div class="av-txt"><div class="av-top"><span class="for">For memories</span><span class="st b"><i></i>Building</span></div>
               <h3>Media library</h3><p>Every photo and video, tagged and safe to use.</p>
               <ul class="av-chips"><li>Faces</li><li>Moments</li><li>Energy</li><li>Consent</li></ul>
