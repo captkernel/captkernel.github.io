@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directions, side by side</title>
+<style>
+  :root { --bg: #ececea; --ink: #18191b; --muted: #55585e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  header { padding: 20px 24px 8px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+  h1 { margin: 0; font-size: 20px; }
+  header p { margin: 0; color: var(--muted); }
+  .mode { margin-left: auto; display: flex; gap: 6px; }
+  .mode button { font: inherit; padding: 8px 14px; min-height: 40px; border: 1px solid #b9bbbf; background: #fff; border-radius: 6px; cursor: pointer; }
+  .mode button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 12px 24px 32px; }
+  .col h2 { margin: 0 0 4px; font-size: 16px; }
+  .col p { margin: 0 0 10px; color: var(--muted); font-size: 13px; min-height: 2.9em; }
+  .col a { color: inherit; }
+  .frame { position: relative; overflow: hidden; background: #fff; border: 1px solid #c9cbce; border-radius: 6px; }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+  body[data-mode="desktop"] .frame { aspect-ratio: 1440 / 900; }
+  body[data-mode="desktop"] .frame iframe { width: 1440px; height: 900px; }
+  body[data-mode="phone"] .frame { aspect-ratio: 390 / 844; max-width: 340px; margin: 0 auto; }
+  body[data-mode="phone"] .frame iframe { width: 390px; height: 844px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-mode="desktop">
+<header>
+  <h1>Anonymous Designer: portfolio directions</h1>
+  <p>Each differs in one big way. Scroll inside a frame to see more. Open one full size with its link.</p>
+  <div class="mode" role="group" aria-label="Preview size">
+    <button type="button" data-mode="desktop" aria-pressed="true">Laptop</button>
+    <button type="button" data-mode="phone" aria-pressed="false">Phone</button>
+  </div>
+</header>
+<main class="grid">
+  <section class="col"><h2><a href="./#/pf-kinetic" target="_blank">Kinetic Cut</a></h2><p>Pattern-cutting: type grades through sizes like a size run.</p><div class="frame"><iframe src="./#/pf-kinetic" title="Kinetic Cut"></iframe></div></section>
+  <section class="col"><h2><a href="./#/pf-print" target="_blank">Print Run</a></h2><p>Screen printing: ink layers pull into register.</p><div class="frame"><iframe src="./#/pf-print" title="Print Run"></iframe></div></section>
+  <section class="col"><h2><a href="./#/pf-pleat" target="_blank">Pleat</a></h2><p>Pleats: type folds and unfolds like fabric.</p><div class="frame"><iframe src="./#/pf-pleat" title="Pleat"></iframe></div></section>
+</main>
+<script>
+  // Scale each 1440 or 390 wide page to fit its frame.
+  function fit() {
+    document.querySelectorAll(".frame").forEach(function (f) {
+      var i = f.querySelector("iframe");
+      i.style.transform = "scale(" + f.clientWidth / i.offsetWidth + ")";
+    });
+  }
+  document.querySelectorAll(".mode button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.body.dataset.mode = b.dataset.mode;
+      document.querySelectorAll(".mode button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      fit();
+    });
+  });
+  window.addEventListener("resize", fit); window.addEventListener("load", fit); fit();
+</script>
+</body>
+</html>
