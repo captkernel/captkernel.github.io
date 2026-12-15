@@ -154,6 +154,32 @@ a{color:inherit}
 .infra dd{font-size:15.5px;color:var(--muted)}
 .infra dd b{color:var(--ink);font-family:var(--display);font-weight:600;display:block;font-size:17px;margin-bottom:2px}
 
+/* behind the scenes */
+.medal{margin:0;display:grid;gap:10px}
+.m-row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch}
+.m-step{border:1px solid var(--line-2);border-radius:4px;padding:16px 18px;display:grid;gap:6px;align-content:start;background:var(--bg)}
+.m-step.gold{border-color:var(--accent);background:var(--accent-soft)}
+.m-k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.m-step b{font-family:var(--display);font-size:18px;font-weight:600}
+.m-step p{font-size:14.5px;color:var(--muted)}
+.m-arrow{width:22px;height:22px;align-self:center;justify-self:center;color:var(--faint)}
+.m-queue{position:relative;border:1px dashed var(--faint);border-radius:4px;padding:12px 18px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-inline:calc(33.33% + 9px)}
+.m-queue b{font-family:var(--display);font-size:16px;font-weight:600}
+.m-queue span{font-size:14px;color:var(--muted);flex:1;min-width:220px}
+.medal figcaption{font-size:13px;color:var(--faint)}
+.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.caps article{border-top:1px solid var(--line);padding:18px 0 20px;display:grid;gap:8px;align-content:start}
+.c-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.caps h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.caps p{font-size:15px;color:var(--muted)}
+.m-queue::before{content:"";position:absolute;left:50%;top:-11px;height:10px;border-left:1px dashed var(--faint)}
+@media (max-width:1020px){ .m-queue{margin-inline:0} .m-queue::before{display:none} }
+@media (max-width:640px){
+  .m-row{grid-template-columns:1fr}
+  .m-arrow{transform:rotate(90deg);height:26px}
+  .caps{grid-template-columns:1fr}
+}
+
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
 .nums div{padding:22px 18px 0 0;display:grid;gap:6px}
 .nums div + div{padding-left:18px;border-left:1px solid var(--line)}
@@ -279,8 +305,10 @@ a{color:inherit}
 
       <section class="sec split" id="why" data-name="Why I'm doing this">
         <div class="sec-head"><span class="tag">Why I'm doing this</span><h2>Small schools run on WhatsApp, paper registers and one person's memory.</h2></div>
-        <div class="split-body"><p class="body">When I took over, every fee arrived as a screenshot in a class group, records were spread across nine years of spreadsheets, and the only person who could see everything was the principal. The software sold to schools like ours is built for large chains, with hundreds of features and weeks of setup. Small schools buy it, and within a term they're back on WhatsApp.</p>
-        <p class="body">So I started building what our school actually needed, inside the school, used every day by our own teachers and parents.</p></div>
+        <div class="split-body">
+          <p class="body">When I took over, fees arrived as payment screenshots in class groups. But fees were only one part of it. Student details, marks, staff records and official documents were collected by hand, typed in again, and kept in scattered files and folders. Every step was manual and imperfect, so gaps and mismatches piled up where nobody could see them.</p>
+          <p class="body">The software sold to schools like ours is built for large chains, with hundreds of features and weeks of setup. Small schools buy it, and within a term they're back on WhatsApp and paper.</p>
+          <p class="body">So I started building what our school actually needed, inside the school, used every day by our own teachers and parents.</p></div>
       </section>
 
       <section class="sec" id="model" data-name="The operating model">
@@ -392,6 +420,35 @@ a{color:inherit}
           <div><dt>Media</dt><dd><b>A catalogue of moments</b>Faces, activities, places and energy in every clip, with consent tracked per use.</dd></div>
           <div><dt>Scale</dt><dd><b>A copy for every school</b>Each new school gets its own separate copy, set up by script, with safe staged updates.</dd></div>
         </dl>
+      </section>
+
+      <section class="sec" id="engine" data-name="Behind the scenes">
+        <div class="sec-head"><span class="tag">Behind the scenes</span><h2>The work that used to depend on people remembering now runs in the background.</h2></div>
+        <figure class="medal" aria-label="Scanned documents to structured data">
+          <div class="m-row">
+            <div class="m-step"><span class="m-k">Bronze · As received</span><b>Raw documents</b><p>Scanned registers, PDFs, photos of papers, spreadsheets and WhatsApp exports, kept exactly as they arrived.</p></div>
+            <svg class="m-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="m-step"><span class="m-k">Silver · Cleaned</span><b>Structured data</b><p>Read, extracted and standardised. Every row that doesn't add up is flagged instead of thrown away.</p></div>
+            <svg class="m-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="m-step gold"><span class="m-k">Gold · Trusted</span><b>The school record</b><p>Only checked rows are promoted. This is what the apps, reports and returns use.</p></div>
+          </div>
+          <div class="m-queue"><b>Review queue</b><span>Every discrepancy and mismatch from the silver stage, with its evidence, waiting to be checked, explained and fixed.</span></div>
+          <figcaption>Scanned documents to structured data, in three stages (a medallion architecture).</figcaption>
+        </figure>
+        <div class="caps">
+          <article><div class="c-top"><h3>Discrepancies, found and fixed</h3><span class="st"><i></i>Live</span></div>
+            <p>Duplicate student records are merged, birth dates with the day and month swapped are caught against government records, and every family's phone numbers are checked. Each mismatch is reviewed with its evidence.</p></article>
+          <article><div class="c-top"><h3>Board circulars, answered ahead</h3><span class="st"><i></i>Live</span></div>
+            <p>Each circular from the education board is logged and read. The system works out what is being asked and drafts the answer from the school's own data, for the office to check. A compliance calendar warns before each deadline.</p></article>
+          <article><div class="c-top"><h3>Operations that re-plan themselves</h3><span class="st"><i></i>Live</span></div>
+            <p>When a teacher is absent, their classes are re-covered within the school's rules. When a date changes, the calendar updates in the staff app and the parent app together.</p></article>
+          <article><div class="c-top"><h3>Fees from every source</h3><span class="st"><i></i>Live</span></div>
+            <p>WhatsApp receipts, bank messages, the office ledger and each class teacher's answer are matched to one another. Anything that disagrees is shown, not guessed.</p></article>
+          <article><div class="c-top"><h3>Exams checked end to end</h3><span class="st"><i></i>Live</span></div>
+            <p>All 65 final exam papers were checked and given full answer keys. Marks are checked against the master sheets before any result goes out.</p></article>
+          <article><div class="c-top"><h3>Decisions, thought through first</h3><span class="st b"><i></i>Built</span></div>
+            <p>Big decisions go through a set process: the data, the possible scenarios, a prediction, what could go wrong, then a recommendation. Each one is logged and checked later against what happened.</p></article>
+        </div>
       </section>
 
       <section class="sec" id="progress" data-name="What's working">
