@@ -518,3 +518,39 @@ textarea{resize:vertical;min-height:13rem}
 .b-page{overflow-x:clip}
 .b-sub{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .b-sub::-webkit-scrollbar{display:none}
+
+/* ---- biryani: Priyanka's own photos ---- */
+.b-portrait{position:relative;width:min(100%,26rem);margin:0 auto;padding:0 18px 18px 0}
+.b-portrait::before{content:"";position:absolute;inset:18px 0 0 18px;border-radius:999px 999px 18px 18px;background:var(--lime)}
+.b-portrait-frame{position:relative;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--stage-bg);box-shadow:0 30px 60px -34px rgba(0,0,0,.55)}
+.b-portrait-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:68% 40%}
+.b-stamp{position:absolute;left:-8px;bottom:34px;display:grid;place-items:center;width:5.6rem;height:5.6rem;border-radius:50%;background:var(--tin);color:var(--tin-ink);font-size:.7rem;line-height:1.25;text-align:center;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.b-own{margin-inline:calc(-1 * var(--gutter));padding:clamp(56px,9vw,120px) var(--gutter);color:var(--stage-ink);
+  background:radial-gradient(ellipse 70% 60% at 30% 40%,#3a2216,var(--stage-bg) 72%) var(--stage-bg)}
+.b-own-in{max-width:var(--wide);margin-inline:auto}
+.b-own-head{max-width:46rem}
+.b-own-head p{margin:0;color:var(--stage-muted);font-size:clamp(1.05rem,1.5vw,1.25rem)}
+.b-plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,90px);margin-top:clamp(36px,6vw,72px)}
+.b-plate{margin:0;text-align:center}
+.b-plate:nth-child(2){margin-top:clamp(0px,8vw,110px)}
+.b-plate-disc{position:relative;width:min(100%,27rem);aspect-ratio:1;margin:0 auto 18px}
+.b-plate-disc img{position:absolute;inset:12%;width:76%;height:76%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 10px rgba(239,233,218,.06),0 40px 70px -30px #000;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.b-plate:hover .b-plate-disc img{transform:scale(1.04) rotate(3deg)}
+.b-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.b-ring text{font:500 17px var(--mono);letter-spacing:.18em;text-transform:uppercase;fill:#e9c98a}
+.b-plate .hint{color:var(--stage-muted)}
+@media (max-width:760px){.b-plates{grid-template-columns:minmax(0,1fr)}.b-plate:nth-child(2){margin-top:0}}
+/* the rings turn on their own; slower with Reduce Motion */
+.b-ring{animation:b-turn 48s linear infinite}
+.b-plate:nth-child(2) .b-ring{animation-direction:reverse}
+@keyframes b-turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.b-ring{animation-duration:120s}}
+/* photos turn and grow into place as they come up the screen */
+@supports (animation-timeline:view()){
+  .b-plate-disc img{animation:b-plate-in 1ms linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  @keyframes b-plate-in{from{transform:rotate(-28deg) scale(.7);opacity:.2}to{transform:none;opacity:1}}
+  .b-portrait-frame img{animation:b-portrait-in 1ms linear both;animation-timeline:view();animation-range:cover}
+  @keyframes b-portrait-in{from{transform:scale(1.18) translateY(-4%)}to{transform:scale(1.02) translateY(3%)}}
+  .b-stamp{animation:b-stamp-in 1ms linear both;animation-timeline:view();animation-range:entry 10% cover 50%}
+  @keyframes b-stamp-in{from{transform:rotate(-200deg) scale(.4);opacity:0}to{transform:rotate(-12deg);opacity:1}}
+}

@@ -150,10 +150,11 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('b-js');
-    var groups = ['.b-grid', '.b-osteps', '.b-page .faq', '.b-hero-specs', '.b-seq'];
+    var groups = ['.b-grid', '.b-osteps', '.b-page .faq', '.b-hero-specs', '.b-seq', '.b-plates'];
     document.querySelectorAll('.b-item, .b-osteps li, .b-page .faq details, .b-page .eyebrow, .b-page .lede').forEach(function (el) { el.setAttribute('data-in', ''); });
     document.querySelectorAll('.b-art').forEach(function (el) { el.setAttribute('data-in', ''); });
-    document.querySelectorAll('.b-slot-img, .b-kitchen-pic, .b-band-pic').forEach(function (el) { el.classList.add('b-photo'); el.setAttribute('data-in', ''); });
+    document.querySelectorAll('.b-slot-img, .b-band-pic').forEach(function (el) { el.classList.add('b-photo'); el.setAttribute('data-in', ''); });
+    document.querySelectorAll('.b-kitchen-pic, .b-plate').forEach(function (el) { el.setAttribute('data-in', ''); });
     groups.forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (g) {
         [].forEach.call(g.querySelectorAll('[data-in]'), function (el, i) { el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms'); });

@@ -197,20 +197,29 @@
     "whatsapp": "910000000000",
     "intro": "Dum biryani cooked to order in Priyanka's kitchen, sealed with dough in a clay handi with her name engraved on it. Order at least three hours before you want to eat.",
     "price_note": "Prices are placeholders until Priyanka sets them.",
-    "photo_note": "Photos are serving suggestions, not Priyanka's own cooking yet.",
+    "photo_note": "The two menu photos are serving suggestions until Priyanka's own biryani is photographed.",
     "credits": [
       { "file": "chicken.jpg", "who": "KafleG", "where": "WordPress Photo Directory, CC0", "url": "https://wordpress.org/photos/photo/6658537c31/" },
-      { "file": "mutton.jpg", "who": "Shubham Patil", "where": "WordPress Photo Directory, CC0", "url": "https://wordpress.org/photos/photo/76367d15aa/" },
-      { "file": "kitchen.jpg", "who": "shirishpoudel07", "where": "WordPress Photo Directory, CC0", "url": "https://wordpress.org/photos/photo/818698b29e/" }
+      { "file": "mutton.jpg", "who": "Shubham Patil", "where": "WordPress Photo Directory, CC0", "url": "https://wordpress.org/photos/photo/76367d15aa/" }
     ],
-    "images": { "hero": null, "story": "kitchen.jpg", "handi": null },
+    "images": { "hero": null, "handi": null },
     "story": {
-      "title": "A home kitchen, a short menu",
+      "title": "Meet Priyanka",
+      "photo": "priyanka.jpg",
+      "alt": "Priyanka smiling over her shoulder, sitting by a river with green hills behind her.",
       "body": [
-        "Biryani by Priyanka is cooked in a home kitchen, a few handis at a time. That's why the menu is short and why every order needs a little notice: each biryani is made for the person who asked for it.",
-        "The spices are measured out of one steel masala tin, the rice is layered by hand and the handi stays sealed until it reaches your table."
+        "Every handi is cooked by Priyanka herself, in her own kitchen in the valley. She cooks a few at a time, which is why the menu is short and why each order needs a little notice.",
+        "The spices come out of one steel masala tin, the rice is layered by hand, and the lid stays sealed until it reaches your table."
       ],
       "draft_note": "Draft words. Priyanka can rewrite this in her own voice."
+    },
+    "own": {
+      "title": "Cooked by Priyanka",
+      "lede": "Her own cooking, photographed at home. These are two of her other dishes; the biryani gets its own photos after the first orders.",
+      "photos": [
+        { "file": "curry.jpg", "caption": "Red masala, finished with mint", "alt": "A bowl of chicken in a thick red masala with bay leaves, topped with a sprig of mint." },
+        { "file": "creamy.jpg", "caption": "Creamy, with cracked black pepper", "alt": "A black bowl of chicken in a creamy gravy flecked with black pepper." }
+      ]
     },
     "handi": {
       "title": "Her name is on every handi",

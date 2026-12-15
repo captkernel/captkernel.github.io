@@ -1044,6 +1044,40 @@ def photo_note():
     return f' {e(BIRYANI["photo_note"])} Photos by {who}.'
 
 
+def ring_svg(text, n=0):
+    """A circle of repeated text that turns slowly around a photo."""
+    return (f'<svg class="b-ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="b-ring-p{n}" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>'
+            f'<text><textPath href="#b-ring-p{n}" textLength="1100" lengthAdjust="spacing">{e(text)}</textPath></text></svg>')
+
+
+def portrait():
+    st = BIRYANI["story"]
+    if not has_photo(st.get("photo")):
+        return dabba_svg()
+    return (f'<div class="b-portrait"><div class="b-portrait-frame"><img src="{{R}}assets/img/biryani/{e(st["photo"])}" width="960" height="1182" loading="lazy" decoding="async" alt="{e(st["alt"])}"></div>'
+            f'<span class="b-stamp mono" aria-hidden="true">Cook<br>&amp; owner</span></div>')
+
+
+def own_section():
+    o = BIRYANI.get("own")
+    shots = [ph for ph in (o or {}).get("photos", []) if has_photo(ph["file"])]
+    if not shots:
+        return ""
+    figs = "".join(f'''<figure class="b-plate" style="--i:{n}">
+        <div class="b-plate-disc">{ring_svg("Cooked by Priyanka ✦ Cooked by Priyanka ✦ Cooked by Priyanka ✦ ", n)}<img src="{{R}}assets/img/biryani/{e(ph["file"])}" width="900" height="900" loading="lazy" decoding="async" alt="{e(ph["alt"])}"></div>
+        <figcaption class="mono hint">{e(ph["caption"])}</figcaption></figure>''' for n, ph in enumerate(shots))
+    return f'''  <section class="b-own on-stage" id="cooked">
+    <div class="b-own-in">
+      <div class="b-own-head">
+        <div class="mono hint">Her cooking</div>
+        <h2 class="title b-rv">{e(o["title"])}</h2>
+        <p>{e(o["lede"])}</p>
+      </div>
+      <div class="b-plates">{figs}</div>
+    </div>
+  </section>'''
+
+
 def build_biryani():
     B = BIRYANI
     def item(it):
@@ -1067,7 +1101,7 @@ def build_biryani():
     ribbon = ticker([B["name"], "Cooked to order", "Sealed on dum", "Opened at your table", "Order three hours ahead"])
     ribbon2 = ticker([it["name"] for it in B["biryanis"] + B["sides"]], "b-ribbon-alt")
     lead = B["lead_hours"]
-    subnav = [("menu", "Menu"), ("kitchen", "The kitchen"), ("how", "How it's cooked"), ("handi", "The handi"), ("ordering", "Ordering"), ("order", "Your order"), ("questions", "Questions")]
+    subnav = [("menu", "Menu"), ("kitchen", "Meet Priyanka"), ("cooked", "Her cooking"), ("how", "How it's cooked"), ("handi", "The handi"), ("ordering", "Ordering"), ("order", "Your order"), ("questions", "Questions")]
     body = f'''<main id="main" class="b-page">
   <div class="b-progress" aria-hidden="true"></div>
   <section class="b-hero on-stage" aria-labelledby="b-title">
@@ -1103,15 +1137,17 @@ def build_biryani():
 
   <section class="b-kitchen" id="kitchen">
     <div class="b-kitchen-in">
-      <figure class="b-kitchen-pic">{slot("story", dabba_svg(), "A serving suggestion: a plate of biryani with raita, papad and cucumber.")}</figure>
+      <figure class="b-kitchen-pic">{portrait()}</figure>
       <div>
-        <div class="mono eyebrow">The kitchen</div>
+        <div class="mono eyebrow">The cook</div>
         <h2 class="title b-rv">{e(B["story"]["title"])}</h2>
         <div class="prose">{story}</div>
         <p class="note">{e(B["story"]["draft_note"])}</p>
       </div>
     </div>
   </section>
+
+{own_section()}
 
   <section class="sec b-how" id="how">
     <div class="mono eyebrow">How it's cooked</div>
