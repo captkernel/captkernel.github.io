@@ -1,0 +1,11 @@
+{
+  // DRAFT: not deployed. Secrets go in with `wrangler secret put`, never in this file.
+  "name": "tshirt-orders",
+  "main": "worker.js",
+  "compatibility_date": "2026-08-01",
+  "kv_namespaces": [{ "binding": "ORDERS", "id": "FILL_IN" }]
+  // Secrets needed:
+  //   RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
+  //   QIKINK_CLIENT_ID, QIKINK_CLIENT_SECRET
+  // Var: QIKINK_BASE = "https://sandbox.qikink.com" while testing, "https://api.qikink.com" for live
+}

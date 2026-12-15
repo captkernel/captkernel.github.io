@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shop — captKernel</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0d0b;--win:#0f1411;--border:#1d2922;--text:#dde5df;--muted:#7e8c84;--accent:#46d17a;--yellow:#e5c07b;
+    --sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;padding:2rem 1.25rem 4rem}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto}
+  .draft{font-family:var(--mono);font-size:.8rem;color:var(--yellow);border:1px dashed var(--yellow);border-radius:8px;padding:.6rem .8rem;margin-bottom:1.5rem}
+  header h1{font-family:var(--mono);font-size:1.6rem}
+  header p{color:var(--muted);margin:.3rem 0 2rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+  .card{background:var(--win);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .img{aspect-ratio:4/5;background:#121912;display:grid;place-items:center;color:var(--muted);font-family:var(--mono);font-size:2.5rem}
+  .img img{width:100%;height:100%;object-fit:cover}
+  .body{padding:1rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+  .name{font-weight:800}.price{font-family:var(--mono);color:var(--accent)}
+  .blurb{color:var(--muted);font-size:.9rem}
+  select,input,button{font:inherit;color:var(--text);background:#0c110e;border:1px solid var(--border);border-radius:8px;padding:.55rem .7rem;width:100%}
+  button{background:var(--accent);color:#062012;font-weight:700;border:0;cursor:pointer}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  dialog{margin:auto;background:var(--win);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:1.25rem;width:min(460px,92vw)}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  form{display:grid;gap:.6rem} .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .msg{font-size:.85rem;color:var(--muted);min-height:1.2em}
+  footer{color:var(--muted);font-size:.8rem;margin-top:3rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="draft" id="draftNote">Preview: checkout is not connected yet. Set WORKER_URL below once the order worker is live.</div>
+  <header>
+    <h1>&gt;_ shop</h1>
+    <p>Designs by captKernel. Each piece is printed when you order and ships across India.</p>
+  </header>
+  <div class="grid" id="grid"></div>
+  <footer>Printed to order, usually dispatched in 2 to 3 days and delivered 2 to 5 days after that.
+    Questions? <a href="mailto:FILL_IN">Write to us</a>. Returns and shipping policy: FILL_IN.</footer>
+</div>
+
+<dialog id="checkout">
+  <form id="addr" method="dialog">
+    <strong id="ckTitle">Shipping details</strong>
+    <input name="name" placeholder="Full name" required autocomplete="name">
+    <input name="line1" placeholder="House, street" required autocomplete="address-line1">
+    <input name="line2" placeholder="Area, landmark (optional)" autocomplete="address-line2">
+    <div class="row"><input name="city" placeholder="City" required autocomplete="address-level2">
+      <input name="state" placeholder="State" required autocomplete="address-level1"></div>
+    <div class="row"><input name="pincode" placeholder="PIN code" required pattern="[1-9][0-9]{5}" inputmode="numeric">
+      <input name="phone" placeholder="Mobile (10 digits)" required pattern="[6-9][0-9]{9}" inputmode="numeric" autocomplete="tel-national"></div>
+    <input name="email" type="email" placeholder="Email for updates" required autocomplete="email">
+    <div class="msg" id="msg"></div>
+    <div class="row"><button type="button" id="cancel" style="background:#0c110e;color:var(--text);border:1px solid var(--border)">Cancel</button>
+      <button type="submit" id="pay">Pay</button></div>
+  </form>
+</dialog>
+
+<script>
+const WORKER_URL = ""; // e.g. https://tshirt-orders.<your-subdomain>.workers.dev
+let cart = null;
+
+async function load() {
+  const products = await (await fetch("products.json")).json();
+  const grid = document.getElementById("grid");
+  for (const p of products) {
+    const el = document.createElement("div");
+    el.className = "card";
+    el.innerHTML = `
+      <div class="img">${p.image ? `<img src="${p.image}" alt="">` : "&gt;_"}</div>
+      <div class="body">
+        <div class="name"></div><div class="price">₹${p.price}</div>
+        <div class="blurb"></div>
+        <select aria-label="Size">${p.sizes.map(s => `<option>${s}</option>`).join("")}</select>
+        <button ${WORKER_URL ? "" : "disabled"}>Buy</button>
+      </div>`;
+    el.querySelector(".name").textContent = p.name;
+    el.querySelector(".blurb").textContent = p.blurb;
+    el.querySelector("button").onclick = () => {
+      cart = { p, size: el.querySelector("select").value };
+      document.getElementById("ckTitle").textContent = `${p.name}, size ${cart.size}, ₹${p.price}`;
+      document.getElementById("msg").textContent = "";
+      document.getElementById("checkout").showModal();
+    };
+    grid.appendChild(el);
+  }
+  if (WORKER_URL) document.getElementById("draftNote").remove();
+}
+
+document.getElementById("cancel").onclick = () => document.getElementById("checkout").close();
+
+document.getElementById("addr").onsubmit = async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("msg");
+  const address = Object.fromEntries(new FormData(e.target));
+  msg.textContent = "Setting up payment…";
+  const r = await fetch(WORKER_URL + "/create-order", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ items: [{ id: cart.p.id, size: cart.size, qty: 1 }], address }),
+  });
+  const data = await r.json();
+  if (!r.ok) { msg.textContent = data.error || "Something went wrong."; return; }
+  await loadRazorpay();
+  new Razorpay({
+    key: data.key_id, order_id: data.order_id, amount: data.amount, currency: "INR",
+    name: "captKernel", description: `${cart.p.name} (${cart.size})`,
+    prefill: { name: address.name, email: address.email, contact: address.phone },
+    theme: { color: "#46d17a" },
+    handler: () => { msg.textContent = "Paid. Your order is on its way to print, and you'll get tracking by email."; },
+  }).open();
+};
+
+function loadRazorpay() {
+  return window.Razorpay ? Promise.resolve() : new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = no;
+    document.head.appendChild(s);
+  });
+}
+load();
+</script>
+</body>
+</html>
