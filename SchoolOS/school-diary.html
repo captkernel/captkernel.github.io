@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The School Diary · School OS</title>
+<meta name="description" content="The School Diary: part of School OS, an operating model for small and medium-sized schools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff;--bg-2:#f4f5f3;--ink:#101214;--muted:#545961;--faint:#676c74;--line:#e3e4e1;--line-2:#cfd1cd;
+--accent:#0d6e5c;--accent-soft:#e3f1ed;--on-ink:#fff;--on-ink-2:#b9bec6;--accent-on-ink:#6fd8bd;
+--display:"Inter Tight","Segoe UI",system-ui,sans-serif;--text:"Inter","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d0f11;--bg-2:#14171a;--ink:#eceef0;--muted:#a3a8b0;--faint:#8b9098;--line:#23272c;--line-2:#30353b;--accent:#5fd0b4;--accent-soft:#12261f;--on-ink:#0d0f11;--on-ink-2:#3f454c;--accent-on-ink:#0b5e4e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f11;--bg-2:#14171a;--ink:#eceef0;--muted:#a3a8b0;--faint:#8b9098;--line:#23272c;--line-2:#30353b;--accent:#5fd0b4;--accent-soft:#12261f;--on-ink:#0d0f11;--on-ink-2:#3f454c;--accent-on-ink:#0b5e4e;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{font-family:var(--display)}a{color:inherit}
+.band{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.frame{max-width:1200px;margin:0 auto}
+.tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bar a{text-decoration:none;color:var(--ink);font-weight:600}.bar a:hover{text-decoration:underline}
+.hero{padding-block:56px 48px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.hero .tag-row{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.st{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.st.b{color:var(--muted)}.st.b i{background:transparent;border:1.5px solid var(--muted)}
+.hero h1{font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.025em}
+.hero .lead{font-size:19px;line-height:1.55;color:var(--muted)}
+.hero .lead b{color:var(--ink);font-weight:600}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.facts div{padding:16px 18px 0 0;display:grid;gap:4px}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts b{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.facts span{font-size:14px;color:var(--muted)}
+.sec{padding-block:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px 48px}
+.sec>.side{display:grid;gap:8px;align-content:start}
+.sec>.side h2{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.sec>.side p{font-size:15px;color:var(--muted)}
+.sec>.main{min-width:0;display:grid;gap:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.card{border-top:1px solid var(--line);padding:16px 0 18px;display:grid;gap:6px;align-content:start}
+.card h3{font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3 small{font-family:var(--text);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.card h3 small.on{color:var(--accent)}
+.card p{font-size:15px;color:var(--muted)}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));counter-reset:s;border-top:2px solid var(--ink)}
+.flow li{counter-increment:s;padding:16px 18px 0 0;display:grid;gap:6px;align-content:start;position:relative}
+.flow li+li{padding-left:18px;border-left:1px solid var(--line)}
+.flow li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.flow li:last-child::before{background:var(--ink);color:var(--bg)}
+.flow b{font-family:var(--display);font-size:16px}
+.flow span{font-size:14.5px;color:var(--muted)}
+.diff{list-style:none;padding:0;display:grid;gap:0}
+.diff li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--muted)}
+.diff li::before{content:"";width:10px;height:10px;margin-top:8px;background:var(--accent)}
+.diff b{color:var(--ink);font-weight:600}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.next div{border:1px dashed var(--line-2);border-radius:4px;padding:16px;display:grid;gap:4px;align-content:start}
+.next b{font-family:var(--display);font-size:16px}
+.next span{font-size:14px;color:var(--muted)}
+.close{background:var(--ink);color:var(--on-ink)}
+.close .frame{padding-block:48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.close p{color:var(--on-ink-2);max-width:60ch}
+.close a{color:var(--on-ink);font-weight:600}
+.others{display:flex;gap:10px;flex-wrap:wrap}
+.others a{border:1px solid var(--on-ink-2);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.others a:hover{background:var(--on-ink);color:var(--ink)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.sec{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}
+.facts div,.facts div+div{padding:14px 12px 14px 0;border-left:0}.facts div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.facts div:nth-child(n+3){border-top:1px solid var(--line)}.flow{grid-template-columns:1fr}.flow li,.flow li+li{padding:14px 0;border-left:0;border-bottom:1px solid var(--line);grid-template-columns:26px 1fr;column-gap:14px}
+.flow li::before{grid-row:1/span 2}.next{grid-template-columns:1fr}}
+@media (max-width:640px){.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.cards{grid-template-columns:1fr}.hero .lead{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="frame bar"><a href="index.html">&larr; School OS</a><span>Karan Parmar · Kids Planet School, Kullu</span></div></div>
+<header class="band"><div class="frame hero">
+  <div class="tag-row"><span class="tag">For parents</span><span class="st "><i></i>Live</span></div>
+  <h1>The School Diary</h1>
+  <p class="lead">The parents' app. <b>It shows each family what matters today, and only real parents get in.</b> Named after the school diary every Indian child carries home.</p>
+  <div class="facts"><div><b>48</b><span>families verified in the first two days</span></div><div><b>Every parent</b><span>checked against school records</span></div><div><b>Today first</b><span>the app opens on today</span></div><div><b>Android and iPhone</b><span>install it from the browser</span></div></div>
+</div></header>
+<section class="band"><div class="frame sec"><div class="side"><h2>What parents see</h2><p>Simple screens built for busy parents.</p></div><div class="main"><div class="cards"><article class="card"><h3>Today<small class="on">Live</small></h3><p>Today, tomorrow and the next school day at a glance, with the next exam.</p></article><article class="card"><h3>School calendar<small class="on">Live</small></h3><p>Working days, holidays, class-specific Saturdays and school hours, month by month.</p></article><article class="card"><h3>Exams and syllabus<small class="on">Live</small></h3><p>The date sheet for their child&#x27;s class, with the syllabus for each paper.</p></article><article class="card"><h3>Whole-school exam table<small class="on">Live</small></h3><p>Every class&#x27;s exams in one table, with their child&#x27;s column highlighted.</p></article><article class="card"><h3>Profile<small class="on">Live</small></h3><p>Their child&#x27;s school record.</p></article><article class="card"><h3>Help<small class="on">Live</small></h3><p>A short how-to video and an install card for Android and iPhone.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>How a parent gets in</h2><p>Access to children&#x27;s details has to be earned, not assumed.</p></div><div class="main"><div class="cards"><article class="card"><h3>Google sign-in<small class="on">Live</small></h3><p>The parent signs in and gives their child&#x27;s name, class and their relation.</p></article><article class="card"><h3>Checked at school<small class="on">Live</small></h3><p>The office computer weighs the evidence: guardian records, who paid the fees, WhatsApp names, siblings already linked, and the name on the Google account.</p></article><article class="card"><h3>A clear verdict<small class="on">Live</small></h3><p>Each request gets a verdict (safe, likely, check or stop) with the questions to ask on a call.</p></article><article class="card"><h3>Questions while waiting<small class="on">Live</small></h3><p>The office can ask a waiting parent a question, and the parent answers in the app.</p></article><article class="card"><h3>Honest wait times<small class="on">Live</small></h3><p>Parents see how long checks usually take, and when to call the office.</p></article><article class="card"><h3>The class list stays home<small class="on">Live</small></h3><p>Matching happens on the school&#x27;s computer. The full class list never goes online.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>The office side</h2><p>A console for the people who run it.</p></div><div class="main"><div class="cards"><article class="card"><h3>Sign-ins and waiting<small class="on">Live</small></h3><p>Every sign-up, its stage, its evidence and the family&#x27;s children in one card.</p></article><article class="card"><h3>Families<small class="on">Live</small></h3><p>Linked, waiting and not-linked families at a glance.</p></article><article class="card"><h3>Notes from parents<small class="">Built</small></h3><p>Parents can send a note to the school from the app.</p></article><article class="card"><h3>Visits<small class="on">Live</small></h3><p>When families last opened the app, so the office knows who is reading.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>Built, switching on next</h2><p>Ready, and waiting for the right moment.</p></div><div class="main"><div class="cards"><article class="card"><h3>Notices with read ticks<small class="">Built</small></h3><p>The office posts notices and sees who has read them.</p></article><article class="card"><h3>Phone alerts<small class="">Built</small></h3><p>Push notifications for new notices and reminders.</p></article><article class="card"><h3>Results<small class="">Built</small></h3><p>Each child&#x27;s marks, released exam by exam when the school is ready.</p></article><article class="card"><h3>Phone check by WhatsApp code<small class="">Built</small></h3><p>An extra check that the number on record really belongs to the parent.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>Getting in</h2><p>From sign-up to a linked family.</p></div><div class="main"><ol class="flow" style="--n:5"><li><b>Sign in</b><span>With Google, on the parent&#x27;s phone</span></li><li><b>Tell us</b><span>Child&#x27;s name, class and relation</span></li><li><b>Checked</b><span>Evidence weighed on the school&#x27;s computer</span></li><li><b>Confirmed</b><span>The office links the family in one tap</span></li><li><b>Open</b><span>Today, calendar, exams and profile</span></li></ol></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>What makes it different</h2></div><div class="main"><ul class="diff"><li><span><b>Verified, not just invited.</b> Anyone can share a class code. Here, every parent is matched to school records first.</span></li><li><span><b>Today first.</b> Parents open the app to one question, what&#x27;s happening today, and get the answer straight away.</span></li><li><span><b>Private by design.</b> The school keeps the full record. The app only knows what each family needs.</span></li><li><span><b>Grown carefully.</b> New features are built, reviewed and switched on one at a time, when parents are ready.</span></li></ul></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>What's next</h2></div><div class="main"><div class="next"><div><b>Notices and alerts</b><span>Switching on the notices tab and push alerts.</span></div><div><b>Results</b><span>Marks released for each exam.</span></div><div><b>More for parents</b><span>A review produced 25 feature ideas for parents, now being worked through.</span></div></div></div></div></section>
+<footer class="band close"><div class="frame"><p>Part of <a href="index.html">School OS</a>, built and running at Kids Planet School, Kullu. Status as of December 2026.</p><div class="others"><a href="staff-room.html">The Staff Room</a><a href="internal-portal.html">Internal portal</a><a href="media-library.html">Media library</a></div></div></footer>
+</body>
+</html>

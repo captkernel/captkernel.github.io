@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Media library · School OS</title>
+<meta name="description" content="Media library: part of School OS, an operating model for small and medium-sized schools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff;--bg-2:#f4f5f3;--ink:#101214;--muted:#545961;--faint:#676c74;--line:#e3e4e1;--line-2:#cfd1cd;
+--accent:#0d6e5c;--accent-soft:#e3f1ed;--on-ink:#fff;--on-ink-2:#b9bec6;--accent-on-ink:#6fd8bd;
+--display:"Inter Tight","Segoe UI",system-ui,sans-serif;--text:"Inter","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d0f11;--bg-2:#14171a;--ink:#eceef0;--muted:#a3a8b0;--faint:#8b9098;--line:#23272c;--line-2:#30353b;--accent:#5fd0b4;--accent-soft:#12261f;--on-ink:#0d0f11;--on-ink-2:#3f454c;--accent-on-ink:#0b5e4e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f11;--bg-2:#14171a;--ink:#eceef0;--muted:#a3a8b0;--faint:#8b9098;--line:#23272c;--line-2:#30353b;--accent:#5fd0b4;--accent-soft:#12261f;--on-ink:#0d0f11;--on-ink-2:#3f454c;--accent-on-ink:#0b5e4e;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{font-family:var(--display)}a{color:inherit}
+.band{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.frame{max-width:1200px;margin:0 auto}
+.tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bar a{text-decoration:none;color:var(--ink);font-weight:600}.bar a:hover{text-decoration:underline}
+.hero{padding-block:56px 48px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.hero .tag-row{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.st{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.st.b{color:var(--muted)}.st.b i{background:transparent;border:1.5px solid var(--muted)}
+.hero h1{font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.025em}
+.hero .lead{font-size:19px;line-height:1.55;color:var(--muted)}
+.hero .lead b{color:var(--ink);font-weight:600}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.facts div{padding:16px 18px 0 0;display:grid;gap:4px}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts b{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.facts span{font-size:14px;color:var(--muted)}
+.sec{padding-block:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px 48px}
+.sec>.side{display:grid;gap:8px;align-content:start}
+.sec>.side h2{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.sec>.side p{font-size:15px;color:var(--muted)}
+.sec>.main{min-width:0;display:grid;gap:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.card{border-top:1px solid var(--line);padding:16px 0 18px;display:grid;gap:6px;align-content:start}
+.card h3{font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3 small{font-family:var(--text);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.card h3 small.on{color:var(--accent)}
+.card p{font-size:15px;color:var(--muted)}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));counter-reset:s;border-top:2px solid var(--ink)}
+.flow li{counter-increment:s;padding:16px 18px 0 0;display:grid;gap:6px;align-content:start;position:relative}
+.flow li+li{padding-left:18px;border-left:1px solid var(--line)}
+.flow li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.flow li:last-child::before{background:var(--ink);color:var(--bg)}
+.flow b{font-family:var(--display);font-size:16px}
+.flow span{font-size:14.5px;color:var(--muted)}
+.diff{list-style:none;padding:0;display:grid;gap:0}
+.diff li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--muted)}
+.diff li::before{content:"";width:10px;height:10px;margin-top:8px;background:var(--accent)}
+.diff b{color:var(--ink);font-weight:600}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.next div{border:1px dashed var(--line-2);border-radius:4px;padding:16px;display:grid;gap:4px;align-content:start}
+.next b{font-family:var(--display);font-size:16px}
+.next span{font-size:14px;color:var(--muted)}
+.close{background:var(--ink);color:var(--on-ink)}
+.close .frame{padding-block:48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.close p{color:var(--on-ink-2);max-width:60ch}
+.close a{color:var(--on-ink);font-weight:600}
+.others{display:flex;gap:10px;flex-wrap:wrap}
+.others a{border:1px solid var(--on-ink-2);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.others a:hover{background:var(--on-ink);color:var(--ink)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.sec{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}
+.facts div,.facts div+div{padding:14px 12px 14px 0;border-left:0}.facts div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.facts div:nth-child(n+3){border-top:1px solid var(--line)}.flow{grid-template-columns:1fr}.flow li,.flow li+li{padding:14px 0;border-left:0;border-bottom:1px solid var(--line);grid-template-columns:26px 1fr;column-gap:14px}
+.flow li::before{grid-row:1/span 2}.next{grid-template-columns:1fr}}
+@media (max-width:640px){.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.cards{grid-template-columns:1fr}.hero .lead{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="frame bar"><a href="index.html">&larr; School OS</a><span>Karan Parmar · Kids Planet School, Kullu</span></div></div>
+<header class="band"><div class="frame hero">
+  <div class="tag-row"><span class="tag">For the school&#x27;s memories</span><span class="st b"><i></i>Building</span></div>
+  <h1>Media library</h1>
+  <p class="lead">Every photo and video the school has ever taken, <b>searchable by who, what, where and when, and safe to use.</b></p>
+  <div class="facts"><div><b>5,723</b><span>photos tagged so far</span></div><div><b>26,000</b><span>faces found in them</span></div><div><b>Since 2010</b><span>the period the library will cover</span></div><div><b>Consent</b><span>recorded for each use</span></div></div>
+</div></header>
+<section class="band"><div class="frame sec"><div class="side"><h2>Already working</h2><p>The tagging that the library is built on.</p></div><div class="main"><div class="cards"><article class="card"><h3>Face tagging<small class="on">Live</small></h3><p>Faces found and named across 5,723 photos. Every photographed child and 19 staff members are tagged.</p></article><article class="card"><h3>Tuned for accuracy<small class="on">Live</small></h3><p>The matching threshold was set from a hand check of 240 tags, so a wrong name is rare.</p></article><article class="card"><h3>Galleries<small class="on">Live</small></h3><p>Each child&#x27;s photos on their record in the internal portal.</p></article><article class="card"><h3>In this photo<small class="on">Live</small></h3><p>The staff app lists who is in each class photo.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>Being built</h2><p>One library for every photo and video.</p></div><div class="main"><div class="cards"><article class="card"><h3>One vault<small class="">Building</small></h3><p>Every original kept safely with a unique ID, plus previews for fast browsing.</p></article><article class="card"><h3>Events<small class="">Building</small></h3><p>Photos and videos grouped by event, such as Parents&#x27; Day, sports day or a class trip.</p></article><article class="card"><h3>Moments in videos<small class="">Building</small></h3><p>Each video broken into moments: what&#x27;s happening, who&#x27;s in it, and its energy level.</p></article><article class="card"><h3>Where and when<small class="">Building</small></h3><p>Each clip placed in time and place, with clips from different cameras lined up on one clock.</p></article><article class="card"><h3>Names from the cast list<small class="">Building</small></h3><p>For plays and performances, the script and cast list help name the children on stage.</p></article><article class="card"><h3>Fixed tags<small class="">Building</small></h3><p>A fixed list of tags, so searches find everything.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>Consent and fairness</h2><p>Using children&#x27;s photos the right way.</p></div><div class="main"><div class="cards"><article class="card"><h3>Consent for each use<small class="">Building</small></h3><p>Parents can opt out of each use separately: the parent app, social media, print or press.</p></article><article class="card"><h3>Checked by people<small class="">Building</small></h3><p>Tags are confirmed by the office and teachers before anything is used.</p></article><article class="card"><h3>Fair coverage<small class="">Building</small></h3><p>A count of how often each child appears, so no child is left out of the school&#x27;s story.</p></article><article class="card"><h3>A usage log<small class="">Building</small></h3><p>A record of where every photo and clip has been used.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>What it&#x27;s for</h2><p>Why the library matters.</p></div><div class="main"><div class="cards"><article class="card"><h3>The right clip, fast<small class="">Building</small></h3><p>Find a high-energy moment from Parents&#x27; Day in seconds.</p></article><article class="card"><h3>Reels and films<small class="on">Live</small></h3><p>The school&#x27;s reels and films already draw on tagged footage.</p></article><article class="card"><h3>Memory books<small class="">Planned</small></h3><p>A book of each child&#x27;s years at school.</p></article><article class="card"><h3>The parent app<small class="">Planned</small></h3><p>Each family sees the photos their child appears in, where consent allows.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>From camera to use</h2><p>Every photo takes the same path.</p></div><div class="main"><ol class="flow" style="--n:5"><li><b>Collect</b><span>Photos and videos from cameras, phones and old drives</span></li><li><b>Tag</b><span>Faces, events, moments and places</span></li><li><b>Confirm</b><span>Checked by the office and teachers</span></li><li><b>Clear</b><span>Consent checked for the intended use</span></li><li><b>Use</b><span>Reels, prints, the parent app, memory books</span></li></ol></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>What makes it different</h2></div><div class="main"><ul class="diff"><li><span><b>Moments, not just files.</b> The library knows what happens inside a video, not only what the file is called.</span></li><li><span><b>Consent built in.</b> What a photo may be used for travels with the photo.</span></li><li><span><b>Every child seen.</b> Fair coverage means quieter children appear as much as the stars of the show.</span></li></ul></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>What's next</h2></div><div class="main"><div class="next"><div><b>All media since 2010</b><span>Bringing every past photo and video into the library.</span></div><div><b>Consent on the admission form</b><span>A simple opt-out for each use.</span></div><div><b>Search</b><span>Find any moment by child, event, activity or energy.</span></div></div></div></div></section>
+<footer class="band close"><div class="frame"><p>Part of <a href="index.html">School OS</a>, built and running at Kids Planet School, Kullu. Status as of December 2026.</p><div class="others"><a href="staff-room.html">The Staff Room</a><a href="school-diary.html">The School Diary</a><a href="internal-portal.html">Internal portal</a></div></div></footer>
+</body>
+</html>

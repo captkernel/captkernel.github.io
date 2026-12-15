@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Staff Room · School OS</title>
+<meta name="description" content="The Staff Room: part of School OS, an operating model for small and medium-sized schools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff;--bg-2:#f4f5f3;--ink:#101214;--muted:#545961;--faint:#676c74;--line:#e3e4e1;--line-2:#cfd1cd;
+--accent:#0d6e5c;--accent-soft:#e3f1ed;--on-ink:#fff;--on-ink-2:#b9bec6;--accent-on-ink:#6fd8bd;
+--display:"Inter Tight","Segoe UI",system-ui,sans-serif;--text:"Inter","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d0f11;--bg-2:#14171a;--ink:#eceef0;--muted:#a3a8b0;--faint:#8b9098;--line:#23272c;--line-2:#30353b;--accent:#5fd0b4;--accent-soft:#12261f;--on-ink:#0d0f11;--on-ink-2:#3f454c;--accent-on-ink:#0b5e4e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f11;--bg-2:#14171a;--ink:#eceef0;--muted:#a3a8b0;--faint:#8b9098;--line:#23272c;--line-2:#30353b;--accent:#5fd0b4;--accent-soft:#12261f;--on-ink:#0d0f11;--on-ink-2:#3f454c;--accent-on-ink:#0b5e4e;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{font-family:var(--display)}a{color:inherit}
+.band{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.frame{max-width:1200px;margin:0 auto}
+.tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bar a{text-decoration:none;color:var(--ink);font-weight:600}.bar a:hover{text-decoration:underline}
+.hero{padding-block:56px 48px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.hero .tag-row{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.st{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.st.b{color:var(--muted)}.st.b i{background:transparent;border:1.5px solid var(--muted)}
+.hero h1{font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.025em}
+.hero .lead{font-size:19px;line-height:1.55;color:var(--muted)}
+.hero .lead b{color:var(--ink);font-weight:600}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.facts div{padding:16px 18px 0 0;display:grid;gap:4px}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts b{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.facts span{font-size:14px;color:var(--muted)}
+.sec{padding-block:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px 48px}
+.sec>.side{display:grid;gap:8px;align-content:start}
+.sec>.side h2{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.sec>.side p{font-size:15px;color:var(--muted)}
+.sec>.main{min-width:0;display:grid;gap:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.card{border-top:1px solid var(--line);padding:16px 0 18px;display:grid;gap:6px;align-content:start}
+.card h3{font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3 small{font-family:var(--text);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.card h3 small.on{color:var(--accent)}
+.card p{font-size:15px;color:var(--muted)}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));counter-reset:s;border-top:2px solid var(--ink)}
+.flow li{counter-increment:s;padding:16px 18px 0 0;display:grid;gap:6px;align-content:start;position:relative}
+.flow li+li{padding-left:18px;border-left:1px solid var(--line)}
+.flow li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.flow li:last-child::before{background:var(--ink);color:var(--bg)}
+.flow b{font-family:var(--display);font-size:16px}
+.flow span{font-size:14.5px;color:var(--muted)}
+.diff{list-style:none;padding:0;display:grid;gap:0}
+.diff li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--muted)}
+.diff li::before{content:"";width:10px;height:10px;margin-top:8px;background:var(--accent)}
+.diff b{color:var(--ink);font-weight:600}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.next div{border:1px dashed var(--line-2);border-radius:4px;padding:16px;display:grid;gap:4px;align-content:start}
+.next b{font-family:var(--display);font-size:16px}
+.next span{font-size:14px;color:var(--muted)}
+.close{background:var(--ink);color:var(--on-ink)}
+.close .frame{padding-block:48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.close p{color:var(--on-ink-2);max-width:60ch}
+.close a{color:var(--on-ink);font-weight:600}
+.others{display:flex;gap:10px;flex-wrap:wrap}
+.others a{border:1px solid var(--on-ink-2);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.others a:hover{background:var(--on-ink);color:var(--ink)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.sec{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}
+.facts div,.facts div+div{padding:14px 12px 14px 0;border-left:0}.facts div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.facts div:nth-child(n+3){border-top:1px solid var(--line)}.flow{grid-template-columns:1fr}.flow li,.flow li+li{padding:14px 0;border-left:0;border-bottom:1px solid var(--line);grid-template-columns:26px 1fr;column-gap:14px}
+.flow li::before{grid-row:1/span 2}.next{grid-template-columns:1fr}}
+@media (max-width:640px){.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.cards{grid-template-columns:1fr}.hero .lead{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="frame bar"><a href="index.html">&larr; School OS</a><span>Karan Parmar · Kids Planet School, Kullu</span></div></div>
+<header class="band"><div class="frame hero">
+  <div class="tag-row"><span class="tag">For teachers and staff</span><span class="st "><i></i>Live</span></div>
+  <h1>The Staff Room</h1>
+  <p class="lead">A staff app built like a social network. <b>The admin work gets done because people want to be there.</b> Every task a teacher has sits inside a place that feels like their own.</p>
+  <div class="facts"><div><b>Google sign-in</b><span>on any phone, Android or iPhone</span></div><div><b>Doors</b><span>in place of staff profiles</span></div><div><b>Stars</b><span>earned for real work, never for paperwork alone</span></div><div><b>Staged updates</b><span>new versions roll out gradually and roll back on their own</span></div></div>
+</div></header>
+<section class="band"><div class="frame sec"><div class="side"><h2>Doors, not profiles</h2><p>Every staff member has a Door. It&#x27;s how they show up to colleagues.</p></div><div class="main"><div class="cards"><article class="card"><h3>A Door for everyone<small class="on">Live</small></h3><p>Each person&#x27;s page is a Door. It is always open, and its owner decorates it.</p></article><article class="card"><h3>Decorations that unlock<small class="on">Live</small></h3><p>Door options unlock slowly with stars and good deeds. Festival options appear in their weeks.</p></article><article class="card"><h3>Knock<small class="on">Live</small></h3><p>A friendly poke. Knocks are unlimited, and only the Door&#x27;s owner sees who knocked.</p></article><article class="card"><h3>The wall<small class="on">Live</small></h3><p>Notes on a Door that everyone can read. There are deliberately no private chats.</p></article><article class="card"><h3>Line of the day<small class="on">Live</small></h3><p>A short message on the Door, shown as a speech bubble to anyone who visits.</p></article><article class="card"><h3>Door of the day<small class="on">Live</small></h3><p>One Door is featured each day, so colleagues get to know each other.</p></article><article class="card"><h3>Showcase<small class="on">Live</small></h3><p>Cards, notes and posters from children, gifts and awards, displayed on the Door.</p></article><article class="card"><h3>Teams<small class="on">Live</small></h3><p>Non-teaching staff, such as the social media team, get their own Doors and see only what their team needs.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>The work inside it</h2><p>Everything a teacher has to do for the office, in one place.</p></div><div class="main"><div class="cards"><article class="card"><h3>Attendance register<small class="on">Live</small></h3><p>The daily register for each class, kept in the app.</p></article><article class="card"><h3>Leave and cover<small class="">Built</small></h3><p>Leave requests in a few taps, with cover for absent teachers planned within the school&#x27;s rules.</p></article><article class="card"><h3>Marks entry<small class="on">Live</small></h3><p>Teachers enter marks for their subjects and classes.</p></article><article class="card"><h3>Marks check<small class="on">Live</small></h3><p>Class teachers check every child&#x27;s marks against the master sheets before results go out.</p></article><article class="card"><h3>Exam papers from a photo<small class="on">Live</small></h3><p>A photo or file of a handwritten paper becomes a formal paper in the school&#x27;s format. Teachers edit it, both the subject and class teacher mark it ready, and it reaches the office computer for printing.</p></article><article class="card"><h3>Fee checks<small class="on">Live</small></h3><p>Each quarter, class teachers confirm which children in their class have paid, and how.</p></article><article class="card"><h3>Today<small class="on">Live</small></h3><p>Today&#x27;s timetable, including Saturday timetables, and what&#x27;s on in school.</p></article><article class="card"><h3>Calendar<small class="on">Live</small></h3><p>The school calendar, shared with the parent app, so a changed date updates everywhere at once.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>The social side</h2><p>The reasons people open the app when they don&#x27;t have to.</p></div><div class="main"><div class="cards"><article class="card"><h3>Home feed<small class="on">Live</small></h3><p>School news, events and posts from colleagues.</p></article><article class="card"><h3>Class walls and yearbooks<small class="on">Live</small></h3><p>Photo albums for every class, with an &quot;In this photo&quot; list of who is in each picture.</p></article><article class="card"><h3>Birthdays and anniversaries<small class="on">Live</small></h3><p>Cards for birthdays and work anniversaries.</p></article><article class="card"><h3>Polls<small class="on">Live</small></h3><p>Quick polls for staff decisions and fun.</p></article><article class="card"><h3>Class moments<small class="">Built</small></h3><p>Short moments from class, shared with families when switched on.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>Stars and recognition</h2><p>How good work gets seen.</p></div><div class="main"><div class="cards"><article class="card"><h3>Stars from real work<small class="on">Live</small></h3><p>Stars come from uploading class photos, confirming fees, entering marks, checking papers and completing records.</p></article><article class="card"><h3>Levels<small class="on">Live</small></h3><p>Stars raise a teacher&#x27;s level. Showing the level on the Door is the teacher&#x27;s own choice.</p></article><article class="card"><h3>Rewards<small class="">Planned</small></h3><p>Real rewards for the most helpful staff, such as a Star Teacher of the Month.</p></article><article class="card"><h3>A record that stays private<small class="on">Live</small></h3><p>Personal details such as bank and ID numbers are encrypted and seen only by the office.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>Exam papers, start to finish</h2><p>One of the workflows teachers use most.</p></div><div class="main"><ol class="flow" style="--n:5"><li><b>Photo</b><span>A teacher photographs a handwritten paper</span></li><li><b>Formal paper</b><span>The app sets it out in the school&#x27;s format</span></li><li><b>Edit</b><span>The teacher corrects and finalises it</span></li><li><b>Approve</b><span>Subject and class teacher mark it ready</span></li><li><b>Print</b><span>It reaches the office computer, ready to print</span></li></ol></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>What makes it different</h2></div><div class="main"><ul class="diff"><li><span><b>Built to be enjoyed.</b> Most school software is something staff are told to use. The Staff Room is something they choose to open.</span></li><li><span><b>Recognition is the incentive.</b> Stars and Doors make good work visible to colleagues, not just to the principal.</span></li><li><span><b>No private chat.</b> Walls are open by design, so the app supports the culture of the staff room instead of splitting it.</span></li><li><span><b>Safe to change.</b> Every update goes out to a small share of users first and rolls back automatically if anything breaks.</span></li></ul></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>What's next</h2></div><div class="main"><div class="next"><div><b>Teacher training</b><span>Short lessons and training paths inside the app.</span></div><div><b>Rewards</b><span>Real rewards tied to stars and levels.</span></div><div><b>More schools</b><span>Each new school gets its own separate copy of the app.</span></div></div></div></div></section>
+<footer class="band close"><div class="frame"><p>Part of <a href="index.html">School OS</a>, built and running at Kids Planet School, Kullu. Status as of December 2026.</p><div class="others"><a href="school-diary.html">The School Diary</a><a href="internal-portal.html">Internal portal</a><a href="media-library.html">Media library</a></div></div></footer>
+</body>
+</html>

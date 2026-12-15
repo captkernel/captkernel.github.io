@@ -143,7 +143,10 @@ a{color:inherit}
 .tp-col ul{list-style:none;padding:0;display:grid;gap:12px}
 .tp-col li{font-size:14.5px;line-height:1.5;color:var(--muted)}
 .tp-col li b{color:var(--ink);font-weight:600}
-.tp-foot{font-size:14px;color:var(--faint);border-top:1px solid var(--line);padding-top:14px}
+.tp-end{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.tp-foot{font-size:14px;color:var(--faint);flex:1;min-width:240px}
+.tp-open{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--bg);background:var(--ink);padding:9px 16px;border-radius:999px;white-space:nowrap}
+.tp-open:hover{background:var(--accent)}
 .st{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--accent);white-space:nowrap;padding-top:4px}
 .st i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
 .st.b{color:var(--muted)}.st.b i{background:transparent;border:1.5px solid var(--muted)}
@@ -155,6 +158,29 @@ a{color:inherit}
 .infra dd b{color:var(--ink);font-family:var(--display);font-weight:600;display:block;font-size:17px;margin-bottom:2px}
 
 /* behind the scenes */
+.dg-wrap{margin:0;display:grid;gap:10px}
+.dg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dg{display:block;width:100%;min-width:900px;height:auto}
+.dg text{font-family:var(--text);fill:var(--ink)}
+.dg .t-z{font-size:12px;font-weight:600;letter-spacing:.1em;fill:var(--faint)}
+.dg .t-k{font-size:12px;font-weight:600;letter-spacing:.09em;fill:var(--accent)}
+.dg .t-k2{font-size:12px;font-weight:600;letter-spacing:.09em;fill:var(--muted)}
+.dg .t-h{font-size:15px;font-weight:600}
+.dg .t-h2{font-family:var(--display);font-size:18px;font-weight:600}
+.dg .t-m{font-size:13px;fill:var(--muted)}
+.dg .t-l{font-size:14px;fill:var(--muted)}
+.dg .t-f{font-size:14px;fill:var(--ink)}
+.dg .t-g{font-size:14px;font-weight:500}
+.dg .bx{fill:var(--bg);stroke:var(--line-2)}
+.dg .bx-g{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .bx-q{fill:var(--bg);stroke:var(--faint);stroke-dasharray:5 4}
+.dg .bx-u{fill:var(--bg-2);stroke:var(--line-2)}
+.dg .zone{fill:none;stroke:var(--faint);stroke-dasharray:6 5}
+.dg .ln{stroke:var(--faint);stroke-width:1.3;fill:none}
+.dg .ln-a{stroke:var(--accent);stroke-width:1.8;fill:none}
+.dg .mk{fill:var(--faint)} .dg .mk-a{fill:var(--accent)}
+.dg-wrap figcaption{font-size:13px;color:var(--faint);max-width:80ch}
+
 .medal{margin:0;display:grid;gap:10px}
 .m-row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch}
 .m-step{border:1px solid var(--line-2);border-radius:4px;padding:16px 18px;display:grid;gap:6px;align-content:start;background:var(--bg)}
@@ -348,7 +374,7 @@ a{color:inherit}
                 <li><b>Class walls and yearbooks.</b> Photo albums for every class, with faces tagged.</li>
                 <li><b>Birthdays and polls.</b> Cards for birthdays and work anniversaries, and quick staff polls.</li></ul></div>
             </div>
-            <p class="tp-foot">Teachers sign in with Google on any phone. Stars come from uploading class photos, confirming fees, entering marks, checking papers and completing records.</p>
+            <div class="tp-end"><p class="tp-foot">Teachers sign in with Google on any phone. Stars come from uploading class photos, confirming fees, entering marks, checking papers and completing records.</p><a class="tp-open" href="staff-room.html" target="_blank" rel="noopener">Open the full page on The Staff Room <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </div>
 
           <div class="tabpanel" role="tabpanel" id="p-diary" aria-labelledby="t-diary" hidden>
@@ -368,7 +394,7 @@ a{color:inherit}
                 <li><b>Phone alerts.</b> Push notifications for new notices.</li>
                 <li><b>Results.</b> Each child's marks, released class by class.</li></ul></div>
             </div>
-            <p class="tp-foot">Sent to every class group on 7 December 2026. 48 families were verified within two days.</p>
+            <div class="tp-end"><p class="tp-foot">Sent to every class group on 7 December 2026. 48 families were verified within two days.</p><a class="tp-open" href="school-diary.html" target="_blank" rel="noopener">Open the full page on The School Diary <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </div>
 
           <div class="tabpanel" role="tabpanel" id="p-portal" aria-labelledby="t-portal" hidden>
@@ -387,7 +413,7 @@ a{color:inherit}
                 <li><b>Staff.</b> Profiles, salaries, staff attendance, the timetable and cover planning.</li>
                 <li><b>Compliance.</b> Government returns, the compliance calendar and a register of official circulars.</li></ul></div>
             </div>
-            <p class="tp-foot">It runs on the school's own network, so the full record never leaves the building.</p>
+            <div class="tp-end"><p class="tp-foot">It runs on the school's own network, so the full record never leaves the building.</p><a class="tp-open" href="internal-portal.html" target="_blank" rel="noopener">Open the full page on Internal portal <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </div>
 
           <div class="tabpanel" role="tabpanel" id="p-media" aria-labelledby="t-media" hidden>
@@ -405,7 +431,7 @@ a{color:inherit}
                 <li><b>Fair coverage.</b> See how often each child appears, so no child is left out.</li>
                 <li><b>A usage log.</b> A record of where every photo has been used.</li></ul></div>
             </div>
-            <p class="tp-foot">Tags are confirmed by the office and teachers before anything is used.</p>
+            <div class="tp-end"><p class="tp-foot">Tags are confirmed by the office and teachers before anything is used.</p><a class="tp-open" href="media-library.html" target="_blank" rel="noopener">Open the full page on Media library <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </div>
         </div>
       </section>
@@ -424,22 +450,19 @@ a{color:inherit}
 
       <section class="sec" id="engine" data-name="Behind the scenes">
         <div class="sec-head"><span class="tag">Behind the scenes</span><h2>The work that used to depend on people remembering now runs in the background.</h2></div>
-        <figure class="medal" aria-label="Scanned documents to structured data">
-          <div class="m-row">
-            <div class="m-step"><span class="m-k">Bronze · As received</span><b>Raw documents</b><p>Scanned registers, PDFs, photos of papers, spreadsheets and WhatsApp exports, kept exactly as they arrived.</p></div>
-            <svg class="m-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div class="m-step"><span class="m-k">Silver · Cleaned</span><b>Structured data</b><p>Read, extracted and standardised. Every row that doesn't add up is flagged instead of thrown away.</p></div>
-            <svg class="m-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div class="m-step gold"><span class="m-k">Gold · Trusted</span><b>The school record</b><p>Only checked rows are promoted. This is what the apps, reports and returns use.</p></div>
-          </div>
-          <div class="m-queue"><b>Review queue</b><span>Every discrepancy and mismatch from the silver stage, with its evidence, waiting to be checked, explained and fixed.</span></div>
-          <figcaption>Scanned documents to structured data, in three stages (a medallion architecture).</figcaption>
+        <figure class="dg-wrap" aria-label="How data moves from documents to the apps">
+          <div class="dg-scroll"><svg class="dg" viewBox="0 0 1160 664" role="img" aria-label="Sources feed a raw store, which is cleaned and checked; mismatches go to a review queue; trusted tables feed the apps and returns.">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+            <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk-a" d="M0 0L10 5L0 10z"/></marker></defs>
+            <rect class="zone" x="212" y="40" width="664" height="614" rx="8"/><text class="t-z" x="226" y="30">ON THE SCHOOL'S OWN COMPUTER</text><text class="t-z" x="0" y="30">WHERE DATA COMES FROM</text><text class="t-z" x="903" y="30">WHAT USES IT</text><rect class="bx" x="0" y="70" width="192" height="50" rx="4"/><text class="t-h" x="12" y="91">Registers and files</text><text class="t-m" x="12" y="110">9 years, scanned and typed</text><path class="ln" d="M192 95L224 95" marker-end="url(#ah)"/><rect class="bx" x="0" y="132" width="192" height="50" rx="4"/><text class="t-h" x="12" y="153">Spreadsheets</text><text class="t-m" x="12" y="172">Class lists, fee sheets</text><path class="ln" d="M192 157L224 157" marker-end="url(#ah)"/><rect class="bx" x="0" y="194" width="192" height="50" rx="4"/><text class="t-h" x="12" y="215">WhatsApp groups</text><text class="t-m" x="12" y="234">Messages and exports</text><path class="ln" d="M192 219L224 219" marker-end="url(#ah)"/><rect class="bx" x="0" y="256" width="192" height="50" rx="4"/><text class="t-h" x="12" y="277">Payment screenshots</text><text class="t-m" x="12" y="296">GPay, PhonePe, bank apps</text><path class="ln" d="M192 281L224 281" marker-end="url(#ah)"/><rect class="bx" x="0" y="318" width="192" height="50" rx="4"/><text class="t-h" x="12" y="339">Bank SMS</text><text class="t-m" x="12" y="358">Credit alerts</text><path class="ln" d="M192 343L224 343" marker-end="url(#ah)"/><rect class="bx" x="0" y="380" width="192" height="50" rx="4"/><text class="t-h" x="12" y="401">Board circulars</text><text class="t-m" x="12" y="420">PDFs and letters</text><path class="ln" d="M192 405L224 405" marker-end="url(#ah)"/><rect class="bx" x="0" y="442" width="192" height="50" rx="4"/><text class="t-h" x="12" y="463">Exam papers</text><text class="t-m" x="12" y="482">Photos and Word files</text><path class="ln" d="M192 467L224 467" marker-end="url(#ah)"/><rect class="bx" x="0" y="504" width="192" height="50" rx="4"/><text class="t-h" x="12" y="525">Photos and videos</text><text class="t-m" x="12" y="544">Cameras, phones, drives</text><path class="ln" d="M192 529L224 529" marker-end="url(#ah)"/><rect class="bx" x="0" y="566" width="192" height="50" rx="4"/><text class="t-h" x="12" y="587">Forms and sign-ups</text><text class="t-m" x="12" y="606">Admissions, parent app</text><path class="ln" d="M192 591L224 591" marker-end="url(#ah)"/><rect class="bx" x="226" y="70" width="180" height="546" rx="4"/><text class="t-k" x="240" y="96">BRONZE · AS RECEIVED</text><text class="t-h2" x="240" y="122">Raw store</text><text class="t-l" x="240" y="154">·  Kept as it arrived</text><text class="t-l" x="240" y="180">·  A unique ID per file</text><text class="t-l" x="240" y="206">·  Source, date, sender</text><text class="t-l" x="240" y="232">·  Staging tables</text><text class="t-l" x="240" y="258">·  Never edited</text><path class="ln-a" d="M406 300L438 300" marker-end="url(#ah2)"/><rect class="bx" x="440" y="70" width="222" height="430" rx="4"/><text class="t-k" x="454" y="96">SILVER · CLEANED</text><text class="t-h2" x="454" y="122">Checks and fixes</text><text class="t-l" x="454" y="154">·  Read scans and photos</text><text class="t-l" x="454" y="180">·  Standardise names, dates</text><text class="t-l" x="454" y="206">·  Match people across years</text><text class="t-l" x="454" y="232">·  Link siblings, families</text><text class="t-l" x="454" y="258">·  Match payments to children</text><text class="t-k2" x="454" y="304">FLAGS RAISED</text><text class="t-f" x="454" y="332">!  Duplicate records</text><text class="t-f" x="454" y="358">!  Swapped birth dates</text><text class="t-f" x="454" y="384">!  Unknown payers</text><text class="t-f" x="454" y="410">!  Marks that don't match</text><text class="t-f" x="454" y="436">!  Wrong parent's number</text><path class="ln" d="M551 500L551 524" marker-end="url(#ah)"/><rect class="bx-q" x="440" y="526" width="222" height="112" rx="4"/><text class="t-k" x="454" y="552">REVIEW QUEUE</text><text class="t-l" x="454" y="578">People check the evidence</text><text class="t-l" x="454" y="604">and confirm, fix or explain</text><path class="ln-a" d="M662 582H774V572" marker-end="url(#ah2)"/><text class="t-m" x="672" y="600">fixed rows</text><path class="ln-a" d="M662 300L690 300" marker-end="url(#ah2)"/><text class="t-k" x="692" y="62">GOLD · TRUSTED</text><rect class="bx-g" x="692" y="70" width="166" height="42" rx="4"/><text class="t-g" x="704" y="96">Students</text><rect class="bx-g" x="692" y="120" width="166" height="42" rx="4"/><text class="t-g" x="704" y="146">Enrolments by year</text><rect class="bx-g" x="692" y="170" width="166" height="42" rx="4"/><text class="t-g" x="704" y="196">Guardians, families</text><rect class="bx-g" x="692" y="220" width="166" height="42" rx="4"/><text class="t-g" x="704" y="246">Fees and receipts</text><rect class="bx-g" x="692" y="270" width="166" height="42" rx="4"/><text class="t-g" x="704" y="296">Marks and exams</text><rect class="bx-g" x="692" y="320" width="166" height="42" rx="4"/><text class="t-g" x="704" y="346">Attendance</text><rect class="bx-g" x="692" y="370" width="166" height="42" rx="4"/><text class="t-g" x="704" y="396">Staff and salaries</text><rect class="bx-g" x="692" y="420" width="166" height="42" rx="4"/><text class="t-g" x="704" y="446">Compliance, circulars</text><rect class="bx-g" x="692" y="470" width="166" height="42" rx="4"/><text class="t-g" x="704" y="496">Photos and faces</text><rect class="bx-g" x="692" y="520" width="166" height="42" rx="4"/><text class="t-g" x="704" y="546">Consents</text><path class="ln-a" d="M858 300L878 300" marker-end="url(#ah2)"/><path class="ln-a" d="M880 100V500"/><path class="ln-a" d="M880 100L904 100" marker-end="url(#ah2)"/><rect class="bx-u" x="906" y="70" width="252" height="60" rx="4"/><text class="t-h" x="920" y="96">The Staff Room</text><text class="t-m" x="920" y="116">Cloud · teachers</text><path class="ln-a" d="M880 180L904 180" marker-end="url(#ah2)"/><rect class="bx-u" x="906" y="150" width="252" height="60" rx="4"/><text class="t-h" x="920" y="176">The School Diary</text><text class="t-m" x="920" y="196">Cloud · parents</text><path class="ln-a" d="M880 260L904 260" marker-end="url(#ah2)"/><rect class="bx-u" x="906" y="230" width="252" height="60" rx="4"/><text class="t-h" x="920" y="256">Internal portal</text><text class="t-m" x="920" y="276">School computer · office</text><path class="ln-a" d="M880 340L904 340" marker-end="url(#ah2)"/><rect class="bx-u" x="906" y="310" width="252" height="60" rx="4"/><text class="t-h" x="920" y="336">Media library</text><text class="t-m" x="920" y="356">School computer + storage</text><path class="ln-a" d="M880 420L904 420" marker-end="url(#ah2)"/><rect class="bx-u" x="906" y="390" width="252" height="60" rx="4"/><text class="t-h" x="920" y="416">Government returns</text><text class="t-m" x="920" y="436">Data returns, circular replies</text><path class="ln-a" d="M880 500L904 500" marker-end="url(#ah2)"/><rect class="bx-u" x="906" y="470" width="252" height="60" rx="4"/><text class="t-h" x="920" y="496">Decision briefs</text><text class="t-m" x="920" y="516">Scenarios and recommendations</text><text class="t-m" x="906" y="560">Cloud apps receive only what</text><text class="t-m" x="906" y="580">they need. The full record stays</text><text class="t-m" x="906" y="600">on the school's own computer.</text>
+          </svg></div>
+          <figcaption>How data moves through the system: documents in on the left, the three stages in the middle (a medallion architecture), and everything that uses the trusted record on the right.</figcaption>
         </figure>
         <div class="caps">
           <article><div class="c-top"><h3>Discrepancies, found and fixed</h3><span class="st"><i></i>Live</span></div>
             <p>Duplicate student records are merged, birth dates with the day and month swapped are caught against government records, and every family's phone numbers are checked. Each mismatch is reviewed with its evidence.</p></article>
           <article><div class="c-top"><h3>Board circulars, answered ahead</h3><span class="st"><i></i>Live</span></div>
-            <p>Each circular from the education board is logged and read. The system works out what is being asked and drafts the answer from the school's own data, for the office to check. A compliance calendar warns before each deadline.</p></article>
+            <p>Each circular from the education board is logged and read. The system works out what is being asked and drafts the answer from the school's own data, for the office to check. A compliance calendar keeps every deadline in view.</p></article>
           <article><div class="c-top"><h3>Operations that re-plan themselves</h3><span class="st"><i></i>Live</span></div>
             <p>When a teacher is absent, their classes are re-covered within the school's rules. When a date changes, the calendar updates in the staff app and the parent app together.</p></article>
           <article><div class="c-top"><h3>Fees from every source</h3><span class="st"><i></i>Live</span></div>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Internal portal · School OS</title>
+<meta name="description" content="Internal portal: part of School OS, an operating model for small and medium-sized schools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#ffffff;--bg-2:#f4f5f3;--ink:#101214;--muted:#545961;--faint:#676c74;--line:#e3e4e1;--line-2:#cfd1cd;
+--accent:#0d6e5c;--accent-soft:#e3f1ed;--on-ink:#fff;--on-ink-2:#b9bec6;--accent-on-ink:#6fd8bd;
+--display:"Inter Tight","Segoe UI",system-ui,sans-serif;--text:"Inter","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d0f11;--bg-2:#14171a;--ink:#eceef0;--muted:#a3a8b0;--faint:#8b9098;--line:#23272c;--line-2:#30353b;--accent:#5fd0b4;--accent-soft:#12261f;--on-ink:#0d0f11;--on-ink-2:#3f454c;--accent-on-ink:#0b5e4e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f11;--bg-2:#14171a;--ink:#eceef0;--muted:#a3a8b0;--faint:#8b9098;--line:#23272c;--line-2:#30353b;--accent:#5fd0b4;--accent-soft:#12261f;--on-ink:#0d0f11;--on-ink-2:#3f454c;--accent-on-ink:#0b5e4e;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{font-family:var(--display)}a{color:inherit}
+.band{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.frame{max-width:1200px;margin:0 auto}
+.tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bar a{text-decoration:none;color:var(--ink);font-weight:600}.bar a:hover{text-decoration:underline}
+.hero{padding-block:56px 48px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.hero .tag-row{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.st{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.st.b{color:var(--muted)}.st.b i{background:transparent;border:1.5px solid var(--muted)}
+.hero h1{font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.025em}
+.hero .lead{font-size:19px;line-height:1.55;color:var(--muted)}
+.hero .lead b{color:var(--ink);font-weight:600}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.facts div{padding:16px 18px 0 0;display:grid;gap:4px}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts b{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.facts span{font-size:14px;color:var(--muted)}
+.sec{padding-block:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px 48px}
+.sec>.side{display:grid;gap:8px;align-content:start}
+.sec>.side h2{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.sec>.side p{font-size:15px;color:var(--muted)}
+.sec>.main{min-width:0;display:grid;gap:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.card{border-top:1px solid var(--line);padding:16px 0 18px;display:grid;gap:6px;align-content:start}
+.card h3{font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3 small{font-family:var(--text);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.card h3 small.on{color:var(--accent)}
+.card p{font-size:15px;color:var(--muted)}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));counter-reset:s;border-top:2px solid var(--ink)}
+.flow li{counter-increment:s;padding:16px 18px 0 0;display:grid;gap:6px;align-content:start;position:relative}
+.flow li+li{padding-left:18px;border-left:1px solid var(--line)}
+.flow li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.flow li:last-child::before{background:var(--ink);color:var(--bg)}
+.flow b{font-family:var(--display);font-size:16px}
+.flow span{font-size:14.5px;color:var(--muted)}
+.diff{list-style:none;padding:0;display:grid;gap:0}
+.diff li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--muted)}
+.diff li::before{content:"";width:10px;height:10px;margin-top:8px;background:var(--accent)}
+.diff b{color:var(--ink);font-weight:600}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.next div{border:1px dashed var(--line-2);border-radius:4px;padding:16px;display:grid;gap:4px;align-content:start}
+.next b{font-family:var(--display);font-size:16px}
+.next span{font-size:14px;color:var(--muted)}
+.close{background:var(--ink);color:var(--on-ink)}
+.close .frame{padding-block:48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.close p{color:var(--on-ink-2);max-width:60ch}
+.close a{color:var(--on-ink);font-weight:600}
+.others{display:flex;gap:10px;flex-wrap:wrap}
+.others a{border:1px solid var(--on-ink-2);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.others a:hover{background:var(--on-ink);color:var(--ink)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.sec{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}
+.facts div,.facts div+div{padding:14px 12px 14px 0;border-left:0}.facts div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.facts div:nth-child(n+3){border-top:1px solid var(--line)}.flow{grid-template-columns:1fr}.flow li,.flow li+li{padding:14px 0;border-left:0;border-bottom:1px solid var(--line);grid-template-columns:26px 1fr;column-gap:14px}
+.flow li::before{grid-row:1/span 2}.next{grid-template-columns:1fr}}
+@media (max-width:640px){.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.cards{grid-template-columns:1fr}.hero .lead{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="frame bar"><a href="index.html">&larr; School OS</a><span>Karan Parmar · Kids Planet School, Kullu</span></div></div>
+<header class="band"><div class="frame hero">
+  <div class="tag-row"><span class="tag">For the principal and office</span><span class="st "><i></i>Live</span></div>
+  <h1>Internal portal</h1>
+  <p class="lead">The console the principal and office run the school from. <b>It runs on the school's own computer and network,</b> so the full record never leaves the building.</p>
+  <div class="facts"><div><b>9 years</b><span>of student records in one place</span></div><div><b>1,108</b><span>students and 1,338 guardians on record</span></div><div><b>218</b><span>fee payments verified and locked</span></div><div><b>School network</b><span>runs on the school&#x27;s own computer</span></div></div>
+</div></header>
+<section class="band"><div class="frame sec"><div class="side"><h2>Students and families</h2><p>Every child&#x27;s record, across every year they&#x27;ve been at school.</p></div><div class="main"><div class="cards"><article class="card"><h3>Student records<small class="on">Live</small></h3><p>Each student&#x27;s details, class history, photos and family, in one profile.</p></article><article class="card"><h3>Siblings and families<small class="on">Live</small></h3><p>Brothers and sisters linked into families, so fees and notices are handled together.</p></article><article class="card"><h3>Duplicates and mistakes<small class="on">Live</small></h3><p>Duplicate records merged, and birth dates with day and month swapped fixed against government records.</p></article><article class="card"><h3>Phone checks<small class="on">Live</small></h3><p>Each family&#x27;s numbers on record compared with every number seen for them, with matches, near-misses and unknown numbers flagged.</p></article><article class="card"><h3>Parent app sign-ups<small class="on">Live</small></h3><p>The evidence behind each School Diary request, ready to approve.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>Admissions</h2><p>From enquiry to enrolled student.</p></div><div class="main"><div class="cards"><article class="card"><h3>Online applications<small class="on">Live</small></h3><p>Applications from the school website arrive in an inbox, with their status and full history.</p></article><article class="card"><h3>Parent area<small class="on">Live</small></h3><p>The office posts updates to all parents, a class or a single family.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>Fees</h2><p>Every payment checked against every source.</p></div><div class="main"><div class="cards"><article class="card"><h3>Verification by quarter<small class="on">Live</small></h3><p>Each child&#x27;s fee for each quarter checked against the ledger, the WhatsApp receipt and the class teacher&#x27;s answer.</p></article><article class="card"><h3>Locks<small class="on">Live</small></h3><p>Verified quarters are locked, so later changes can&#x27;t silently undo them.</p></article><article class="card"><h3>Flags<small class="on">Live</small></h3><p>Old receipts shown as new, very large payments and payments from unknown senders raised for review.</p></article><article class="card"><h3>Receipts and concessions<small class="on">Live</small></h3><p>Cash receipts and concessions recorded in one place, with who recorded them.</p></article><article class="card"><h3>Year at a glance<small class="on">Live</small></h3><p>A grid of every child and every quarter, by class.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>Staff, compliance and governance</h2><p>Running the school as an institution.</p></div><div class="main"><div class="cards"><article class="card"><h3>Staff<small class="on">Live</small></h3><p>Staff profiles, salary registers and staff attendance.</p></article><article class="card"><h3>Timetable and cover<small class="on">Live</small></h3><p>The school timetable and a planner that finds cover for absent teachers within the rules.</p></article><article class="card"><h3>Government returns<small class="on">Live</small></h3><p>School data kept in step with the government&#x27;s school database.</p></article><article class="card"><h3>Compliance calendar<small class="on">Live</small></h3><p>Every compliance deadline for the year in one calendar.</p></article><article class="card"><h3>Circulars register<small class="on">Live</small></h3><p>Every circular from the education board logged, read and answered.</p></article></div></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>A fee payment, start to finish</h2><p>How a payment becomes a verified record.</p></div><div class="main"><ol class="flow" style="--n:5"><li><b>Received</b><span>A WhatsApp receipt, bank message or cash payment</span></li><li><b>Matched</b><span>Linked to a child and a quarter</span></li><li><b>Checked</b><span>Against the ledger and the class teacher</span></li><li><b>Verified</b><span>Agreement across sources</span></li><li><b>Locked</b><span>Kept safe from later changes</span></li></ol></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>What makes it different</h2></div><div class="main"><ul class="diff"><li><span><b>The school keeps its data.</b> The full record runs on the school&#x27;s own computer, not a vendor&#x27;s servers.</span></li><li><span><b>Mismatches are shown, not hidden.</b> When sources disagree, the portal shows the disagreement and the evidence.</span></li><li><span><b>Built around how the office works.</b> Screens are plain and dense, made for people who use them all day.</span></li></ul></div></div></section>
+<section class="band"><div class="frame sec"><div class="side"><h2>What's next</h2></div><div class="main"><div class="next"><div><b>Bank message feed</b><span>Bank SMS flowing in automatically to confirm every payment.</span></div><div><b>Attendance device</b><span>Reading the staff fingerprint attendance machine directly.</span></div><div><b>Cloud backup</b><span>A safe copy of the record off the premises.</span></div></div></div></div></section>
+<footer class="band close"><div class="frame"><p>Part of <a href="index.html">School OS</a>, built and running at Kids Planet School, Kullu. Status as of December 2026.</p><div class="others"><a href="staff-room.html">The Staff Room</a><a href="school-diary.html">The School Diary</a><a href="media-library.html">Media library</a></div></div></footer>
+</body>
+</html>
