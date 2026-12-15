@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>School OS · Karan Parmar</title>
+<meta name="description" content="An operating model for small and medium-sized schools, with the infrastructure and technology to match. Built and running at Kids Planet School, Kullu.">
+<meta property="og:title" content="School OS">
+<meta property="og:description" content="An operating model for small and medium-sized schools, with the infrastructure and technology to match.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://captkernel.com/SchoolOS/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a full-width hero (headline left, the personal note right, the three-layer diagram across),
+   then a two-column reading area: a sticky contents rail (borrowed from the "Contents" page: names tilt
+   into place and a marker slides to the section you are reading; on phones a running header rolls like
+   an odometer) beside the sections. Display: Inter Tight. Text: Inter. One teal accent. */
+:root{
+  --bg:#ffffff; --bg-2:#f4f5f3; --ink:#101214; --muted:#545961; --faint:#676c74; --line:#e3e4e1; --line-2:#cfd1cd;
+  --accent:#0d6e5c; --accent-soft:#e3f1ed; --on-ink:#ffffff; --on-ink-2:#b9bec6; --accent-on-ink:#6fd8bd;
+  --display:"Inter Tight","Segoe UI",system-ui,sans-serif;
+  --text:"Inter","Segoe UI",system-ui,sans-serif;
+  --row:34px; --shadow:rgb(16 18 20 / .16);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d0f11; --bg-2:#14171a; --ink:#eceef0; --muted:#a3a8b0; --faint:#8b9098; --line:#23272c; --line-2:#30353b;
+  --accent:#5fd0b4; --accent-soft:#12261f; --on-ink:#0d0f11; --on-ink-2:#3f454c; --accent-on-ink:#0b5e4e; --shadow:rgb(0 0 0 / .55); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0d0f11; --bg-2:#14171a; --ink:#eceef0; --muted:#a3a8b0; --faint:#8b9098; --line:#23272c; --line-2:#30353b;
+  --accent:#5fd0b4; --accent-soft:#12261f; --on-ink:#0d0f11; --on-ink-2:#3f454c; --accent-on-ink:#0b5e4e; --shadow:rgb(0 0 0 / .55); color-scheme:dark }
+
+*{box-sizing:border-box}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--display)}
+a{color:inherit}
+.band{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.frame{max-width:1280px;margin:0 auto}
+.tag{font-family:var(--text);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bar b{color:var(--ink);font-weight:600}
+
+/* hero */
+.hero{padding-block:56px 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px}
+.hero h1{grid-column:1 / span 8;font-weight:600;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.022em;text-wrap:balance}
+.hero h1 span{color:var(--accent)}
+.note{grid-column:9 / span 4;align-self:end;display:grid;gap:18px}
+.note p{font-size:16.5px;line-height:1.6;color:var(--muted)}
+.note p b{color:var(--ink);font-weight:600}
+.who{display:grid;gap:2px;font-size:13.5px;color:var(--muted);border-top:2px solid var(--ink);padding-top:12px}
+.who b{color:var(--ink);font-size:15px;font-weight:600}
+
+/* three-layer diagram */
+.stack{grid-column:1 / -1;display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;border:1px solid var(--line-2);border-radius:4px;padding:18px 22px}
+.layer .name{grid-column:1 / span 3;display:grid;gap:3px}
+.layer .name b{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em}
+.layer .items{grid-column:4 / span 9;display:grid;gap:8px}
+.l1 .items,.l3 .items{grid-template-columns:repeat(4,minmax(0,1fr))}
+.l2 .items{grid-template-columns:repeat(5,minmax(0,1fr))}
+.chip{border:1px solid var(--line-2);border-radius:3px;padding:9px 12px;font-size:14px;line-height:1.3;background:var(--bg);display:grid;gap:2px;font-weight:500}
+.chip em{font-style:normal;font-size:12.5px;color:var(--faint);font-weight:400}
+.l1{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.l1 .tag{color:var(--accent-on-ink)}
+.l1 .chip{background:transparent;border-color:var(--on-ink-2);color:var(--on-ink)}
+.l1 .chip em{color:var(--on-ink-2)}
+.l3{background:var(--accent-soft);border-color:var(--accent)}
+.l3 .chip{border-color:var(--accent)}
+.cap{grid-column:1 / -1;font-size:13px;color:var(--faint);margin-top:-20px}
+
+/* reading area */
+.read{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+
+/* contents rail */
+.rail{position:sticky;top:0;align-self:start;padding-block:66px 40px;font-size:14px}
+.rail-head{margin-bottom:14px}
+.wheel{position:relative;perspective:600px}
+.wheel ol{list-style:none;padding:0;margin:0}
+.wheel li{height:var(--row)}
+.wheel a{display:flex;align-items:center;height:100%;padding-left:24px;text-decoration:none;color:var(--faint);transform-origin:50% 50%}
+.wheel a:hover{color:var(--ink)}
+.wheel a.on{color:var(--ink);font-weight:600}
+.face{display:inline-block;transform-origin:50% 50%;backface-visibility:hidden}
+.wheel a.on .face{animation:turn-in 560ms cubic-bezier(.16,1,.3,1) both}
+.mark{position:absolute;left:0;top:calc(var(--row) / 2 - 1px);width:14px;height:2px;background:var(--accent);transition:transform 520ms cubic-bezier(.16,1,.3,1)}
+@keyframes turn-in{from{transform:rotateX(-70deg);opacity:.2}to{transform:rotateX(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.wheel a.on .face{animation:none}.mark{transition:none}}
+
+/* phone running header */
+.runner{display:none}
+
+/* sections */
+.sections{min-width:0}
+/* stacked panels (from the Contents page's Roles section): each section pins to the top and the
+   next one slides over it with a soft shadow. Tall panels scroll to their end first (top set in JS). */
+.sec{position:sticky;top:var(--pin,0px);min-height:100svh;background:var(--bg);border-top:2px solid var(--ink);
+  padding:64px 40px 72px;display:grid;gap:28px;align-content:start;box-shadow:0 -18px 36px -14px var(--shadow)}
+.sec:nth-child(odd of .sec){background:var(--bg-2)}
+.sec:first-of-type{box-shadow:none}
+@media (prefers-reduced-motion:reduce){.sec{position:relative;top:auto!important;min-height:0;box-shadow:none}}
+.sec-head{display:grid;gap:10px}
+.sec h2{font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.015em;max-width:26ch;text-wrap:balance}
+.body{font-size:17px;color:var(--muted);max-width:64ch}
+.goal-line{font-family:var(--display);font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-.018em;font-weight:500;max-width:24ch;text-wrap:balance}
+.goal-line span{color:var(--accent)}
+
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.cols div{padding:20px 24px 0 0;display:grid;gap:8px;align-content:start}
+.cols div + div{padding-left:24px;border-left:1px solid var(--line)}
+.cols h3{font-size:18px;font-weight:600}
+.cols p{font-size:15.5px;color:var(--muted)}
+
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.app{background:var(--bg);padding:26px;display:grid;gap:10px;align-content:start}
+.app .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.for{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.st{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.st.b{color:var(--muted)}.st.b i{background:transparent;border:1.5px solid var(--muted)}
+.app h3{font-size:23px;font-weight:600;letter-spacing:-.02em}
+.app p{font-size:15.5px;color:var(--muted)}
+.app ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.app li{font-size:13px;border:1px solid var(--line-2);border-radius:3px;padding:3px 9px}
+
+.infra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.infra div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.infra dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:4px}
+.infra dd{font-size:15.5px;color:var(--muted)}
+.infra dd b{color:var(--ink);font-family:var(--display);font-weight:600;display:block;font-size:17px;margin-bottom:2px}
+
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.nums div{padding:22px 18px 0 0;display:grid;gap:6px}
+.nums div + div{padding-left:18px;border-left:1px solid var(--line)}
+.nums b{font-family:var(--display);font-size:clamp(38px,4.2vw,54px);font-weight:600;letter-spacing:-.025em;line-height:1}
+.nums span{font-size:14.5px;color:var(--muted)}
+.tl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+.tl li{padding:16px 14px 0 0;display:grid;gap:4px;align-content:start;position:relative}
+.tl li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--ink)}
+.tl li:last-child::before{background:var(--accent)}
+.tl b{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tl span{font-size:14.5px;line-height:1.45}
+
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.road div{border:1px solid var(--line-2);border-radius:4px;padding:22px;display:grid;gap:6px;align-content:start}
+.road div:first-child{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.road div:first-child .tag{color:var(--accent-on-ink)}
+.road h3{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.road p{font-size:15px;color:var(--muted)}
+.road div:first-child p{color:var(--on-ink-2)}
+
+/* close */
+.close{background:var(--ink);color:var(--on-ink)}
+.close-in{padding-block:80px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.close .tag{grid-column:1 / span 3;color:var(--accent-on-ink)}
+.close-main{grid-column:4 / span 9;display:grid;gap:20px}
+.close h2{font-size:clamp(28px,3.4vw,42px);font-weight:600;letter-spacing:-.018em;line-height:1.1;max-width:22ch}
+.close p{font-size:17px;color:var(--on-ink-2);max-width:60ch}
+.sign{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--on-ink-2);padding-top:16px;font-size:14px;color:var(--on-ink-2)}
+.sign b{color:var(--on-ink);font-weight:600}
+
+@media (max-width:1020px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-block:40px 48px}
+  .hero h1,.note,.stack,.cap{grid-column:1 / -1}
+  .note{max-width:560px}
+  .cap{margin-top:-14px}
+  .layer{grid-template-columns:1fr;gap:12px}
+  .layer .name,.layer .items{grid-column:1 / -1}
+  .l1 .items,.l3 .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .l2 .items{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .read{grid-template-columns:1fr;gap:0}
+  .rail{display:none}
+  .runner{display:flex;align-items:center;gap:14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);
+    border-bottom:1px solid var(--line);height:48px;margin-inline:calc(-1 * max(24px,env(safe-area-inset-left,0px)));padding-inline:max(24px,env(safe-area-inset-left,0px));font-size:14px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+  .runner .tag{flex:none}
+  .roll{height:22px;overflow:hidden;flex:1;min-width:0}
+  .roll ol{list-style:none;padding:0;margin:0;transition:transform 520ms cubic-bezier(.16,1,.3,1)}
+  .roll li{height:22px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sec{padding:48px 20px 56px;min-height:calc(100svh - 48px);margin-inline:calc(-1 * max(24px,env(safe-area-inset-left,0px)))}
+  .tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}
+  .close-in{grid-template-columns:1fr;padding-block:60px}
+  .close .tag,.close-main{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){.roll ol{transition:none}}
+@media (max-width:640px){
+  .band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .runner{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+  .sec{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:16px}
+  .l2 .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols,.apps,.infra,.road{grid-template-columns:1fr}
+  .cols div,.cols div + div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div,.nums div + div{padding:16px 12px 16px 0;border-left:0}
+  .nums div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+  .nums div:nth-child(n+3){border-top:1px solid var(--line)}
+  .tl{grid-template-columns:1fr 1fr}
+  .infra div{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="frame bar"><span><b>Karan Parmar</b> · Kids Planet School, Kullu</span><span>What I'm building · December 2026</span></div>
+</div>
+
+<header class="band">
+  <div class="frame hero">
+    <h1>An operating model for small and medium&#8209;sized schools, <span>with the infrastructure and technology to match.</span></h1>
+    <div class="note">
+      <p>I run <b>Kids Planet School in Kullu</b>, the school my grandmother founded. Since July 2026 I've been rebuilding how it runs: how staff work and are recognised, how parents stay informed, how money and records are kept, and the systems underneath it all.</p>
+      <p>The school runs on it today. Next, I want other schools to run on it too.</p>
+      <div class="who"><b>Karan Parmar</b>Chairman and Principal, Kids Planet School<br>Formerly AI Decision Science Manager, Accenture</div>
+    </div>
+    <div class="stack" aria-label="The three layers">
+      <div class="layer l1"><div class="name"><span class="tag">Layer 1 · People</span><b>Apps</b></div>
+        <div class="items"><span class="chip">The Staff Room<em>For teachers</em></span><span class="chip">The School Diary<em>For parents</em></span><span class="chip">Office portal<em>For the principal and office</em></span><span class="chip">Media library<em>For the school's memories</em></span></div></div>
+      <div class="layer l2"><div class="name"><span class="tag">Layer 2 · How the school runs</span><b>Operating model</b></div>
+        <div class="items"><span class="chip">Attendance and leave</span><span class="chip">Marks and exams</span><span class="chip">Fees and receipts</span><span class="chip">Admissions</span><span class="chip">Staff governance</span></div></div>
+      <div class="layer l3"><div class="name"><span class="tag">Layer 3 · What it stands on</span><b>Infrastructure</b></div>
+        <div class="items"><span class="chip">One school record<em>Every child, every year</em></span><span class="chip">WhatsApp intake<em>Messages into records</em></span><span class="chip">AI checks<em>A person approves</em></span><span class="chip">Media catalogue<em>Who, what, where</em></span></div></div>
+    </div>
+    <p class="cap">How the pieces fit. Each layer rests on the one below it.</p>
+  </div>
+</header>
+
+<div class="band">
+  <div class="frame read">
+    <nav class="rail" aria-label="Contents">
+      <p class="tag rail-head">Contents</p>
+      <div class="wheel">
+        <span class="mark" id="mark" aria-hidden="true"></span>
+        <ol id="railList"></ol>
+      </div>
+    </nav>
+
+    <div class="sections">
+      <div class="runner" aria-hidden="true"><span class="tag">Contents</span><div class="roll"><ol id="rollList"></ol></div></div>
+
+      <section class="sec" id="goal" data-name="The end goal">
+        <span class="tag">The end goal</span>
+        <p class="goal-line">A school that runs and governs itself, <span>so its people can give their time to every child's education.</span></p>
+      </section>
+
+      <section class="sec" id="why" data-name="Why I'm doing this">
+        <div class="sec-head"><span class="tag">Why I'm doing this</span><h2>Small schools run on WhatsApp, paper registers and one person's memory.</h2></div>
+        <p class="body">When I took over, every fee arrived as a screenshot in a class group, records were spread across nine years of spreadsheets, and the only person who could see everything was the principal. The software sold to schools like ours is built for large chains, with hundreds of features and weeks of setup. Small schools buy it, and within a term they're back on WhatsApp.</p>
+        <p class="body">So I started building what our school actually needed, inside the school, used every day by our own teachers and parents.</p>
+      </section>
+
+      <section class="sec" id="model" data-name="The operating model">
+        <div class="sec-head"><span class="tag">Layer 2 · The operating model</span><h2>A clear way for a school to run, that starts small and grows with it.</h2></div>
+        <div class="cols">
+          <div><h3>Runs on one record</h3><p>Every fee, mark, attendance entry and admission lands in one place, so everyone works from the same facts.</p></div>
+          <div><h3>Governed and rewarded</h3><p>Staff duties are clear, checks are verified, and good work is seen and rewarded instead of going unnoticed.</p></div>
+          <div><h3>Unlocks over time</h3><p>A school starts with one or two parts and switches on more when it's ready. Nothing is forced on day one.</p></div>
+        </div>
+      </section>
+
+      <section class="sec" id="technology" data-name="The technology">
+        <div class="sec-head"><span class="tag">Layer 1 · The technology</span><h2>Four simple apps, one for each group of people in a school.</h2></div>
+        <div class="apps">
+          <article class="app"><div class="top"><span class="for">For teachers</span><span class="st"><i></i>Live</span></div>
+            <h3>The Staff Room</h3><p>A staff app that feels like social media. Each teacher has a Door instead of a profile, colleagues can Knock, and real work earns stars.</p>
+            <ul><li>Attendance and leave</li><li>Marks entry</li><li>Exam paper from a photo</li><li>Fee checks</li></ul></article>
+          <article class="app"><div class="top"><span class="for">For parents</span><span class="st"><i></i>Live</span></div>
+            <h3>The School Diary</h3><p>Today's timetable, the calendar, exams and notices on the phone. Every parent is checked against school records before they see anything.</p>
+            <ul><li>Calendar</li><li>Exam schedule</li><li>Notices with alerts</li></ul></article>
+          <article class="app"><div class="top"><span class="for">For the office</span><span class="st"><i></i>Live</span></div>
+            <h3>Office portal</h3><p>Admissions, records, marks, salaries and compliance in one console, with online admissions on the school website.</p>
+            <ul><li>Admissions</li><li>Fee verification</li><li>Records</li><li>Salaries</li></ul></article>
+          <article class="app"><div class="top"><span class="for">For the school's memories</span><span class="st b"><i></i>Building</span></div>
+            <h3>Media library</h3><p>Every photo and video since 2010, tagged by who's in it, what's happening, where and when, and where it may be used.</p>
+            <ul><li>Face tags</li><li>Moments in videos</li><li>Consent per use</li></ul></article>
+        </div>
+      </section>
+
+      <section class="sec" id="infrastructure" data-name="The infrastructure">
+        <div class="sec-head"><span class="tag">Layer 3 · The infrastructure</span><h2>The part nobody sees, and the part that makes the rest work.</h2></div>
+        <dl class="infra">
+          <div><dt>Record</dt><dd><b>One school record</b>Nine years of students, families, fees, marks and staff, cleaned into one database.</dd></div>
+          <div><dt>Privacy</dt><dd><b>Children's data stays at school</b>The full record lives on the school's own computer. Only what each app needs goes online.</dd></div>
+          <div><dt>Intake</dt><dd><b>WhatsApp into records</b>Class groups and payment screenshots are read and matched to the right child.</dd></div>
+          <div><dt>AI</dt><dd><b>Checks, with a person in charge</b>AI matches, checks and drafts. Nothing reaches a parent until a person approves it.</dd></div>
+          <div><dt>Media</dt><dd><b>A catalogue of moments</b>Faces, activities, places and energy in every clip, with consent tracked per use.</dd></div>
+          <div><dt>Scale</dt><dd><b>A copy for every school</b>Each new school gets its own separate copy, set up by script, with safe staged updates.</dd></div>
+        </dl>
+      </section>
+
+      <section class="sec" id="progress" data-name="What's working">
+        <div class="sec-head"><span class="tag">What's already working</span><h2>Six months in, it runs the school day to day.</h2></div>
+        <div class="nums">
+          <div><b>185</b><span>Children on the system</span></div>
+          <div><b>9 yrs</b><span>Of records in one place</span></div>
+          <div><b>5,723</b><span>Photos tagged by face</span></div>
+          <div><b>218</b><span>Fee payments verified from WhatsApp</span></div>
+        </div>
+        <ol class="tl">
+          <li><b>July</b><span>Nine years of records in one database</span></li>
+          <li><b>October</b><span>First version of the teachers' app</span></li>
+          <li><b>November</b><span>Online admissions on the website</span></li>
+          <li><b>Early December</b><span>Doors for teachers; parent app live</span></li>
+          <li><b>Mid-December</b><span>Marks, exam papers and fee checks</span></li>
+          <li><b>Now</b><span>Building the media library</span></li>
+        </ol>
+      </section>
+
+      <section class="sec" id="next" data-name="Where it's heading">
+        <div class="sec-head"><span class="tag">Where it's heading</span><h2>From one school to many small schools.</h2></div>
+        <div class="road">
+          <div><span class="tag">Now</span><h3>Kids Planet</h3><p>Finish and polish every part on our own school.</p></div>
+          <div><span class="tag">2027</span><h3>Three to five schools</h3><p>Other small schools in Himachal, on a yearly subscription.</p></div>
+          <div><span class="tag">2028 onward</span><h3>A network</h3><p>Grow region by region, and help schools plan admissions, fees and staffing.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer class="band close">
+  <div class="frame close-in">
+    <span class="tag">Let's talk</span>
+    <div class="close-main">
+      <h2>If any of this interests you, I'd love to talk.</h2>
+      <p>Especially if you run a school, know someone who does, or have built software for schools. I'm happy to show it running at Kids Planet.</p>
+      <div class="sign"><span><b>Karan Parmar</b> · Kids Planet School, Gurubehar, Dhalpur, Kullu</span><span>Figures from the school's own systems, December 2026</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const secs = [...document.querySelectorAll(".sec")];
+  const rail = document.getElementById("railList"), roll = document.getElementById("rollList"), mark = document.getElementById("mark");
+  secs.forEach((s) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="#${s.id}"><span class="face">${s.dataset.name}</span></a>`;
+    rail.appendChild(li);
+    const r = document.createElement("li"); r.textContent = s.dataset.name; roll.appendChild(r);
+  });
+  const links = [...rail.querySelectorAll("a")];
+  let cur = -1;
+  const set = (i) => {
+    if (i === cur || i < 0) return; cur = i;
+    links.forEach((a, j) => { a.classList.toggle("on", j === i); if (j === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+    const row = links[0]?.parentElement.getBoundingClientRect().height || 34;
+    mark.style.transform = `translateY(${i * row}px)`;
+    const rh = roll.firstElementChild?.getBoundingClientRect().height || 22;
+    roll.style.transform = `translateY(${-i * rh}px)`;
+  };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) set(secs.indexOf(e.target)); }); }, { rootMargin: "-35% 0px -60% 0px" });
+    secs.forEach((s) => io.observe(s));
+  }
+  set(0);
+
+  // Panel pinning: a panel pins at the top (below the phone header), or, if it is taller than the
+  // screen, at the point where its bottom edge meets the bottom of the screen.
+  const runner = document.querySelector(".runner");
+  const pin = () => {
+    const head = runner && getComputedStyle(runner).display !== "none" ? runner.offsetHeight : 0;
+    const vh = window.innerHeight;
+    secs.forEach((s) => { s.style.setProperty("--pin", Math.min(head, vh - s.offsetHeight) + "px"); });
+  };
+  pin(); addEventListener("resize", pin);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin);
+})();
+</script>
+
+</body>
+</html>
