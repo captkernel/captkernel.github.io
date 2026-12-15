@@ -197,18 +197,36 @@
     "whatsapp": "910000000000",
     "intro": "Dum biryani cooked to order in Priyanka's kitchen, sealed with dough in a clay handi with her name engraved on it. Order at least three hours before you want to eat.",
     "price_note": "Prices are placeholders until Priyanka sets them. Drawings stand in for food photos.",
+    "images": { "hero": null, "story": null, "handi": null },
+    "story": {
+      "title": "A home kitchen, a short menu",
+      "body": [
+        "Biryani by Priyanka is cooked in a home kitchen, a few handis at a time. That's why the menu is short and why every order needs a little notice: each biryani is made for the person who asked for it.",
+        "The spices are measured out of one steel masala tin, the rice is layered by hand and the handi stays sealed until it reaches your table."
+      ],
+      "draft_note": "Draft words. Priyanka can rewrite this in her own voice."
+    },
+    "handi": {
+      "title": "Her name is on every handi",
+      "body": "Every biryani leaves the kitchen in its own clay handi, engraved with Biryani by Priyanka and sealed with a ring of dough. It keeps the steam in on the way to you, and it's what you serve from."
+    },
+    "order_steps": [
+      ["chat", "Send your order", "Choose dishes and a time here. The page writes a WhatsApp message for you to send."],
+      ["clock", "Priyanka confirms", "She replies to confirm the time and starts cooking. Allow at least three hours."],
+      ["handi", "It arrives sealed", "Pick it up or have it delivered, still sealed. Break the dough when you sit down to eat."]
+    ],
     "biryanis": [
-      { "id": "chicken", "name": "Chicken dum biryani", "desc": "Bone-in chicken marinated in yogurt and whole spices, layered with long-grain rice, fried onions, mint and saffron milk.",
+      { "id": "chicken", "img": null, "name": "Chicken dum biryani", "desc": "Bone-in chicken marinated in yogurt and whole spices, layered with long-grain rice, fried onions, mint and saffron milk.",
         "sizes": [["Serves 2", 649], ["Serves 4", 1199]] },
-      { "id": "mutton", "name": "Mutton dum biryani", "desc": "Slow-cooked mutton on the bone under the rice, so the meat finishes tender in the sealed handi.",
+      { "id": "mutton", "img": null, "name": "Mutton dum biryani", "desc": "Slow-cooked mutton on the bone under the rice, so the meat finishes tender in the sealed handi.",
         "sizes": [["Serves 2", 849], ["Serves 4", 1599]] },
-      { "id": "paneer", "name": "Paneer and vegetable dum biryani", "desc": "Paneer, potato, carrot and beans in a spiced yogurt base, layered and sealed the same way.",
+      { "id": "paneer", "img": null, "name": "Paneer and vegetable dum biryani", "desc": "Paneer, potato, carrot and beans in a spiced yogurt base, layered and sealed the same way.",
         "sizes": [["Serves 2", 549], ["Serves 4", 999]] }
     ],
     "sides": [
-      { "id": "raita", "name": "Burani raita", "desc": "Thick yogurt with garlic and roasted cumin.", "sizes": [["One bowl", 99]] },
-      { "id": "salan", "name": "Mirchi ka salan", "desc": "Green chillies in a peanut, sesame and tamarind gravy.", "sizes": [["One bowl", 149]] },
-      { "id": "phirni", "name": "Phirni", "desc": "Ground rice set with milk, cardamom and pistachio.", "sizes": [["One bowl", 129]] }
+      { "id": "raita", "img": null, "name": "Burani raita", "desc": "Thick yogurt with garlic and roasted cumin.", "sizes": [["One bowl", 99]] },
+      { "id": "salan", "img": null, "name": "Mirchi ka salan", "desc": "Green chillies in a peanut, sesame and tamarind gravy.", "sizes": [["One bowl", 149]] },
+      { "id": "phirni", "img": null, "name": "Phirni", "desc": "Ground rice set with milk, cardamom and pistachio.", "sizes": [["One bowl", 129]] }
     ],
     "steps": [
       ["You order", "Three hours before", "Pick your biryani and a time. Priyanka confirms on WhatsApp and starts cooking for you."],
@@ -220,7 +238,8 @@
       ["How far ahead do I need to order?", "At least three hours before you want to eat, so it can be cooked for your order."],
       ["How many does one handi feed?", "Each biryani comes in two sizes, for two or for four. For a larger group, order several handis."],
       ["How do I pay?", "Placeholder: Priyanka confirms the order and the payment details on WhatsApp."],
-      ["Do you deliver?", "Placeholder: choose pickup or delivery when you order, and Priyanka confirms on WhatsApp."]
+      ["Do you deliver?", "Placeholder: choose pickup or delivery when you order, and Priyanka confirms on WhatsApp."],
+      ["Do I keep the handi?", "Placeholder: Priyanka decides whether the handi is yours to keep or comes back with a deposit."]
     ]
   }
 }

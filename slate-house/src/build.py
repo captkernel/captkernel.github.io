@@ -10,6 +10,7 @@ import hashlib
 import html
 import json
 import math
+import random
 from datetime import date
 from pathlib import Path
 
@@ -851,12 +852,21 @@ def build_enquire():
 
 def handi_svg():
     """Front view of the engraved clay handi. The lid, seal and steam are animated by scroll in site.css."""
-    return f'''<svg class="b-handi" viewBox="0 0 420 440" role="img" aria-label="A clay handi engraved with the words {e(BIRYANI["name"])}, its lid sealed with dough.">
+    return f'''<svg class="b-handi" viewBox="-80 20 580 420" role="img" aria-label="A clay handi engraved with the words {e(BIRYANI["name"])}, its lid sealed with dough.">
   <defs>
     <linearGradient id="b-clay" x1="0" x2="1"><stop offset="0" stop-color="#b5552a"/><stop offset=".55" stop-color="#9a4120"/><stop offset="1" stop-color="#5e2410"/></linearGradient>
     <linearGradient id="b-brass" x1="0" x2="1"><stop offset="0" stop-color="#f0cf7c"/><stop offset=".6" stop-color="#c9973c"/><stop offset="1" stop-color="#8a6322"/></linearGradient>
     <path id="b-belly" d="M96 292 Q210 338 324 292"/>
   </defs>
+  <g class="b-props" aria-hidden="true">
+    <ellipse cx="-10" cy="392" rx="66" ry="20" fill="#000" opacity=".3"/>
+    <ellipse cx="-10" cy="380" rx="62" ry="22" fill="url(#b-brass)"/><ellipse cx="-10" cy="376" rx="48" ry="15" fill="#f4f1ea"/>
+    <g fill="#7fae5a"><circle cx="-24" cy="374" r="3"/><circle cx="2" cy="378" r="3"/><circle cx="-8" cy="370" r="2.5"/></g><g fill="#8a5a2b"><circle cx="-16" cy="380" r="1.5"/><circle cx="10" cy="372" r="1.5"/><circle cx="-30" cy="378" r="1.5"/></g>
+    <g transform="translate(430 398) rotate(-12)"><ellipse rx="30" ry="22" fill="#8e2a4a"/><ellipse rx="22" ry="15" fill="#e9b9c8"/><ellipse rx="14" ry="9" fill="#c46a8a"/><ellipse rx="6" ry="4" fill="#f3d9e1"/></g>
+    <path d="M380 420 q40 -6 76 -34 q6 -4 10 0 q-30 34 -82 40 Z" fill="#3f8a2e"/><path d="M462 386 q6 -8 14 -6" stroke="#2c5a28" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M396 432 q34 -2 64 -22 q5 -3 8 1 q-26 24 -70 26 Z" fill="#b8312a"/>
+    <g stroke="#d9882a" stroke-width="2" stroke-linecap="round"><path d="M330 428 l10 -4"/><path d="M350 434 l8 3"/><path d="M60 424 l9 -5"/><path d="M84 430 l10 1"/></g>
+  </g>
   <ellipse cx="210" cy="414" rx="160" ry="16" fill="#000" opacity=".35"/>
   <g class="b-steam" aria-hidden="true">
     <path class="b-wisp" d="M170 170 C150 130 190 110 170 70 C160 50 175 35 170 20"/>
@@ -914,6 +924,114 @@ def layers_svg():
 </svg>'''
 
 
+BOWLS = {
+    "chicken": {"rice": "#f6efdc", "fleck": "#e2a72e", "bits": [("#b4561f", 9, 12), ("#8b3a17", 4, 10)], "herb": "#3f7a3a"},
+    "mutton":  {"rice": "#f3e7cc", "fleck": "#d99a2b", "bits": [("#5e2a14", 8, 12), ("#7a3a1a", 4, 9)], "herb": "#3f7a3a"},
+    "paneer":  {"rice": "#f7f1e3", "fleck": "#e2a72e", "bits": [("#fbf6ea", 7, 10), ("#e0782f", 5, 6), ("#4f8a3b", 5, 5)], "herb": "#3f7a3a", "cube": True},
+    "raita":   {"rice": "#f4f1ea", "fleck": "#8a5a2b", "bits": [("#7fae5a", 6, 6)], "herb": "#3f7a3a", "smooth": True},
+    "salan":   {"rice": "#8a4b1f", "fleck": "#c47a2c", "bits": [("#4f8a3b", 5, 22)], "herb": "#c7a25a", "smooth": True, "long": True},
+    "phirni":  {"rice": "#f3e6c8", "fleck": "#c9973c", "bits": [("#86a84a", 7, 5)], "herb": "#b23a48", "smooth": True, "kulhad": True},
+}
+
+
+def bowl_svg(kind, label):
+    """A top-down drawing of one dish, drawn the same way every build (seeded by its id)."""
+    s = BOWLS.get(kind, BOWLS["chicken"])
+    rnd = random.Random(kind)
+    rim = "#b5552a" if s.get("kulhad") else "url(#b-brass2)"
+    parts = [f'<circle cx="100" cy="104" r="92" fill="#000" opacity=".18"/>',
+             f'<circle cx="100" cy="100" r="92" fill="{rim}"/>',
+             f'<circle cx="100" cy="100" r="78" fill="{s["rice"]}"/>']
+    if not s.get("smooth"):
+        for _ in range(140):
+            a, r = rnd.uniform(0, 6.283), 74 * rnd.random() ** .5
+            x, y = 100 + r * math.cos(a), 100 + r * math.sin(a)
+            col = s["fleck"] if rnd.random() < .22 else "#fffaf0"
+            parts.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="4.2" ry="1.4" fill="{col}" transform="rotate({rnd.randint(0,179)} {x:.1f} {y:.1f})"/>')
+    else:
+        for _ in range(40):
+            a, r = rnd.uniform(0, 6.283), 70 * rnd.random() ** .5
+            parts.append(f'<circle cx="{100 + r * math.cos(a):.1f}" cy="{100 + r * math.sin(a):.1f}" r="{rnd.uniform(.8,1.8):.1f}" fill="{s["fleck"]}"/>')
+    for col, n, size in s["bits"]:
+        for _ in range(n):
+            a, r = rnd.uniform(0, 6.283), 58 * rnd.random() ** .5
+            x, y = 100 + r * math.cos(a), 100 + r * math.sin(a)
+            if s.get("long"):
+                parts.append(f'<rect x="{x - size / 2:.1f}" y="{y - 3:.1f}" width="{size}" height="6" rx="3" fill="{col}" transform="rotate({rnd.randint(0,179)} {x:.1f} {y:.1f})"/>')
+            elif s.get("cube") and col == "#fbf6ea":
+                parts.append(f'<rect x="{x - size / 2:.1f}" y="{y - size / 2:.1f}" width="{size}" height="{size}" rx="2" fill="{col}" stroke="#d9c9a3" transform="rotate({rnd.randint(0,89)} {x:.1f} {y:.1f})"/>')
+            else:
+                parts.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{size / 2 + 1:.1f}" ry="{size / 2 - 1:.1f}" fill="{col}" transform="rotate({rnd.randint(0,179)} {x:.1f} {y:.1f})"/>')
+    for _ in range(3):
+        a, r = rnd.uniform(0, 6.283), 40 * rnd.random()
+        x, y = 100 + r * math.cos(a), 100 + r * math.sin(a)
+        parts.append(f'<path d="M{x:.1f} {y:.1f} q6 -9 13 -2 q-6 9 -13 2 Z" fill="{s["herb"]}"/>')
+    parts.append('<ellipse cx="70" cy="62" rx="26" ry="9" fill="#fff" opacity=".18" transform="rotate(-35 70 62)"/>')
+    return f'''<svg class="b-bowl" viewBox="0 0 200 210" role="img" aria-label="Drawing of {e(label.lower())}, seen from above.">
+  <defs><linearGradient id="b-brass2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f0cf7c"/><stop offset="1" stop-color="#8a6322"/></linearGradient></defs>
+  {"".join(parts)}
+</svg>'''
+
+
+def dish_art(it):
+    if it.get("img"):
+        return f'<img class="b-dish-img" src="{{R}}assets/img/biryani/{e(it["img"])}" width="800" height="800" loading="lazy" decoding="async" alt="Illustration of {e(it["name"].lower())}.">'
+    return bowl_svg(it["id"], it["name"])
+
+
+def dabba_svg():
+    """The steel masala tin from above: seven bowls of whole and ground spice."""
+    spices = [("#c0392b", "Chilli"), ("#e2a72e", "Turmeric"), ("#6b4a2b", "Cumin"), ("#3a2a1e", "Clove"), ("#8a6a3a", "Coriander"), ("#4f6b3a", "Cardamom"), ("#b5552a", "Garam masala")]
+    ring = []
+    for i, (col, name) in enumerate(spices[1:]):
+        a = math.radians(i * 60 - 90)
+        x, y = 200 + 108 * math.cos(a), 200 + 108 * math.sin(a)
+        ring.append(f'<g><circle cx="{x:.1f}" cy="{y:.1f}" r="52" fill="url(#b-steel)" stroke="#9aa3aa" stroke-width="2"/><circle cx="{x:.1f}" cy="{y:.1f}" r="42" fill="{col}"/><circle cx="{x - 12:.1f}" cy="{y - 12:.1f}" r="9" fill="#fff" opacity=".14"/><text x="{x:.1f}" y="{y + 70:.1f}" text-anchor="middle" class="b-dabba-t">{e(name)}</text></g>')
+    return f'''<svg class="b-dabba" viewBox="-20 -20 440 460" role="img" aria-label="A steel masala tin seen from above, with seven bowls of spice.">
+  <defs><radialGradient id="b-steel" cx=".35" cy=".3"><stop offset="0" stop-color="#f4f6f7"/><stop offset="1" stop-color="#9aa3aa"/></radialGradient></defs>
+  <circle cx="204" cy="208" r="196" fill="#000" opacity=".25"/>
+  <circle cx="200" cy="200" r="196" fill="url(#b-steel)"/><circle cx="200" cy="200" r="182" fill="#c9cfd3"/>
+  <g class="b-dabba-spin">{"".join(ring)}
+  <circle cx="200" cy="200" r="52" fill="url(#b-steel)" stroke="#9aa3aa" stroke-width="2"/><circle cx="200" cy="200" r="42" fill="{spices[0][0]}"/><text x="200" y="270" text-anchor="middle" class="b-dabba-t">{spices[0][1]}</text>
+  <path d="M190 200 q10 -30 40 -26" stroke="#e8e0cf" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+</svg>'''
+
+
+def band_svg():
+    """A close view of the brass band with the name engraved on it."""
+    rnd = random.Random("band")
+    dots = "".join(f'<circle cx="{rnd.uniform(0,1200):.0f}" cy="{rnd.uniform(0,300):.0f}" r="{rnd.uniform(1,3):.1f}" fill="#fff" opacity="{rnd.uniform(.05,.18):.2f}"/>' for _ in range(260))
+    return f'''<svg class="b-bandart" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Close-up of the brass band on the handi, engraved with {e(BIRYANI["name"])}.">
+  <defs><linearGradient id="b-brass3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3d58a"/><stop offset=".55" stop-color="#c9973c"/><stop offset="1" stop-color="#7d5a1f"/></linearGradient>
+  <linearGradient id="b-clay3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b5552a"/><stop offset="1" stop-color="#5e2410"/></linearGradient></defs>
+  <rect width="1200" height="300" fill="url(#b-clay3)"/>
+  <rect y="70" width="1200" height="160" fill="url(#b-brass3)"/>
+  <rect y="70" width="1200" height="6" fill="#fff" opacity=".35"/><rect y="224" width="1200" height="6" fill="#000" opacity=".3"/>
+  {dots}
+  <g class="b-band-txt"><text x="600" y="182" text-anchor="middle" class="b-band-name">{e(BIRYANI["name"])}</text>
+  <text x="602" y="184" text-anchor="middle" class="b-band-name b-band-cut">{e(BIRYANI["name"])}</text></g>
+  <path d="M40 120 q30 -30 60 0 q30 30 60 0 M1040 180 q30 -30 60 0 q30 30 60 0" stroke="#6b4612" stroke-width="4" fill="none"/>
+</svg>'''
+
+
+ICONS = {
+    "chat": '<path d="M10 14 h44 a6 6 0 0 1 6 6 v24 a6 6 0 0 1 -6 6 h-28 l-12 10 v-10 h-4 a6 6 0 0 1 -6 -6 v-24 a6 6 0 0 1 6 -6 Z" /><path d="M18 28 h28 M18 37 h18" />',
+    "clock": '<circle cx="34" cy="36" r="24"/><path d="M34 22 v14 l10 6"/><path d="M26 8 h16"/>',
+    "handi": '<path d="M12 30 C8 50 20 62 34 62 C48 62 60 50 56 30 Z"/><path d="M10 30 h48"/><path d="M14 30 Q34 10 54 30"/><path d="M30 14 h8"/><path d="M16 44 Q34 52 52 44"/>',
+}
+
+
+def icon(k):
+    return f'<svg class="b-ico" viewBox="0 0 68 68" aria-hidden="true">{ICONS[k]}</svg>'
+
+
+def slot(key, fallback, alt):
+    img = BIRYANI.get("images", {}).get(key)
+    if img:
+        return f'<img class="b-slot-img" src="{{R}}assets/img/biryani/{e(img)}" width="1200" height="900" loading="lazy" decoding="async" alt="{e(alt)}">'
+    return fallback
+
+
 def build_biryani():
     B = BIRYANI
     def item(it):
@@ -923,13 +1041,16 @@ def build_biryani():
             <output aria-live="polite">0</output>
             <button type="button" class="b-plus" aria-label="One more {e(it["name"])}, {e(label.lower())}">+</button>
           </span></li>''' for label, price in it["sizes"])
-        return f'''<article class="b-item b-rv"><h3>{e(it["name"])}</h3><p>{e(it["desc"])}</p><ul class="b-sizes">{rows}</ul></article>'''
+        return f'''<article class="b-item b-rv"><div class="b-art">{dish_art(it)}</div><h3>{e(it["name"])}</h3><p>{e(it["desc"])}</p><ul class="b-sizes">{rows}</ul></article>'''
     biryanis = "".join(item(i) for i in B["biryanis"])
     sides = "".join(item(i) for i in B["sides"])
     steps = "".join(f'''<li class="b-step" data-step="{n}"><div class="mono eyebrow">{e(when)}</div><h3>{e(name)}</h3><p>{e(text)}</p></li>''' for n, (name, when, text) in enumerate(B["steps"]))
+    osteps = "".join(f'''<li class="b-rv">{icon(k)}<h3>{e(name)}</h3><p>{e(text)}</p></li>''' for k, name, text in B["order_steps"])
     faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in B["faq"])
+    story = "".join(f"<p>{e(x)}</p>" for x in B["story"]["body"])
     ribbon = " · ".join([e(B["name"])] * 6)
     lead = B["lead_hours"]
+    subnav = [("menu", "Menu"), ("kitchen", "The kitchen"), ("how", "How it's cooked"), ("handi", "The handi"), ("ordering", "Ordering"), ("order", "Your order"), ("questions", "Questions")]
     body = f'''<main id="main" class="b-page">
   <div class="b-progress" aria-hidden="true"></div>
   <section class="b-hero on-stage" aria-labelledby="b-title">
@@ -945,9 +1066,11 @@ def build_biryani():
           <div><dt class="mono">Served in</dt><dd>An engraved handi</dd></div>
         </dl>
       </div>
-      <figure class="b-hero-pic">{handi_svg()}<figcaption class="mono hint">Scroll to lift the lid</figcaption></figure>
+      <figure class="b-hero-pic">{slot("hero", handi_svg(), "Illustration of a biryani handi.")}<figcaption class="mono hint">Scroll to lift the lid</figcaption></figure>
     </div>
   </section>
+
+  <nav class="b-sub mono scroll" aria-label="On this page">{"".join(f'<a href="#{k}">{e(v)}</a>' for k, v in subnav)}</nav>
 
   <div class="b-ribbon" aria-hidden="true"><div>{ribbon}</div></div>
 
@@ -961,6 +1084,18 @@ def build_biryani():
     <p class="note" style="margin-top:1.6em">{e(B["price_note"])}</p>
   </section>
 
+  <section class="b-kitchen" id="kitchen">
+    <div class="b-kitchen-in">
+      <figure class="b-kitchen-pic">{slot("story", dabba_svg(), "Illustration of Priyanka's kitchen.")}</figure>
+      <div>
+        <div class="mono eyebrow">The kitchen</div>
+        <h2 class="title b-rv">{e(B["story"]["title"])}</h2>
+        <div class="prose">{story}</div>
+        <p class="note">{e(B["story"]["draft_note"])}</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec b-how" id="how">
     <div class="mono eyebrow">How it's cooked</div>
     <h2 class="title b-rv">Three hours, one handi</h2>
@@ -968,6 +1103,21 @@ def build_biryani():
       <figure class="b-fig" id="b-fig" data-step="0">{layers_svg()}<figcaption class="mono" id="b-figcap">{e(B["steps"][0][0])}</figcaption></figure>
       <ol class="b-steps">{steps}</ol>
     </div>
+  </section>
+
+  <section class="b-handisec on-stage" id="handi">
+    <div class="b-band-pic">{slot("handi", band_svg(), "Illustration of the engraved handi.")}</div>
+    <div class="b-handisec-in">
+      <div class="mono hint">The handi</div>
+      <h2 class="title b-rv">{e(B["handi"]["title"])}</h2>
+      <p>{e(B["handi"]["body"])}</p>
+    </div>
+  </section>
+
+  <section class="sec" id="ordering">
+    <div class="mono eyebrow">Ordering</div>
+    <h2 class="title b-rv">Three steps, all on WhatsApp</h2>
+    <ol class="b-osteps">{osteps}</ol>
   </section>
 
   <section class="sec" id="order">
@@ -1004,6 +1154,11 @@ def build_biryani():
     <h2 class="title">Before you order</h2>
     <div class="faq">{faq}</div>
   </section>
+
+  <div class="band-wrap"><section class="band" aria-label="Order">
+    <div><h2>Hungry in three hours?</h2><p>Choose your biryani and a time, and send the order on WhatsApp.</p></div>
+    <a class="btn btn-solid" href="#menu">Start your order</a>
+  </section></div>
 
   <a class="b-bar" id="b-bar" href="#order" hidden><span id="b-bar-txt"></span><b>Review order</b></a>
   <script type="application/json" id="b-data">{json.dumps({"lead": lead, "whatsapp": B["whatsapp"], "name": B["name"], "steps": [s[0] for s in B["steps"]]}, ensure_ascii=False)}</script>
