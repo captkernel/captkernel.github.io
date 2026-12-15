@@ -196,8 +196,14 @@
     "lead_hours": 3,
     "whatsapp": "910000000000",
     "intro": "Dum biryani cooked to order in Priyanka's kitchen, sealed with dough in a clay handi with her name engraved on it. Order at least three hours before you want to eat.",
-    "price_note": "Prices are placeholders until Priyanka sets them. Drawings stand in for food photos.",
-    "images": { "hero": null, "story": null, "handi": null },
+    "price_note": "Prices are placeholders until Priyanka sets them.",
+    "photo_note": "Photos are serving suggestions, not Priyanka's own cooking yet.",
+    "credits": [
+      { "file": "chicken.jpg", "who": "KafleG", "where": "WordPress Photo Directory, CC0", "url": "https://wordpress.org/photos/photo/6658537c31/" },
+      { "file": "mutton.jpg", "who": "Mario Raj", "where": "Unsplash", "url": "https://unsplash.com/photos/ysmeQt1dzcw" },
+      { "file": "clay-pot.jpg", "who": "ANOOF C", "where": "Unsplash", "url": "https://unsplash.com/photos/tPI0nbTSMJY" }
+    ],
+    "images": { "hero": null, "story": "clay-pot.jpg", "handi": null },
     "story": {
       "title": "A home kitchen, a short menu",
       "body": [
@@ -216,9 +222,9 @@
       ["handi", "It arrives sealed", "Pick it up or have it delivered, still sealed. Break the dough when you sit down to eat."]
     ],
     "biryanis": [
-      { "id": "chicken", "img": null, "name": "Chicken dum biryani", "desc": "Bone-in chicken marinated in yogurt and whole spices, layered with long-grain rice, fried onions, mint and saffron milk.",
+      { "id": "chicken", "img": "chicken.jpg", "name": "Chicken dum biryani", "desc": "Bone-in chicken marinated in yogurt and whole spices, layered with long-grain rice, fried onions, mint and saffron milk.",
         "sizes": [["Serves 2", 649], ["Serves 4", 1199]] },
-      { "id": "mutton", "img": null, "name": "Mutton dum biryani", "desc": "Slow-cooked mutton on the bone under the rice, so the meat finishes tender in the sealed handi.",
+      { "id": "mutton", "img": "mutton.jpg", "name": "Mutton dum biryani", "desc": "Slow-cooked mutton on the bone under the rice, so the meat finishes tender in the sealed handi.",
         "sizes": [["Serves 2", 849], ["Serves 4", 1599]] },
       { "id": "paneer", "img": null, "name": "Paneer and vegetable dum biryani", "desc": "Paneer, potato, carrot and beans in a spiced yogurt base, layered and sealed the same way.",
         "sizes": [["Serves 2", 549], ["Serves 4", 999]] }

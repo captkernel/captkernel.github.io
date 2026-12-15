@@ -973,9 +973,13 @@ def bowl_svg(kind, label):
 </svg>'''
 
 
+def has_photo(name):
+    return bool(name) and (ROOT / "assets" / "img" / "biryani" / name).is_file()
+
+
 def dish_art(it):
-    if it.get("img"):
-        return f'<img class="b-dish-img" src="{{R}}assets/img/biryani/{e(it["img"])}" width="800" height="800" loading="lazy" decoding="async" alt="Illustration of {e(it["name"].lower())}.">'
+    if has_photo(it.get("img")):
+        return f'<img class="b-dish-img" src="{{R}}assets/img/biryani/{e(it["img"])}" width="800" height="800" loading="lazy" decoding="async" alt="A serving suggestion for {e(it["name"].lower())}.">'
     return bowl_svg(it["id"], it["name"])
 
 
@@ -1027,9 +1031,17 @@ def icon(k):
 
 def slot(key, fallback, alt):
     img = BIRYANI.get("images", {}).get(key)
-    if img:
+    if has_photo(img):
         return f'<img class="b-slot-img" src="{{R}}assets/img/biryani/{e(img)}" width="1200" height="900" loading="lazy" decoding="async" alt="{e(alt)}">'
     return fallback
+
+
+def photo_note():
+    used = [c for c in BIRYANI.get("credits", []) if has_photo(c["file"])]
+    if not used:
+        return ""
+    who = ", ".join(f'<a href="{e(c["url"])}" rel="noopener">{e(c["who"])}</a> ({e(c["where"])})' for c in used)
+    return f' {e(BIRYANI["photo_note"])} Photos by {who}.'
 
 
 def build_biryani():
@@ -1081,12 +1093,12 @@ def build_biryani():
     <div class="b-grid">{biryanis}</div>
     <h3 class="sub" style="margin-top:2.2em">On the side</h3>
     <div class="b-grid b-grid-3">{sides}</div>
-    <p class="note" style="margin-top:1.6em">{e(B["price_note"])}</p>
+    <p class="note" style="margin-top:1.6em">{e(B["price_note"])}{photo_note()}</p>
   </section>
 
   <section class="b-kitchen" id="kitchen">
     <div class="b-kitchen-in">
-      <figure class="b-kitchen-pic">{slot("story", dabba_svg(), "Illustration of Priyanka's kitchen.")}</figure>
+      <figure class="b-kitchen-pic">{slot("story", dabba_svg(), "A serving suggestion: biryani in a clay pot with raita.")}</figure>
       <div>
         <div class="mono eyebrow">The kitchen</div>
         <h2 class="title b-rv">{e(B["story"]["title"])}</h2>
