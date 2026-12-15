@@ -1060,7 +1060,12 @@ def build_biryani():
     osteps = "".join(f'''<li class="b-rv">{icon(k)}<h3>{e(name)}</h3><p>{e(text)}</p></li>''' for k, name, text in B["order_steps"])
     faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in B["faq"])
     story = "".join(f"<p>{e(x)}</p>" for x in B["story"]["body"])
-    ribbon = " · ".join([e(B["name"])] * 6)
+    def ticker(words, cls=""):
+        run = "".join(f'<span>{e(w)}</span><i aria-hidden="true">✦</i>' for w in words)
+        return (f'<div class="b-ribbon {cls}" role="marquee" aria-label="{e(" · ".join(words))}">'
+                f'<div class="b-track"><div class="b-run">{run}</div><div class="b-run" aria-hidden="true">{run}</div></div></div>')
+    ribbon = ticker([B["name"], "Cooked to order", "Sealed on dum", "Opened at your table", "Order three hours ahead"])
+    ribbon2 = ticker([it["name"] for it in B["biryanis"] + B["sides"]], "b-ribbon-alt")
     lead = B["lead_hours"]
     subnav = [("menu", "Menu"), ("kitchen", "The kitchen"), ("how", "How it's cooked"), ("handi", "The handi"), ("ordering", "Ordering"), ("order", "Your order"), ("questions", "Questions")]
     body = f'''<main id="main" class="b-page">
@@ -1084,7 +1089,7 @@ def build_biryani():
 
   <nav class="b-sub mono scroll" aria-label="On this page">{"".join(f'<a href="#{k}">{e(v)}</a>' for k, v in subnav)}</nav>
 
-  <div class="b-ribbon" aria-hidden="true"><div>{ribbon}</div></div>
+  {ribbon}
 
   <section class="sec" id="menu">
     <div class="mono eyebrow">The menu</div>
@@ -1160,6 +1165,8 @@ def build_biryani():
     </form>
     <noscript><p class="note">The order builder needs JavaScript. Message Priyanka on WhatsApp with what you'd like and when.</p></noscript>
   </section>
+
+  {ribbon2}
 
   <section class="sec" id="questions">
     <div class="mono eyebrow">Questions</div>

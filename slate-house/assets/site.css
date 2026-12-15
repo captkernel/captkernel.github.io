@@ -335,7 +335,6 @@ textarea{resize:vertical;min-height:13rem}
 .b-progress{position:fixed;z-index:30;top:0;left:0;right:0;height:4px;background:var(--saffron);transform-origin:0 50%;transform:scaleX(0)}
 
 .b-ribbon{margin-inline:calc(-1 * var(--gutter));overflow:hidden;background:linear-gradient(#e3b968,var(--brass) 55%,#a87a2c);color:#3b2608;border-block:3px solid #6b4612}
-.b-ribbon div{white-space:nowrap;padding:16px 0;font:900 clamp(1.6rem,4vw,2.8rem)/1 var(--display);text-transform:uppercase;letter-spacing:.03em;width:max-content}
 
 .b-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;padding-left:10px}
 @media (max-width:980px){.b-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -436,11 +435,8 @@ textarea{resize:vertical;min-height:13rem}
     .b-seal{animation:b-crack 1ms linear both;animation-timeline:scroll(root);animation-range:5vh 40vh}
     .b-steam{animation:b-rise 1ms linear both;animation-timeline:scroll(root);animation-range:10vh 60vh}
     .b-hero-txt{animation:b-drift 1ms linear both;animation-timeline:scroll(root);animation-range:0 90vh}
-    .b-ribbon div{animation:b-slide 1ms linear both;animation-timeline:view();animation-range:cover}
-    .b-rv{animation:b-in 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
     .b-dabba-spin{animation:b-spin 1ms linear both;animation-timeline:view();animation-range:cover}
     .b-band-txt{animation:b-push 1ms linear both;animation-timeline:view();animation-range:cover}
-    .b-art{animation:b-roll 1ms linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
     @keyframes b-spin{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}
     @keyframes b-push{from{transform:translateX(18%) scale(.9)}to{transform:translateX(-18%) scale(1.05)}}
     @keyframes b-roll{from{transform:rotate(-120deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
@@ -455,3 +451,61 @@ textarea{resize:vertical;min-height:13rem}
 }
 @media (prefers-reduced-motion:reduce){.b-cut *,.b-step,.b-item,.b-bar{transition:none!important}}
 @media print{.b-bar,.b-progress{display:none}}
+
+/* ---- biryani motion pass: tickers, reveals, hovers (works without scroll timelines) ---- */
+.b-ribbon{position:relative;--dur:38s}
+.b-ribbon-alt{--dur:46s;background:var(--stage-bg,#10151a);color:#e9c98a;border-color:#6b4612}
+.b-track{display:flex;width:max-content}
+.b-run{display:flex;align-items:center;flex:none;white-space:nowrap;padding:16px 0;font:900 clamp(1.4rem,3.6vw,2.6rem)/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.b-run span{padding:0 .55em}
+.b-run i{font-style:normal;font-size:.55em;opacity:.7}
+.b-ribbon::before,.b-ribbon::after{content:"";position:absolute;top:0;bottom:0;width:6vw;z-index:1;pointer-events:none}
+.b-ribbon::before{left:0;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent)}
+.b-ribbon::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.18),transparent)}
+.b-js .b-rv,.b-js [data-in]{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.b-js .b-rv.is-in,.b-js [data-in].is-in{opacity:1;transform:none}
+.b-js .b-art[data-in]{transform:scale(.82) rotate(-8deg)}
+.b-js .b-art[data-in].is-in{transform:none}
+.b-js .b-photo[data-in]{clip-path:inset(12% 12% 12% 12% round 18px);transform:scale(1.06)}
+.b-js .b-photo[data-in].is-in{clip-path:inset(0 0 0 0 round 0);transform:none;transition-property:opacity,transform,clip-path;transition-duration:1s}
+.b-item{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.b-item:hover{transform:translateY(-6px);box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+.b-dish-img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.b-item:hover .b-dish-img{transform:scale(1.05) rotate(4deg)}
+.b-qty button{transition:background .2s,color .2s,transform .12s}
+.b-qty button:active:not(:disabled){transform:scale(.86)}
+.b-qty output.b-tick{animation:b-tick .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes b-tick{0%{transform:translateY(-60%);opacity:0}100%{transform:none;opacity:1}}
+.b-bump{animation:b-bump .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes b-bump{40%{transform:scale(1.08)}}
+.b-bar{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.b-bar[data-show]{animation:b-barin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes b-barin{from{transform:translateY(140%);opacity:0}}
+.b-sub a{position:relative;transition:color .2s}
+.b-sub a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.b-sub a:hover{text-decoration:none}
+.b-sub a:hover::after,.b-sub a.on::after{transform:scaleX(1)}
+.b-sub a.on{color:var(--tin)}
+.b-osteps li{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.b-osteps li:hover{transform:translateY(-5px)}
+.b-page .faq summary{transition:padding-left .25s}
+.b-page .faq summary:hover{padding-left:8px}
+.b-page .faq details[open] p{animation:b-open .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes b-open{from{opacity:0;transform:translateY(-8px)}}
+#b-wa{position:relative;overflow:hidden}
+#b-wa::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%)}
+@media (prefers-reduced-motion:no-preference){
+  .b-track{animation:b-marquee var(--dur) linear infinite}
+  .b-ribbon-alt .b-track{animation-direction:reverse}
+  .b-ribbon:hover .b-track,.b-ribbon:focus-within .b-track{animation-play-state:paused}
+  @keyframes b-marquee{to{transform:translateX(-50%)}}
+  #b-wa:hover::after{transform:translateX(120%);transition:transform .8s ease}
+  .b-hero-pic .hint{animation:b-nudge 2.4s ease-in-out infinite}
+  @keyframes b-nudge{50%{transform:translateY(6px);opacity:.6}}
+}
+@media (prefers-reduced-motion:reduce){
+  .b-js .b-rv,.b-js [data-in]{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+  .b-run{white-space:normal;flex-wrap:wrap;justify-content:center}
+  .b-run[aria-hidden]{display:none}
+  .b-track{width:auto}
+}
