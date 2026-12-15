@@ -200,10 +200,10 @@
     "photo_note": "Photos are serving suggestions, not Priyanka's own cooking yet.",
     "credits": [
       { "file": "chicken.jpg", "who": "KafleG", "where": "WordPress Photo Directory, CC0", "url": "https://wordpress.org/photos/photo/6658537c31/" },
-      { "file": "mutton.jpg", "who": "Mario Raj", "where": "Unsplash", "url": "https://unsplash.com/photos/ysmeQt1dzcw" },
-      { "file": "clay-pot.jpg", "who": "ANOOF C", "where": "Unsplash", "url": "https://unsplash.com/photos/tPI0nbTSMJY" }
+      { "file": "mutton.jpg", "who": "Shubham Patil", "where": "WordPress Photo Directory, CC0", "url": "https://wordpress.org/photos/photo/76367d15aa/" },
+      { "file": "kitchen.jpg", "who": "shirishpoudel07", "where": "WordPress Photo Directory, CC0", "url": "https://wordpress.org/photos/photo/818698b29e/" }
     ],
-    "images": { "hero": null, "story": "clay-pot.jpg", "handi": null },
+    "images": { "hero": null, "story": "kitchen.jpg", "handi": null },
     "story": {
       "title": "A home kitchen, a short menu",
       "body": [

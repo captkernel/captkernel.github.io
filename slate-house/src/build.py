@@ -1032,7 +1032,7 @@ def icon(k):
 def slot(key, fallback, alt):
     img = BIRYANI.get("images", {}).get(key)
     if has_photo(img):
-        return f'<img class="b-slot-img" src="{{R}}assets/img/biryani/{e(img)}" width="1200" height="900" loading="lazy" decoding="async" alt="{e(alt)}">'
+        return f'<img class="b-slot-img" src="{{R}}assets/img/biryani/{e(img)}" width="1200" height="900" loading="lazy" decoding="async" alt="{e(alt)}"><figcaption class="mono hint">Serving suggestion</figcaption>'
     return fallback
 
 
@@ -1098,7 +1098,7 @@ def build_biryani():
 
   <section class="b-kitchen" id="kitchen">
     <div class="b-kitchen-in">
-      <figure class="b-kitchen-pic">{slot("story", dabba_svg(), "A serving suggestion: biryani in a clay pot with raita.")}</figure>
+      <figure class="b-kitchen-pic">{slot("story", dabba_svg(), "A serving suggestion: a plate of biryani with raita, papad and cucumber.")}</figure>
       <div>
         <div class="mono eyebrow">The kitchen</div>
         <h2 class="title b-rv">{e(B["story"]["title"])}</h2>

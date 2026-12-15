@@ -398,7 +398,7 @@ textarea{resize:vertical;min-height:13rem}
 .b-art{margin:-6px auto 6px;width:min(78%,15rem)}
 .b-bowl,.b-dish-img{display:block;width:100%;height:auto}
 .b-dish-img{aspect-ratio:1;object-fit:cover;border-radius:50%}
-.b-slot-img{display:block;width:100%;height:auto}
+.b-slot-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
 
 .b-kitchen{margin-inline:calc(-1 * var(--gutter));padding:clamp(52px,8vw,104px) var(--gutter);background:var(--bay);border-block:9px solid var(--lime)}
 .b-kitchen-in{max-width:var(--wide);margin-inline:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
