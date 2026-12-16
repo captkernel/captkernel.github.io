@@ -47,6 +47,8 @@ a{color:inherit}
 /* top bar */
 .bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
 .bar b{color:var(--ink);font-weight:600}
+.owner-link{color:var(--accent);font-weight:600;text-decoration:none}.owner-link:hover{text-decoration:underline}
+.owner-cta{justify-self:start;display:inline-flex;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--bg);background:var(--ink);padding:10px 16px;border-radius:999px}.owner-cta:hover{background:var(--accent)}
 
 /* hero */
 .hero{padding-block:56px 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px}
@@ -471,7 +473,7 @@ a{color:inherit}
 </head>
 <body>
 <div class="band">
-  <div class="frame bar"><span><b>Karan Parmar</b> · Kids Planet School, Kullu</span><span>What I'm building · December 2026</span></div>
+  <div class="frame bar"><span><b>Karan Parmar</b> · Kids Planet School, Kullu</span><span><a class="owner-link" href="for-schools.html">For school owners &rarr;</a></span></div>
 </div>
 
 <header class="band">
@@ -480,6 +482,7 @@ a{color:inherit}
     <div class="note">
       <p>I run <b>Kids Planet School in Kullu</b>, the school my grandmother founded. Since July 2026 I've been rebuilding how it runs: how staff work and are recognised, how parents stay informed, how money and records are kept, and the systems that sit underneath.</p>
       <p>The school runs on it today. Next, I want other schools to run on it too.</p>
+      <a class="owner-cta" href="for-schools.html">Run a school? See what it would look like for yours &rarr;</a>
       <div class="who"><b>Karan Parmar</b>Chairman and Principal, Kids Planet School<br>Formerly AI Decision Science Manager, Accenture</div>
     </div>
     <div class="stack" aria-label="The three layers">
