@@ -50,7 +50,14 @@ a{color:inherit}
 .dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .dot.anim{color:var(--rec)} .dot.board{color:var(--muted)} .dot.made{color:var(--ok)}
 .item.plain{grid-template-columns:1fr}
-.topbar{display:none}
+.tabs{display:none}
+.tabs a{flex:none;display:flex;align-items:baseline;gap:6px;max-width:220px;text-decoration:none;padding:7px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:500;white-space:nowrap}
+.tabs a b{font:600 11.5px/1 var(--uimono);color:var(--muted)}
+.tabs a span{overflow:hidden;text-overflow:ellipsis}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs a[aria-current="page"] b{color:var(--rec)}
+.tabs i{flex:none;align-self:center;font:600 10.5px/1 var(--uimono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-style:normal;padding:0 2px 0 8px}
+.tabs i:first-child{padding-left:0}
 
 /* main */
 main{min-width:0;padding:22px max(16px,env(safe-area-inset-right,0px)) 80px 28px}
@@ -255,23 +262,19 @@ code{font:12px var(--uimono);background:var(--sunk);padding:1px 5px;border-radiu
 }
 @media (max-width:760px){
   .shell{grid-template-columns:1fr}
-  .side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:30;transform:translateX(-102%);transition:transform .2s;height:100%;padding-top:calc(env(safe-area-inset-top,0px) + 18px);box-shadow:0 0 40px rgba(0,0,0,.25)}
-  .side.open{transform:none}
-  .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+  .side{display:none}
+  .tabs{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);scroll-padding-inline:16px}
+  .tabs::-webkit-scrollbar{display:none}
   body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--bg)}
-  .topbar button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;font-weight:600}
-  .topbar span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   main{padding:16px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
   .week{grid-template-columns:repeat(2,minmax(0,1fr))}
   .split{grid-template-columns:1fr}
-  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:29}
 }
-@media (prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
 
 </head>
 <body>
-<div class="topbar"><button type="button" id="menu" aria-controls="side" aria-expanded="false">Contents</button><span id="tbt"></span></div>
+<nav class="tabs" id="tabs" aria-label="Book contents"></nav>
 <div class="shell">
   <nav class="side" id="side" aria-label="Book contents">
     <div class="brand"><b>Instagram book</b><span>Kids Planet School · Dec 2026 – Mar 2027</span></div>
@@ -1426,9 +1429,13 @@ function sidebar() {
     <span class="s">${esc(r.len)} · ${esc(r.post)} ${isAnim(r) ? '<span class="dot anim">animated</span>' : '<span class="dot board">storyboard</span>'}${r.made ? '<span class="dot made">made</span>' : ''}</span></a>`).join('');
   $('gPosts').hidden = filter !== 'all';
   $('gPosts').innerHTML = `<h4>Posts · ${POSTS.length}</h4>` + POSTS.map(r => `<a class="item" href="#${r.id}" data-k="${r.id}"><span class="id">${r.id}</span><span class="t">${esc(r.title)}</span><span class="s">${esc(r.kind || '')} · ${esc(r.post)}</span></a>`).join('');
+  $('tabs').innerHTML = '<i>Plan</i>' + PLAN_ITEMS.map(([id, t]) => `<a href="#${id}" data-k="${id}"><span>${t}</span></a>`).join('')
+    + '<i>Reels</i>' + REELS.map(r => `<a href="#${r.id}" data-k="${r.id}"><b>${r.id}</b><span>${esc(r.title)}</span></a>`).join('')
+    + '<i>Posts</i>' + POSTS.map(r => `<a href="#${r.id}" data-k="${r.id}"><b>${r.id}</b><span>${esc(r.title)}</span></a>`).join('');
   mark();
 }
-function mark() { const k = cur(); document.querySelectorAll('.item').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); }
+function mark() { const k = cur(); const tb = $('tabs'), ta = tb.querySelector(`a[data-k="${k}"]`); if (ta && tb.clientWidth) tb.scrollTo({ left: Math.max(0, ta.offsetLeft - tb.offsetLeft - 16 - (tb.clientWidth - ta.offsetWidth) / 3), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  document.querySelectorAll('.item,.tabs a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); }
 function cur() { const h = (location.hash || '').slice(1); return h || 'R1'; }
 
 function miniFrame(f, post) {
@@ -1492,23 +1499,17 @@ function showSection(id) {
 function route() {
   const k = cur(); const r = REELS.find(x => x.id === k), p = POSTS.find(x => x.id === k);
   if (r) showReel(r); else if (p) showPost(p); else if (SECTIONS[k]) showSection(k); else showReel(REELS[0]);
-  const t = r ? `${r.id} · ${r.title}` : p ? `${p.id} · ${p.title}` : SECTIONS[k] ? SECTIONS[k].title : '';
-  $('tbt').textContent = t; mark(); closeMenu();
+  mark();
   const cc = $('copyCap'); if (cc) cc.onclick = async () => { const txt = $('capText').textContent; try { await navigator.clipboard.writeText(txt); cc.textContent = 'Copied'; } catch (e) { const rg = document.createRange(); rg.selectNodeContents($('capText')); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); cc.textContent = 'Selected: press Ctrl+C'; } setTimeout(() => cc.textContent = 'Copy caption', 1800); };
   window.scrollTo(0, 0);
 }
 // filters
 document.querySelectorAll('.find button').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.find button').forEach(x => x.setAttribute('aria-pressed', x === b)); sidebar(); });
-// mobile menu
-let scrim = null;
-function closeMenu() { $('side').classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false'); if (scrim) { scrim.remove(); scrim = null; } }
-$('menu').onclick = () => { $('side').classList.add('open'); $('menu').setAttribute('aria-expanded', 'true'); scrim = document.createElement('div'); scrim.className = 'scrim'; scrim.onclick = closeMenu; document.body.appendChild(scrim); };
 // keys: space plays, [ and ] step through the sidebar
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select,button,a')) { if (!(e.key === ' ' && e.target.id === 'scrub')) return; }
   if (e.key === ' ' && !$('monitor').hidden) { e.preventDefault(); PV.toggle(); }
   if (e.key === ']' || e.key === '[') { const list = [...document.querySelectorAll('.item')].map(a => a.dataset.k); const i = list.indexOf(cur()); const n = list[(i + (e.key === ']' ? 1 : -1) + list.length) % list.length]; location.hash = n; }
-  if (e.key === 'Escape') closeMenu();
 });
 addEventListener('hashchange', route);
 sidebar(); route();
