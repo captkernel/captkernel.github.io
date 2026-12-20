@@ -11,7 +11,13 @@
 <meta property="og:description" content="Solo AI studio — autonomous agents, developer tools, building in the open." />
 <meta property="og:url" content="https://captkernel.com/" />
 <meta name="theme-color" content="#0a0d0b" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:site_name" content="captKernel" />
+<meta property="og:image" content="https://captkernel.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="captKernel: I build with AI. Autonomous agents, developer tools and Claude Code plugins by Karan Parmar." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://captkernel.com/og.png" />
 <meta name="twitter:title" content="captKernel — I build with AI" />
 <meta name="twitter:description" content="Solo AI studio — autonomous agents, developer tools, building in the open." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0d0b'/%3E%3Ctext x='4.5' y='23' font-family='monospace' font-size='18' fill='%2346d17a'%3E%3E_%3C/text%3E%3C/svg%3E" />
@@ -570,9 +576,60 @@
   .spotlight .sp-item:hover,.spotlight .sp-item.sel{background:rgba(10,132,255,.85);color:#fff;}
   .spotlight .sp-item .si-ic{width:20px;text-align:center;opacity:.9;}
   .spotlight .sp-item .si-sub{margin-left:auto;font-size:.72rem;opacity:.7;}
-</style>
-</head>
+  /* Kernel: school tag, linked pin, plain rows */
+  .tag.school{color:#c39ae6;}
+  a.k-pin{text-decoration:none;color:inherit;}
+  .k-row:not(.k-ext){cursor:default;}
+  .k-row .ts{width:auto;min-width:88px;white-space:nowrap;}
+  /* Work: Claude Code plugins band */
+  .work-plug{padding:.3rem 0 1rem;}
+  .plug-cmd{display:flex;gap:.5rem;align-items:center;margin:.55rem 0 .65rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.45rem .55rem;min-width:0;}
+  .plug-cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;color:var(--accent);font-family:var(--mono);font-size:.74rem;}
+  .plug-copy{background:rgba(70,209,122,.12);color:var(--accent);border:1px solid var(--border-active);border-radius:6px;padding:.25rem .6rem;font-family:var(--mono);font-size:.66rem;cursor:pointer;}
+  .plug-copy:hover,.plug-copy:focus-visible{background:rgba(70,209,122,.22);outline:none;}
+  .plug-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.45rem;}
+  .plug-row{display:flex;flex-direction:column;gap:.18rem;padding:.55rem .65rem;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);background:rgba(255,255,255,.015);min-width:0;}
+  .plug-row:hover,.plug-row:focus-visible{border-color:var(--border-active);outline:none;}
+  .plug-row b{font-size:.8rem;font-family:var(--mono);}
+  .plug-row span{color:var(--muted);font-size:.7rem;line-height:1.4;}
+  .plug-row code{color:var(--faint);font-family:var(--mono);font-size:.62rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Person","@id":"https://captkernel.com/#karan","name":"Karan Parmar","alternateName":"captKernel","url":"https://captkernel.com/",
+  "jobTitle":"Chairman & Principal, Kids Planet School, Kullu","description":"Solo AI builder: autonomous agents, developer tools and Claude Code plugins, built in the open.",
+  "sameAs":["https://github.com/captkernel","https://x.com/captkernel","https://www.linkedin.com/in/karanparmar99/"]},
+ {"@type":"WebSite","@id":"https://captkernel.com/#site","url":"https://captkernel.com/","name":"captKernel","author":{"@id":"https://captkernel.com/#karan"}},
+ {"@type":"ItemList","name":"Tools by captKernel","itemListElement":[
+  {"@type":"ListItem","position":1,"item":{"@type":"SoftwareSourceCode","name":"AgentBridge","description":"Use Claude Code and OpenAI Codex together: two independent answers, one agreed plan.","codeRepository":"https://github.com/captkernel/agentbridge","author":{"@id":"https://captkernel.com/#karan"}}},
+  {"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","name":"Claude Usage","description":"Windows tray widget showing live Claude plan usage.","codeRepository":"https://github.com/captkernel/claude-usage","author":{"@id":"https://captkernel.com/#karan"}}},
+  {"@type":"ListItem","position":3,"item":{"@type":"SoftwareSourceCode","name":"DiskLens","description":"Read-only Windows disk analyser with a verdict for every folder.","codeRepository":"https://github.com/captkernel/disklens","author":{"@id":"https://captkernel.com/#karan"}}},
+  {"@type":"ListItem","position":4,"item":{"@type":"SoftwareSourceCode","name":"Knob","description":"Windows audio and display control, one global hotkey.","codeRepository":"https://github.com/captkernel/Knob","author":{"@id":"https://captkernel.com/#karan"}}},
+  {"@type":"ListItem","position":5,"item":{"@type":"SoftwareSourceCode","name":"Skills Curator","description":"Evaluate Claude Code skills before you install them.","codeRepository":"https://github.com/captkernel/Skills_Curator","author":{"@id":"https://captkernel.com/#karan"}}},
+  {"@type":"ListItem","position":6,"item":{"@type":"SoftwareSourceCode","name":"Claunchpad","description":"One skill that sets a project up for Claude.","codeRepository":"https://github.com/captkernel/Claunchpad","author":{"@id":"https://captkernel.com/#karan"}}},
+  {"@type":"ListItem","position":7,"item":{"@type":"SoftwareSourceCode","name":"instacomp","description":"Your Instagram shares and saves as a library you can ask.","codeRepository":"https://github.com/captkernel/instacomp","author":{"@id":"https://captkernel.com/#karan"}}},
+  {"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"School OS","description":"An operating model for small and medium-sized schools, built and running at Kids Planet School, Kullu.","url":"https://captkernel.com/SchoolOS/","author":{"@id":"https://captkernel.com/#karan"}}}
+ ]}
+]}
+</script></head>
 <body class="prod">
+<noscript><div style="max-width:720px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,sans-serif;color:#dde5df;background:#0a0d0b">
+<h1 style="font-size:2rem;margin:0 0 .5rem">captKernel: I build with AI</h1>
+<p>I'm Karan Parmar, Chairman &amp; Principal of Kids Planet School in Kullu, and formerly an AI Decision Science Manager at Accenture. captKernel is where I build autonomous agents, developer tools and the products that grow out of them, solo and in the open.</p>
+<h2>Tools</h2>
+<ul>
+<li><a href="https://github.com/captkernel/agentbridge">AgentBridge</a>: Claude Code and OpenAI Codex on the same problem, two independent answers, one agreed plan.</li>
+<li><a href="https://github.com/captkernel/claude-usage">Claude Usage</a>: your live Claude plan limits in the Windows tray.</li>
+<li><a href="https://github.com/captkernel/disklens">DiskLens</a>: what fills a Windows drive, and what's safe to remove.</li>
+<li><a href="https://github.com/captkernel/Knob">Knob</a>: Windows audio and display control, one global hotkey.</li>
+<li><a href="https://github.com/captkernel/Skills_Curator">Skills Curator</a>: evaluate Claude Code skills before you install them.</li>
+<li><a href="https://github.com/captkernel/Claunchpad">Claunchpad</a>: one skill that sets a project up for Claude.</li>
+<li><a href="https://github.com/captkernel/instacomp">instacomp</a>: your Instagram shares and saves as a library you can ask.</li>
+</ul>
+<p>Every Claude Code plugin in one command: <code>/plugin marketplace add captkernel/plugins</code> (<a href="https://github.com/captkernel/plugins">the marketplace</a>).</p>
+<h2>School OS</h2>
+<p><a href="/SchoolOS/">School OS</a> is the operating model I'm building at Kids Planet School: one record for every child, apps for teachers, parents and the office, and the technology underneath. The school runs on it today.</p>
+<p><a href="https://github.com/captkernel">GitHub</a> · <a href="https://x.com/captkernel">X</a> · <a href="https://www.linkedin.com/in/karanparmar99/">LinkedIn</a></p>
+</div></noscript>
 <div class="menubar" id="menubar">
   <svg class="mb-logo" viewBox="0 0 14 17" width="13" height="15" fill="currentColor" aria-hidden="true"><path d="M11.7 13.2c-.2.5-.5 1-.8 1.4-.5.6-.9 1-1.3 1.2-.5.3-1 .4-1.6.4-.4 0-.9-.1-1.5-.3-.6-.2-1.1-.3-1.5-.3-.4 0-.9.1-1.5.3-.6.2-1 .3-1.4.3-.6 0-1.1-.2-1.6-.5-.4-.3-.9-.8-1.4-1.4C1 13.3.6 12.4.3 11.4 0 10.3-.1 9.3-.1 8.2c0-1.2.3-2.2.8-3 .4-.7.9-1.2 1.6-1.6.7-.4 1.4-.6 2.1-.6.4 0 1 .1 1.7.4.7.3 1.1.4 1.3.4.1 0 .6-.2 1.5-.5.8-.3 1.5-.4 2-.4 1.5.1 2.6.7 3.4 1.8-1.3.8-2 1.9-1.9 3.4 0 1.1.4 2.1 1.2 2.8.4.4.8.6 1.3.8-.1.3-.2.6-.4.9zM9.3.3c0 .9-.3 1.7-1 2.5-.7.9-1.6 1.4-2.6 1.3 0-.1 0-.2 0-.3 0-.9.4-1.8 1-2.5.3-.4.8-.7 1.3-.9.4-.2.8-.3 1.2-.3 0 .1.1.1.1.2z"/></svg>
   <span class="mb-app">captKernel</span>
@@ -802,7 +859,7 @@ var HOME_SET=['hero','fetch'];
 /* ---------------- app content ---------------- */
 var FETCH='<pre class="logo"> ██████╗ ██╗  ██╗\n██╔════╝ ██║ ██╔╝\n██║      █████╔╝\n██║      ██╔═██╗\n╚██████╗ ██║  ██╗\n ╚═════╝ ╚═╝  ╚═╝</pre>'+
 '<div class="ident">captkernel@studio</div><div class="rule">───────────────────</div>'+
-'<div class="info"><div><span class="k">host</span><span class="v">Karan Parmar</span></div><div><span class="k">role</span><span class="v">solo AI builder</span></div><div><span class="k">os</span><span class="v">captKernel OS</span></div><div><span class="k">kernel</span><span class="v">6.ai-frontier</span></div><div><span class="k">shell</span><span class="v">zsh + claude</span></div><div><span class="k">repos</span><span class="v">7 public</span></div><div><span class="k">status</span><span class="v">● in the open</span></div></div>'+
+'<div class="info"><div><span class="k">host</span><span class="v">Karan Parmar</span></div><div><span class="k">role</span><span class="v">solo AI builder</span></div><div><span class="k">os</span><span class="v">captKernel OS</span></div><div><span class="k">kernel</span><span class="v">6.ai-frontier</span></div><div><span class="k">shell</span><span class="v">zsh + claude</span></div><div><span class="k">repos</span><span class="v" data-gh-repos>17 public</span></div><div><span class="k">status</span><span class="v">● in the open</span></div></div>'+
 '<div class="palette"><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--accent)"></i><i style="background:var(--blue)"></i><i style="background:var(--muted)"></i><i style="background:var(--text)"></i></div>';
 
 /* ---- featured flagships (shipped, finished pieces) ---- */
@@ -1043,25 +1100,49 @@ var WORKROWS=[
 ['','ai-spend-defense ⚠','AI ROI calc','local','local','spec'],['','tokenloop ⚠','token analyzer','local','local','spec'],
 ['','shum / fAIsh ⚠','AI stylist','local','local','proto'],['','pos (duffdun) ⚠','offline POS','work','client','live'],
 ['','school ⚠','foundation intake','work','client','build']];
-function workHtml(){var h=featBandHtml()+wipBandHtml();
+var PLUGINS=[
+ ['agentbridge','Claude Code and OpenAI Codex together: /duo, cross-checked plans, dual review.','https://github.com/captkernel/agentbridge'],
+ ['skills-curator','Evaluate skills before you install them; remembers every decision.','https://github.com/captkernel/Skills_Curator'],
+ ['claunchpad','One skill that sets a project up for Claude: memory, agent teams, councils.','https://github.com/captkernel/Claunchpad'],
+ ['thinking-tools','Council, premortem, red team, pressure test, brutal assessment.','https://github.com/captkernel/claude-thinking-tools'],
+ ['writing-tools','Humanize, tighten and hook-writing skills.','https://github.com/captkernel/claude-writing-tools'],
+ ['everyday-tools','Cheap flights, fare myths, focus steps, fast learning plans.','https://github.com/captkernel/claude-everyday-tools'],
+ ['instacomp','Your Instagram shares and saves as a library you can ask.','https://github.com/captkernel/instacomp'],
+ ['dev-toolkit','CLAUDE.md starter kit, secrets manager, frontend self-review, A2A tutorial.','https://github.com/captkernel/claude-dev-toolkit',true]];
+function pluginsBandHtml(){var cmd='/plugin marketplace add captkernel/plugins';
+  var h='<div class="work-plug"><div class="feat-cap"><b>⌘ claude code plugins</b> — one command adds them all</div>'+
+    '<div class="plug-cmd"><code>'+cmd+'</code><button type="button" class="plug-copy" data-copy="'+cmd+'">copy</button></div><div class="plug-list">';
+  PLUGINS.forEach(function(p){h+='<a class="plug-row" href="'+p[2]+'" target="_blank" rel="noopener"><b>'+p[0]+'</b><span>'+p[1]+'</span><code>'+(p[3]?'repo · clone it':'/plugin install '+p[0]+'@captkernel')+'</code></a>';});
+  return h+'</div></div>';}function workHtml(){var h=featBandHtml()+pluginsBandHtml()+wipBandHtml();
   h+='<div class="work-list"><div class="fhead"><span>no.</span><span>system</span><span>type</span><span>src</span><span>status</span></div>';var n=0;
   WORKROWS.forEach(function(r){if(/⚠/.test(r[1]))return;   /* omit private/client (⚠) items from the public site */
     n++;var no=(n<10?'0':'')+n;
     h+='<div class="frow"><span class="no">'+no+'</span><span class="nm">'+r[1]+'</span><span class="ty">'+r[2]+'</span><span class="src '+r[3]+'">'+r[4]+'</span><span class="st'+(r[5]==='live'?' live':'')+'">'+(r[5]==='live'?'● ':'')+r[5]+'</span></div>';});
   return h+'</div><div class="work-detail" style="display:none"></div>';}
-function mountWork(el){var feat=el.querySelector('.work-feat'),wip=el.querySelector('.work-wip'),list=el.querySelector('.work-list'),det=el.querySelector('.work-detail');if(!det)return;
+function mountWork(el){var feat=el.querySelector('.work-feat'),wip=el.querySelector('.work-wip'),list=el.querySelector('.work-list'),plug=el.querySelector('.work-plug'),det=el.querySelector('.work-detail');if(!det)return;
+  el.querySelectorAll('.plug-copy').forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-copy');function done(){b.textContent='copied';setTimeout(function(){b.textContent='copy';},1600);}try{navigator.clipboard.writeText(c).then(done,function(){sel();});}catch(e){sel();}function sel(){var r=document.createRange();r.selectNodeContents(b.previousSibling);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='press Ctrl+C';}});});
   var ALL=FEATURED.concat(WIP);
-  function showList(){det.style.display='none';det.innerHTML='';[feat,wip,list].forEach(function(x){if(x)x.style.display='';});}
+  function showList(){det.style.display='none';det.innerHTML='';[feat,wip,list,plug].forEach(function(x){if(x)x.style.display='';});}
   function showDetail(k){var f=null;ALL.forEach(function(x){if(x.k===k)f=x;});if(!f)return;
-    det.innerHTML=detailHtml(f);[feat,wip,list].forEach(function(x){if(x)x.style.display='none';});det.style.display='';
+    det.innerHTML=detailHtml(f);[feat,wip,list,plug].forEach(function(x){if(x)x.style.display='none';});det.style.display='';
     var b=det.querySelector('.feat-back');if(b)b.addEventListener('click',showList);
   mountReel(det);
     det.querySelectorAll('[data-detail]').forEach(function(d){d.addEventListener('click',function(e){e.preventDefault();showDetail(d.getAttribute('data-detail'));});});}
   el.querySelectorAll('.feat-card,.wip-card').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;showDetail(c.getAttribute('data-key'));});});
   el.querySelectorAll('.work-feat [data-detail],.work-wip [data-detail]').forEach(function(d){d.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();showDetail(d.getAttribute('data-detail'));});});}
 
-var KERNEL='<div class="k-boot">[ 0.000000 ] captKernel 6.ai-frontier booting… <span class="ok">ok</span><br>[ 0.001337 ] mounting /studio … <span class="ok">ok</span> · 5 dispatches · weekly</div>'+
-'<div class="k-pin"><span class="pin">★ pinned</span><div class="pt"><b>Ship an AI tool in a weekend</b><span>the free playbook — my exact process.</span></div><div class="get">Get it free →</div></div>'+
+var KERNEL='<div class="k-boot">[ 0.000000 ] captKernel 6.ai-frontier booting… <span class="ok">ok</span><br>[ 0.001337 ] mounting /studio … <span class="ok">ok</span> · 17 dispatches · last 2026.12.20</div>'+
+'<a class="k-pin k-ext" href="/SchoolOS/"><span class="pin">★ pinned</span><div class="pt"><b>School OS</b><span>how I\'m rebuilding a 15-year-old school to run itself, and how yours could too.</span></div><div class="get">Read it →</div></a>'+
+'<a class="k-row k-ext" href="/SchoolOS/"><span class="ts">[ now ]</span><span class="tag school">school</span><span class="ti">building: the paperwork layer<span>next, technology carries the paperwork, so our teachers can give their time to the children.</span></span></a>'+
+'<a class="k-row k-ext" href="https://github.com/captkernel/agentbridge" target="_blank" rel="noopener"><span class="ts">[ 2026.12.20 ]</span><span class="tag build">build</span><span class="ti">shipped: AgentBridge<span>Claude Code and Codex on the same problem: two answers, one agreed plan ↗</span></span></a>'+
+'<a class="k-row k-ext" href="https://github.com/captkernel/claude-usage" target="_blank" rel="noopener"><span class="ts">[ 2026.12.20 ]</span><span class="tag build">build</span><span class="ti">shipped: Claude Usage<span>your Claude plan limits in the tray, before you run out ↗</span></span></a>'+
+'<a class="k-row k-ext" href="https://github.com/captkernel/disklens" target="_blank" rel="noopener"><span class="ts">[ 2026.12.20 ]</span><span class="tag build">build</span><span class="ti">shipped: DiskLens<span>what fills a Windows drive, and what\'s safe to delete ↗</span></span></a>'+
+'<a class="k-row k-ext" href="/SchoolOS/"><span class="ts">[ 2026.12.16 ]</span><span class="tag school">school</span><span class="ti">School OS, written down<span>one record, four apps, and the operating model under them. Now open to other small schools →</span></span></a>'+
+'<a class="k-row k-ext" href="https://www.linkedin.com/feed/update/urn:li:activity:7532093523899109376/" target="_blank" rel="noopener"><span class="ts">[ 2026.11.27 ]</span><span class="tag school">school</span><span class="ti">I chose the school<span>this year I lost my grandmother and my father. I took the chair they built, and brought my work with me ↗</span></span></a>'+
+'<a class="k-row k-ext" href="https://github.com/captkernel/instacomp" target="_blank" rel="noopener"><span class="ts">[ 2026.10.17 ]</span><span class="tag open">open</span><span class="ti">instacomp goes public<span>Instagram shares and saves, as a library you can ask ↗</span></span></a>'+
+'<a class="k-row k-ext" href="https://github.com/captkernel/plugins" target="_blank" rel="noopener"><span class="ts">[ 2026.10.15 ]</span><span class="tag build">build</span><span class="ti">one line installs everything<span>the captKernel plugin marketplace for Claude Code ↗</span></span></a>'+
+'<a class="k-row k-ext" href="https://kidsplanetkullu.com" target="_blank" rel="noopener"><span class="ts">[ 2026.09.16 ]</span><span class="tag school">school</span><span class="ti">kidsplanetkullu.com is live<span>the school\'s new home online ↗</span></span></a>'+
+'<a class="k-row k-ext" href="https://github.com/captkernel/Knob/releases/latest" target="_blank" rel="noopener"><span class="ts">[ 2026.06.30 ]</span><span class="tag build">build</span><span class="ti">shipped: Knob 1.0<span>Windows audio and display control, one hotkey ↗</span></span></a>'+
 '<div class="k-sig"><span class="pin sig">◂ signal</span> who\'s talking about the work</div>'+
 '<a class="k-row k-ext" href="https://strategictensors.substack.com/p/what-if-ordering-dinner-was-the-game" target="_blank" rel="noopener"><span class="ts">[ 2026.06.21 ]</span><span class="tag press">press</span><span class="ti">"What if Ordering Dinner Was the Game?"<span>Strategic Tensors · Nishant Sharma — on FooFindr ↗</span></span></a>'+
 '<a class="k-row k-ext" href="https://strategictensors.substack.com/p/the-man-who-taught-his-ai-to-shut" target="_blank" rel="noopener"><span class="ts">[ 2026.05.28 ]</span><span class="tag press">press</span><span class="ti">"The Man Who Taught His AI to Shut Up and Use His Voice"<span>Strategic Tensors · Nishant Sharma — on Skills Curator ↗</span></span></a>'+
@@ -1928,7 +2009,7 @@ function mountCreate(el){
 }
 APPS.create={icon:'✦',title:'~/create',mtitle:'Create',w:800,h:600,cls:'w-create',html:CR_HTML};
 (function(){var _c2b=document.querySelector('.dock .app[data-link="c2b"]');if(_c2b){var _cd=document.createElement('div');_cd.className='app';_cd.setAttribute('data-open','create');_cd.innerHTML='✦<span class="lab">create</span>';_c2b.parentNode.insertBefore(_cd,_c2b);}})();
-function mountKernel(el){el.querySelectorAll('.k-row:not(.k-ext), .k-pin .get').forEach(function(r){r.addEventListener('click',function(){toast('demo — issue would open here');});});}
+function mountKernel(el){}   /* rows without a link are plain text; linked rows are real <a> elements */
 function mountAbout(el){var big=el.querySelector('.vbig');if(!big)return;big.innerHTML='';
   var segs=[{t:'Turn frontier AI into things people actually use — and build it ',c:''},{t:'in the open',c:'vg'},{t:', one system at a time.',c:''}];
   var cur=document.createElement('span');cur.className='vcur';big.appendChild(cur);
@@ -2168,5 +2249,17 @@ else{openApp('home');}
     if(IS_MOBILE){var t=document.getElementById('m-term');if(t){showBrief(b,t.querySelector('.termout'));t.scrollIntoView({behavior:'smooth'});}}
     else showBrief(b,null);}).catch(function(){});})();
 </script>
-</body>
+<script>
+/* keep the public repo count current (GitHub API, no auth; silent on failure) */
+(function(){try{fetch('https://api.github.com/users/captkernel').then(function(r){return r.ok?r.json():null;}).then(function(u){
+  if(!u||!u.public_repos)return;var s=u.public_repos+' public';
+  document.querySelectorAll('[data-gh-repos]').forEach(function(e){e.textContent=s;});
+  if(typeof APPS==='object')for(var k in APPS){if(APPS[k]&&typeof APPS[k].html==='string')APPS[k].html=APPS[k].html.replace(/data-gh-repos>\d+ public/g,'data-gh-repos>'+s);}
+}).catch(function(){});}catch(e){}})();
+/* Cloudflare Web Analytics: cookie-free, no personal data. Paste the site token from
+   dash.cloudflare.com -> Analytics & Logs -> Web Analytics -> captkernel.com to switch it on. */
+(function(){var CF_TOKEN='';if(!CF_TOKEN||location.protocol==='file:')return;
+  var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon',JSON.stringify({token:CF_TOKEN}));document.body.appendChild(s);})();
+</script></body>
 </html>

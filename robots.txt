@@ -1,0 +1,17 @@
+# captkernel.com
+User-agent: *
+Allow: /
+
+# internal pages: school planning, children's event films, team boards, personal tools, specs
+Disallow: /KPParentsDay/
+Disallow: /KPSocials/
+Disallow: /parentsday/
+Disallow: /AKAGames/
+Disallow: /ShreySoftware/
+Disallow: /plaud/
+Disallow: /plaud-rec/
+Disallow: /docs/
+Disallow: /tests/
+Disallow: /workers/
+
+Sitemap: https://captkernel.com/sitemap.xml
