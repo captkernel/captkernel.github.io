@@ -1050,6 +1050,8 @@ var ICO_INSTA='<svg class="glyph" viewBox="0 0 64 64" width="24" height="24" ari
 var ICO_AB='<svg class="glyph" viewBox="0 0 64 64" width="24" height="24" aria-label="AgentBridge"><defs><linearGradient id="ab-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ab-g)"/><path d="M17 38 Q32 18 47 38" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".9"/><line x1="12" y1="44" x2="52" y2="44" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="17" cy="38" r="7" fill="#c4b5fd"/><circle cx="47" cy="38" r="7" fill="#5eead4"/><circle cx="32" cy="25" r="3.2" fill="#fde68a"/></svg>';
 /* Claude Usage: the tray ring - a gauge filling toward its limit. */
 var ICO_CU='<svg class="glyph" viewBox="0 0 64 64" width="24" height="24" aria-label="Claude Usage"><defs><linearGradient id="cu-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2410c"/><stop offset="1" stop-color="#7c2d12"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#cu-g)"/><circle cx="32" cy="33" r="15" fill="none" stroke="#fff" stroke-width="5" opacity=".25"/><circle cx="32" cy="33" r="15" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round" stroke-dasharray="66 94.3" transform="rotate(-90 32 33)"/><rect x="29.5" y="25" width="5" height="9" rx="2.5" fill="#fff"/><circle cx="32" cy="39" r="2.6" fill="#fff"/></svg>';
+/* DiskLens: a magnifier over a pie, the green slice being the part that's safe to free. */
+var ICO_DL='<svg class="glyph" viewBox="0 0 64 64" width="24" height="24" aria-label="DiskLens"><defs><linearGradient id="dl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a4b"/><stop offset="1" stop-color="#151d27"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#dl-g)"/><circle cx="28" cy="28" r="14" fill="none" stroke="#e8edf3" stroke-width="4.5"/><path d="M28 14 A14 14 0 0 1 42 28 L28 28 Z" fill="#3fae7f"/><path d="M38.5 38.5 L49 49" stroke="#e8edf3" stroke-width="5.5" stroke-linecap="round"/></svg>';
 /* ---- WIP project glyphs (custom SVG marks, muted app-tile style) ---- */
 var ICO_FOOD='<svg class="glyph" viewBox="0 0 64 64" width="24" height="24" aria-label="FooFindr"><defs><linearGradient id="ff-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#e23d1f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ff-g)"/><g fill="#fff"><rect x="26" y="16" width="2.6" height="12" rx="1.3"/><rect x="30.7" y="16" width="2.6" height="12" rx="1.3"/><rect x="35.4" y="16" width="2.6" height="12" rx="1.3"/><path d="M25 27 h15 v2 a5 5 0 0 1 -5 5 h-5 a5 5 0 0 1 -5 -5 Z"/><rect x="30.7" y="33" width="3.6" height="16" rx="1.8"/></g></svg>';
 var ICO_C2B='<svg class="glyph" viewBox="0 0 64 64" width="24" height="24" aria-label="Chat2Business"><defs><linearGradient id="c2-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8dee"/><stop offset="1" stop-color="#3b3bb0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#c2-g)"/><path d="M16 18 h32 a4 4 0 0 1 4 4 v15 a4 4 0 0 1 -4 4 H29 l-8 7 v-7 h-5 a4 4 0 0 1 -4 -4 V22 a4 4 0 0 1 4 -4 Z" fill="#fff"/><g fill="#3b3bb0"><rect x="21" y="31" width="4" height="6" rx="1"/><rect x="30" y="27" width="4" height="10" rx="1"/><rect x="39" y="23" width="4" height="14" rx="1"/></g></svg>';
@@ -1130,7 +1132,18 @@ var FEATURED=[
    {h:'📊 At a glance',i:['Session, weekly and per-model limits','Pace and reset forecast','Tray ring that fills as you go']},
    {h:'🔔 Ahead of time',i:['Alerts at 75 (if ahead of pace), 90 and 100%','"Will run out before reset" warning','Live sessions close to a large context']},
    {h:'🧠 Learnings',i:['Finds usage-heavy habits in your transcripts','Preview, apply, undo: one line in CLAUDE.md','Everything stays on your machine']}],
-  stack:'<b>Stack:</b> Electron · Node · Claude Code\'s local login — unofficial, not affiliated with Anthropic'}
+  stack:'<b>Stack:</b> Electron · Node · Claude Code\'s local login — unofficial, not affiliated with Anthropic'},
+ {k:'disklens',ico:ICO_DL,nm:'DiskLens',badge:'v1.0 · open source',tag:'What fills your drive, and what\'s safe to remove.',
+  chips:['Windows','Python','read-only'],
+  cta:[{l:'Download',h:'https://github.com/captkernel/disklens#run-it',c:'primary'},{l:'GitHub',h:'https://github.com/captkernel/disklens',c:'ghost'}],
+  pitch:'Scan a drive in about a minute and see every folder sorted into buckets (games, video, code, AI models, caches) with one verdict each: safe to remove, back up then remove, do not delete, or needs review. Every verdict comes with a reason, and each scan shows what grew since the last one. It never deletes anything itself.',
+  why:'My laptop kept running out of space, and the usual disk tools show what is big but not what is safe to delete. A node_modules folder, a finished video export and a live app install all look the same in a treemap. I wanted the tool to know the difference and say why.',
+  who:'Anyone on Windows with a full drive, especially developers with caches, game engines and AI models scattered around.',
+  groups:[
+   {h:'🗂 Buckets',i:['Games, video, code, AI models, caches and more','Your own path rules in rules.json','Growth since the last scan']},
+   {h:'⚖️ Verdicts',i:['Dev caches and temp marked safe, with reasons','Old media marked "back up, then remove"','Running programs and source code always kept']},
+   {h:'🔒 Safe by design',i:['Read-only: never deletes or moves','Skips OneDrive online-only files and junctions','Python standard library, no installs']}],
+  stack:'<b>Stack:</b> Python (standard library) · local web UI · Windows'}
 ];
 
 /* ---- in progress: building in the open ---- */
@@ -1304,7 +1317,7 @@ var APPS={
     '<div class="ab-h">what i\'m building toward</div>'+
     '<div class="ab-row"><b>AI-native companies</b><span>ANCYR — a luxury Angora house run by ~26 agents · Swadesh — an autonomous company-operator</span></div>'+
     '<div class="ab-row"><b>Agentic automation of real work</b><span>Kids Planet — my family\'s 15-year-old school · FooFindr — group ordering</span></div>'+
-    '<div class="ab-row"><b>Tools for the agent era</b><span>Skills Curator · Claunchpad · Knob · instacomp · AgentBridge · Claude Usage</span></div>'+
+    '<div class="ab-row"><b>Tools for the agent era</b><span>Skills Curator · Claunchpad · Knob · instacomp · AgentBridge · Claude Usage · DiskLens</span></div>'+
     '<div class="ab-now"><span class="dot"></span> building autonomous agents · shipping weekly · writing The Kernel</div>'},
   work:{icon:'▦',title:'~/systems — all work',w:640,h:460,cls:'w-work',html:workHtml()},
   kernel:{icon:'✎',title:'The Kernel — dmesg',w:560,h:440,cls:'w-kernel',html:KERNEL},
