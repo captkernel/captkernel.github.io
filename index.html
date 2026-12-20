@@ -592,7 +592,11 @@
   .plug-row:hover,.plug-row:focus-visible{border-color:var(--border-active);outline:none;}
   .plug-row b{font-size:.8rem;font-family:var(--mono);}
   .plug-row span{color:var(--muted);font-size:.7rem;line-height:1.4;}
-  .plug-row code{color:var(--faint);font-family:var(--mono);font-size:.62rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}</style>
+  .plug-row code{color:var(--faint);font-family:var(--mono);font-size:.62rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}  /* Kernel rows with several links */
+  .k-multi .ti a{color:var(--blue);text-decoration:none;white-space:nowrap;}
+  .k-multi .ti a:hover,.k-multi .ti a:focus-visible{text-decoration:underline;outline:none;}
+  .k-multi .ti > span{color:var(--muted);}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Person","@id":"https://captkernel.com/#karan","name":"Karan Parmar","alternateName":"captKernel","url":"https://captkernel.com/",
@@ -1134,7 +1138,7 @@ function mountWork(el){var feat=el.querySelector('.work-feat'),wip=el.querySelec
 var KERNEL='<div class="k-boot">[ 0.000000 ] captKernel 6.ai-frontier booting… <span class="ok">ok</span><br>[ 0.001337 ] mounting /studio … <span class="ok">ok</span> · 14 dispatches · last 2026.12.20</div>'+
 '<a class="k-pin k-ext" href="/SchoolOS/"><span class="pin">★ pinned</span><div class="pt"><b>School OS</b><span>how I\'m rebuilding a 15-year-old school to run itself, and how yours could too.</span></div><div class="get">Read it →</div></a>'+
 '<a class="k-row k-ext" href="/SchoolOS/"><span class="ts">[ now ]</span><span class="tag school">school</span><span class="ti">building: the paperwork layer<span>next, technology carries the paperwork, so our teachers can give their time to the children.</span></span></a>'+
-'<a class="k-row k-ext" href="https://github.com/captkernel?tab=repositories" target="_blank" rel="noopener"><span class="ts">[ 2026.12.20 ]</span><span class="tag build">build</span><span class="ti">four tools, now open source<span>AgentBridge (Claude Code + Codex), Claude Usage (plan limits in the tray), DiskLens (what\'s safe to delete) and instacomp (your Instagram saves, searchable) ↗</span></span></a>'+
+'<div class="k-row k-multi"><span class="ts">[ 2026.12.20 ]</span><span class="tag build">build</span><span class="ti">four tools, now open source<span><a href="https://github.com/captkernel/agentbridge" target="_blank" rel="noopener">AgentBridge ↗</a> Claude Code + Codex · <a href="https://github.com/captkernel/claude-usage" target="_blank" rel="noopener">Claude Usage ↗</a> plan limits in the tray · <a href="https://github.com/captkernel/disklens" target="_blank" rel="noopener">DiskLens ↗</a> what\'s safe to delete · <a href="https://github.com/captkernel/instacomp" target="_blank" rel="noopener">instacomp ↗</a> your Instagram saves, searchable</span></span></div>'+
 '<a class="k-row k-ext" href="/SchoolOS/"><span class="ts">[ 2026.12.16 ]</span><span class="tag school">school</span><span class="ti">School OS, written down<span>one record, four apps, and the operating model under them. Now open to other small schools →</span></span></a>'+
 '<a class="k-row k-ext" href="https://www.linkedin.com/feed/update/urn:li:activity:7532093523899109376/" target="_blank" rel="noopener"><span class="ts">[ 2026.11.27 ]</span><span class="tag school">school</span><span class="ti">I chose the school<span>this year I lost my grandmother and my father. I took the chair they built, and brought my work with me ↗</span></span></a>'+
 '<a class="k-row k-ext" href="https://github.com/captkernel/plugins" target="_blank" rel="noopener"><span class="ts">[ 2026.10.15 ]</span><span class="tag build">build</span><span class="ti">one line installs everything<span>the captKernel plugin marketplace for Claude Code ↗</span></span></a>'+
